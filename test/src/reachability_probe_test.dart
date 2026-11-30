@@ -117,23 +117,149 @@ void main() {
       },
     );
 
-    test(
-      'getApiVersion falls back to minSupportedApiVersion when header is missing',
-      () async {
-        final sessionManager = SessionManagerImpl();
-        addTearDown(sessionManager.resetSettings);
+    test('getApiVersion fails when the version header is missing', () async {
+      final sessionManager = SessionManagerImpl();
+      addTearDown(sessionManager.resetSettings);
 
-        sessionManager.client.httpClientAdapter = _FakeHttpClientAdapter((
+      sessionManager.client.httpClientAdapter = _FakeHttpClientAdapter((
+        options,
+        _,
+        _,
+      ) async {
+        return ResponseBody.fromString('', HttpStatus.ok);
+      });
+
+      await expectLater(sessionManager.getApiVersion(), throwsFormatException);
+    });
+
+    test('uses the detected version for subsequent requests', () async {
+      for (final version in [8, 9, 10, 11]) {
+        final manager = SessionManagerImpl();
+        final requests = <RequestOptions>[];
+        manager.client.httpClientAdapter = _FakeHttpClientAdapter((
           options,
           _,
           _,
         ) async {
-          return ResponseBody.fromString('', HttpStatus.ok);
+          requests.add(options);
+          return ResponseBody.fromString(
+            '',
+            HttpStatus.ok,
+            headers: {
+              'x-api-version': ['$version'],
+            },
+          );
         });
 
-        expect(await sessionManager.getApiVersion(), minSupportedApiVersion);
+        expect(await manager.getApiVersion(), version);
+        expect(await manager.getApiVersion(), version);
+        await manager.client.get('/api/documents/');
+
+        expect(requests, hasLength(2));
+        expect(
+          requests.first.headers[HttpHeaders.acceptHeader],
+          'application/json',
+        );
+        final requestedVersion = version > latestSupportedApiVersion
+            ? latestSupportedApiVersion
+            : version;
+        expect(
+          requests.last.headers[HttpHeaders.acceptHeader],
+          'application/json; version=$requestedVersion',
+        );
+        manager.resetSettings();
+      }
+    });
+
+    test(
+      'temporary sessions cannot change the active session version',
+      () async {
+        final active = SessionManagerImpl();
+        final temporary = SessionManagerImpl();
+        addTearDown(active.resetSettings);
+        addTearDown(temporary.resetSettings);
+
+        RequestOptions? activeRequest;
+        active.client.httpClientAdapter = _FakeHttpClientAdapter((
+          options,
+          _,
+          _,
+        ) async {
+          activeRequest = options;
+          return ResponseBody.fromString(
+            '',
+            HttpStatus.ok,
+            headers: {
+              'x-api-version': ['9'],
+            },
+          );
+        });
+
+        expect(await active.getApiVersion(), 9);
+        temporary.updateSettings(baseUrl: 'https://other.example.com');
+        temporary.resetSettings();
+        await active.client.get('/api/documents/');
+        expect(
+          activeRequest!.headers[HttpHeaders.acceptHeader],
+          'application/json; version=9',
+        );
+        expect(await active.getApiVersion(), 9);
       },
     );
+
+    test('reprobes the version after session settings change', () async {
+      final manager = SessionManagerImpl();
+      addTearDown(manager.resetSettings);
+      var serverVersion = 9;
+      final requests = <RequestOptions>[];
+      manager.client.httpClientAdapter = _FakeHttpClientAdapter((
+        options,
+        _,
+        _,
+      ) async {
+        requests.add(options);
+        return ResponseBody.fromString(
+          '',
+          HttpStatus.ok,
+          headers: {
+            'x-api-version': ['$serverVersion'],
+          },
+        );
+      });
+
+      expect(await manager.getApiVersion(), 9);
+      manager.updateSettings(baseUrl: 'https://other.example.com');
+      serverVersion = 10;
+      expect(await manager.getApiVersion(), 10);
+      await manager.client.get('/api/documents/');
+      expect(requests[1].headers[HttpHeaders.acceptHeader], 'application/json');
+      expect(
+        requests[2].headers[HttpHeaders.acceptHeader],
+        'application/json; version=10',
+      );
+    });
+
+    test('does not install a version from a previous session', () async {
+      final manager = SessionManagerImpl();
+      addTearDown(manager.resetSettings);
+      final response = Completer<ResponseBody>();
+      manager.client.httpClientAdapter = _FakeHttpClientAdapter(
+        (_, _, _) => response.future,
+      );
+
+      final version = manager.getApiVersion();
+      await Future<void>.delayed(Duration.zero);
+      manager.updateSettings(baseUrl: 'https://other.example.com');
+      response.complete(
+        ResponseBody.fromString(
+          '',
+          HttpStatus.ok,
+          headers: {
+            'x-api-version': ['9'],
+          },
+        ),
+      );
+      await expectLater(version, throwsStateError);
+    });
   });
 }
-

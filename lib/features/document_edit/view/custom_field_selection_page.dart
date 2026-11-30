@@ -31,6 +31,7 @@ class _CustomFieldSelectionPageState extends State<CustomFieldSelectionPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        actionsPadding: EdgeInsets.symmetric(horizontal: 8),
         leading: BackButton(),
         actions: [
           IconButton(
@@ -76,24 +77,25 @@ class _CustomFieldSelectionPageState extends State<CustomFieldSelectionPage> {
               .toList();
 
           if (customFields.isEmpty) {
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text(
-                  S.of(context)!.noCustomFieldsSetUp,
-                  textAlign: TextAlign.center,
-                ).padded(24),
-                FilledButton.tonalIcon(
-                  onPressed: () {
-                    CreateCustomFieldRoute(
-                      name: _controller.text,
-                    ).push(context);
-                  },
-                  label: Text(S.of(context)!.addCustomField),
-                  icon: Icon(Icons.add).padded(16),
-                ),
-              ],
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    S.of(context)!.noCustomFieldsSetUp,
+                    textAlign: TextAlign.center,
+                  ).padded(24),
+                  FilledButton.tonalIcon(
+                    onPressed: () {
+                      CreateCustomFieldRoute(
+                        name: _controller.text,
+                      ).push(context);
+                    },
+                    label: Text(S.of(context)!.addCustomField),
+                    icon: Icon(Icons.add).padded(16),
+                  ),
+                ],
+              ),
             );
           }
 

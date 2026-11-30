@@ -241,8 +241,12 @@ class AppDrawer extends StatelessWidget {
         if (state.isError) {
           return Text(S.of(context)!.couldNotLoadSavedViews);
         }
+        final visibleIds =
+            uiSettings.settings?.savedViews?.sidebarViewsVisibleIds ?? [];
         final sidebarViews =
-            state.data?.where((element) => element.showInSidebar).toList() ??
+            state.data
+                ?.where((view) => visibleIds.contains(view.id))
+                .toList() ??
             [];
 
         if (state.data?.isEmpty ?? true) {

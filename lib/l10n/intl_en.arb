@@ -1,4 +1,5 @@
 {
+  "@@locale": "en",
   "aboutThisApp": "About this app",
   "@aboutThisApp": {
     "description": "Label for about this app tile displayed in the drawer"
@@ -620,6 +621,90 @@
   "@filterDocuments": {
     "description": "Title of the document filter"
   },
+  "filterSectionDates": "Dates",
+  "@filterSectionDates": {
+    "description": "Section title grouping the created and added date filters"
+  },
+  "filterSectionProperties": "Properties",
+  "@filterSectionProperties": {
+    "description": "Section title grouping document property filters such as ASN, file type and duplicates"
+  },
+  "filterEquals": "Equals",
+  "@filterEquals": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterGreaterThan": "Greater than",
+  "@filterGreaterThan": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterLessThan": "Less than",
+  "@filterLessThan": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterIsEmpty": "Is empty",
+  "@filterIsEmpty": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterIsNotEmpty": "Is not empty",
+  "filterInvalidNumber": "Enter a valid number.",
+  "@filterInvalidNumber": {
+    "description": "Validation message for an invalid archive serial number filter."
+  },
+  "@filterIsNotEmpty": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterFileType": "File type",
+  "@filterFileType": {
+    "description": "Label of the MIME type filter"
+  },
+  "filterFileTypeHint": "e.g. application/pdf",
+  "@filterFileTypeHint": {
+    "description": "Hint of the MIME type filter"
+  },
+  "filterHasDuplicates": "Duplicates",
+  "@filterHasDuplicates": {
+    "description": "Label of the filter for documents that have duplicates"
+  },
+  "filterYes": "Exist",
+  "@filterYes": {
+    "description": "Duplicates filter option selecting documents that have duplicates"
+  },
+  "filterNo": "None",
+  "@filterNo": {
+    "description": "Duplicates filter option selecting documents without duplicates"
+  },
+  "filterMyDocuments": "My documents",
+  "@filterMyDocuments": {
+    "description": "Permissions filter option showing documents owned by the current user"
+  },
+  "filterSharedWithMe": "Shared with me",
+  "@filterSharedWithMe": {
+    "description": "Permissions filter option showing documents owned by other users"
+  },
+  "filterSharedByMe": "Shared by me",
+  "@filterSharedByMe": {
+    "description": "Permissions filter option showing documents the current user shared"
+  },
+  "filterUnowned": "Unowned",
+  "@filterUnowned": {
+    "description": "Permissions filter option showing documents without an owner"
+  },
+  "filterPermissionsCustom": "Custom",
+  "@filterPermissionsCustom": {
+    "description": "Shown in the permissions filter when a saved view uses a filter that cannot be edited here"
+  },
+  "filterHideUnowned": "Hide unowned documents",
+  "@filterHideUnowned": {
+    "description": "Permissions filter switch hiding documents without an owner"
+  },
+  "filterUsers": "Users",
+  "@filterUsers": {
+    "description": "Label of the field selecting the users whose documents are shown or hidden"
+  },
+  "filterCustomFieldsHint": "Tap a custom field to require it, tap again to exclude it.",
+  "@filterCustomFieldsHint": {
+    "description": "Explains how to select custom fields in the document filter"
+  },
   "filterTags": "Filter tags...",
   "@filterTags": {},
   "findTheSourceCodeOn": "Find the source code on",
@@ -923,6 +1008,14 @@
   "@pendingFiles": {},
   "permissions": "Permissions",
   "@permissions": {},
+  "permissionsCanView": "Can view",
+  "@permissionsCanView": {
+    "description": "Label of the field selecting the users allowed to view an object"
+  },
+  "permissionsCanEdit": "Can edit",
+  "@permissionsCanEdit": {
+    "description": "Label of the field selecting the users allowed to edit an object"
+  },
   "persistingUserInformation": "Persisting user information...",
   "@persistingUserInformation": {},
   "pleaseProvideCredentialsOrApiKey": "Please provide either username & password or an API key.",
@@ -1000,6 +1093,10 @@
   "savedViewSuccessfullyUpdated": "Saved view successfully updated.",
   "@savedViewSuccessfullyUpdated": {
     "description": "Message shown when a saved view was successfully updated."
+  },
+  "savedViewIcon": "Icon",
+  "@savedViewIcon": {
+    "description": "Label for the icon picker in the saved view form."
   },
   "saveLogsToFile": "Save logs to file",
   "scan": "Scan",

@@ -47,50 +47,36 @@ class PaperlessSavedViewsApiImpl extends PaperlessSavedViewsApi
   ErrorCode get putErrorCode => ErrorCode.updateSavedViewError;
 
   @override
-  Future<List<SavedView>> getAll([GetFilterOptions? options]) async {
-    final views = await super.getAll(options);
-    final visibility = await _readVisibility();
-    return views.map((view) => _applyVisibility(view, visibility)).toList();
-  }
-
-  @override
-  Future<SavedView?> get(int id) async {
-    final view = await super.get(id);
-    if (view == null) return null;
-    return _applyVisibility(view, await _readVisibility());
-  }
-
-  @override
   Future<SavedView> create(SavedViewRequest item) async {
     final view = await super.create(item);
-    final visibility = await _updateVisibility(
+    await _updateVisibility(
       view.id,
       showOnDashboard: item.showOnDashboard,
       showInSidebar: item.showInSidebar,
     );
-    return _applyVisibility(view, visibility);
+    return view;
   }
 
   @override
   Future<SavedView> put(int id, SavedViewRequest item) async {
     final view = await super.put(id, item);
-    final visibility = await _updateVisibility(
+    await _updateVisibility(
       view.id,
       showOnDashboard: item.showOnDashboard,
       showInSidebar: item.showInSidebar,
     );
-    return _applyVisibility(view, visibility);
+    return view;
   }
 
   @override
   Future<SavedView> patch(int id, PatchedSavedViewRequest item) async {
     final view = await super.patch(id, item);
-    final visibility = await _updateVisibility(
+    await _updateVisibility(
       view.id,
       showOnDashboard: item.showOnDashboard?.value,
       showInSidebar: item.showInSidebar?.value,
     );
-    return _applyVisibility(view, visibility);
+    return view;
   }
 
   @override
@@ -100,45 +86,19 @@ class PaperlessSavedViewsApiImpl extends PaperlessSavedViewsApi
     return deletedId;
   }
 
-  SavedView _applyVisibility(SavedView view, _SavedViewVisibility visibility) {
-    if (!visibility.isV10) return view;
-    return view.copyWith(
-      showOnDashboard:
-          visibility.dashboardIds?.contains(view.id) ?? view.showOnDashboard,
-      showInSidebar:
-          visibility.sidebarIds?.contains(view.id) ?? view.showInSidebar,
-    );
-  }
-
-  Future<_SavedViewVisibility> _readVisibility() async {
-    final response = await client.get<Map<String, dynamic>>(
-      '/api/ui_settings/',
-    );
-    if (response.data?.containsKey('user') ?? false) {
-      return const _SavedViewVisibility(isV10: false);
-    }
-    final settings = response.data?['settings'];
-    if (settings is! Map) return const _SavedViewVisibility();
-    final savedViews = settings['saved_views'];
-    if (savedViews is! Map) return const _SavedViewVisibility();
-
-    return _SavedViewVisibility(
-      dashboardIds: _parseIds(savedViews['dashboard_views_visible_ids']),
-      sidebarIds: _parseIds(savedViews['sidebar_views_visible_ids']),
-    );
-  }
-
-  Future<_SavedViewVisibility> _updateVisibility(
+  Future<void> _updateVisibility(
     int id, {
     bool? showOnDashboard,
     bool? showInSidebar,
     bool remove = false,
   }) async {
+    if (showOnDashboard == null && showInSidebar == null && !remove) return;
+
     final response = await client.get<Map<String, dynamic>>(
       '/api/ui_settings/',
     );
     if (response.data?.containsKey('user') ?? false) {
-      return const _SavedViewVisibility(isV10: false);
+      return;
     }
     final currentSettings = _copyMap(response.data?['settings']);
     final savedViews = _copyMap(currentSettings['saved_views']);
@@ -173,16 +133,6 @@ class PaperlessSavedViewsApiImpl extends PaperlessSavedViewsApi
         data: {'settings': currentSettings},
       );
     }
-
-    return _SavedViewVisibility(
-      isV10: true,
-      dashboardIds: savedViews.containsKey('dashboard_views_visible_ids')
-          ? dashboardIds
-          : null,
-      sidebarIds: savedViews.containsKey('sidebar_views_visible_ids')
-          ? sidebarIds
-          : null,
-    );
   }
 
   static bool _setVisibility(Set<int> ids, int id, bool visible) {
@@ -198,16 +148,4 @@ class PaperlessSavedViewsApiImpl extends PaperlessSavedViewsApi
     if (value is! Map) return {};
     return value.map((key, value) => MapEntry(key.toString(), value));
   }
-}
-
-class _SavedViewVisibility {
-  final bool isV10;
-  final Set<int>? dashboardIds;
-  final Set<int>? sidebarIds;
-
-  const _SavedViewVisibility({
-    this.isV10 = true,
-    this.dashboardIds,
-    this.sidebarIds,
-  });
 }

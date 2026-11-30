@@ -33,7 +33,7 @@ sealed class PatchedLabelRequest {
   final PatchedValue<int?>? owner;
 
   @JsonKey(name: r'set_permissions', includeIfNull: false)
-  final CorrespondentRequestSetPermissions? setPermissions;
+  final SetPermissions? setPermissions;
 
   Map<String, dynamic> toJson();
 }

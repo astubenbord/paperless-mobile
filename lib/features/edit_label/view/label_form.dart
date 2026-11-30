@@ -6,10 +6,13 @@ import 'package:paperless_mobile/api/paperless_api.dart';
 import 'package:paperless_mobile/core/extensions/context_extensions.dart';
 import 'package:paperless_mobile/core/extensions/flutter_extensions.dart';
 import 'package:paperless_mobile/core/translation/matching_algorithm_localization_mapper.dart';
+import 'package:paperless_mobile/core/widgets/form_builder_fields/set_permissions_form_field.dart';
 import 'package:paperless_mobile/core/widgets/icon_loading_widget.dart';
 import 'package:paperless_mobile/generated/l10n/app_localizations.dart';
 import 'package:paperless_mobile/features/edit_label/view/label_form_values.dart';
 import 'package:paperless_mobile/helpers/message_helpers.dart';
+
+const _fkSetPermissions = 'set_permissions';
 
 class SubmitButtonConfig<T extends Label, TRequest extends LabelRequest> {
   final Widget icon;
@@ -165,6 +168,10 @@ class _LabelFormState<T extends Label, TRequest extends LabelRequest>
                 );
               },
             ),
+            SetPermissionsFormField(
+              name: _fkSetPermissions,
+              initialValue: widget.initialValue?.setPermissions,
+            ),
             ...widget.additionalFields,
           ].padded(),
         ),
@@ -190,6 +197,7 @@ class _LabelFormState<T extends Label, TRequest extends LabelRequest>
           owner: widget.initialValue != null
               ? widget.initialValue?.owner
               : owner,
+          setPermissions: formState.value[_fkSetPermissions] as SetPermissions,
         );
         final parsed = widget.buildRequest(commonValues, formState);
         final mutationResult = await widget.submitButtonConfig.mutation.mutate(

@@ -4,6 +4,9 @@ import 'package:paperless_mobile/api/paperless_api.dart';
 import 'package:paperless_mobile/core/extensions/context_extensions.dart';
 import 'package:paperless_mobile/core/extensions/flutter_extensions.dart';
 import 'package:paperless_mobile/core/widgets/form_builder_fields/extended_date_range_form_field/form_builder_extended_date_range_picker.dart';
+import 'package:paperless_mobile/features/documents/view/widgets/search/custom_fields_filter_form_field.dart';
+import 'package:paperless_mobile/features/documents/view/widgets/search/filter_section.dart';
+import 'package:paperless_mobile/features/documents/view/widgets/search/permissions_filter_form_field.dart';
 import 'package:paperless_mobile/features/labels/tags/view/widgets/tags_form_field.dart';
 import 'package:paperless_mobile/features/labels/view/widgets/multi_label_form_field.dart';
 import 'package:paperless_mobile/generated/l10n/app_localizations.dart';
@@ -15,32 +18,58 @@ class DocumentFilterForm extends StatefulWidget {
   static const fkDocumentType = "documentType";
   static const fkStoragePath = "storagePath";
   static const fkTags = "tags";
+  static const fkCustomFields = "customFields";
   static const fkQuery = "query";
   static const fkCreatedAt = "createdAt";
   static const fkAddedAt = "addedAt";
+  static const fkPermissions = "permissions";
 
+  /// Only the filters that can be edited in this form are replaced. All other
+  /// filters (e.g. from saved views) are kept from [initialFilter].
   static DocumentFilter assembleFilter(
     GlobalKey<FormBuilderState> formKey,
     DocumentFilter initialFilter,
   ) {
     formKey.currentState?.save();
     final v = formKey.currentState!.value;
+    final search = v[fkQuery] as SearchFilters;
+    final permissions = v[fkPermissions] as PermissionsFilter?;
+    final customFields = v[fkCustomFields] as CustomFieldsSelection?;
     return initialFilter.copyWith(
       correspondent:
           v[DocumentFilterForm.fkCorrespondent] as IdQueryParameter? ??
-          DocumentFilter.initial.correspondent,
+          initialFilter.correspondent,
       documentType:
           v[DocumentFilterForm.fkDocumentType] as IdQueryParameter? ??
-          DocumentFilter.initial.documentType,
+          initialFilter.documentType,
       storagePath:
           v[DocumentFilterForm.fkStoragePath] as IdQueryParameter? ??
-          DocumentFilter.initial.storagePath,
-      tags: v['tags'] as TagsQuery? ?? DocumentFilter.initial.tags,
-      query:
-          v[DocumentFilterForm.fkQuery] as TextQuery? ??
-          DocumentFilter.initial.query,
+          initialFilter.storagePath,
+      tags: v['tags'] as TagsQuery? ?? initialFilter.tags,
+      query: search.query,
       created: (v[DocumentFilterForm.fkCreatedAt] as DateRangeQuery),
       added: (v[DocumentFilterForm.fkAddedAt] as DateRangeQuery),
+      archiveSerialNumber: search.asn,
+      mimeType: search.mimeType,
+      hasDuplicates: search.hasDuplicates,
+      owner: permissions?.owner ?? initialFilter.owner,
+      sharedByUser: permissions == null
+          ? initialFilter.sharedByUser
+          : permissions.sharedByUser,
+      // "Any of" (customFieldsAny) has no editor and is kept from the initial filter.
+      customFieldsAll: customFields == null
+          ? initialFilter.customFieldsAll
+          : customFields.include.isEmpty
+          ? null
+          : customFields.include,
+      customFieldsNone: customFields == null
+          ? initialFilter.customFieldsNone
+          : customFields.exclude.isEmpty
+          ? null
+          : customFields.exclude,
+      hasCustomFields: customFields == null
+          ? initialFilter.hasCustomFields
+          : customFields.hasAny,
       page: 1,
     );
   }
@@ -90,67 +119,111 @@ class _DocumentFilterFormState extends State<DocumentFilterForm> {
   }
 
   List<Widget> _buildFormFieldList() {
+    final l10n = S.of(context)!;
     return [
       TextQueryFormField(
         name: DocumentFilterForm.fkQuery,
         onlyExtendedQueryAllowed: _allowOnlyExtendedQuery,
-        initialValue: widget.initialFilter.query,
-      ).paddedSymmetrically(horizontal: 12),
-      Align(
-        alignment: Alignment.centerLeft,
-        child: Text(
-          S.of(context)!.advanced,
-          style: Theme.of(context).textTheme.bodySmall,
+        initialValue: (
+          query: widget.initialFilter.query,
+          asn: widget.initialFilter.archiveSerialNumber,
+          mimeType: widget.initialFilter.mimeType,
+          hasDuplicates: widget.initialFilter.hasDuplicates,
         ),
-      ).paddedLTRB(12, 16, 12, 0),
-      FormBuilderExtendedDateRangePicker(
-        name: DocumentFilterForm.fkCreatedAt,
-        initialValue: widget.initialFilter.created,
-        labelText: S.of(context)!.createdAt,
-        onChanged: (_) {
-          _checkQueryConstraints();
-        },
-        padding: EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+      ).paddedSymmetrically(horizontal: 16),
+      FilterSection(
+        icon: Icons.date_range_outlined,
+        title: l10n.filterSectionDates,
+        children: [
+          FormBuilderExtendedDateRangePicker(
+            name: DocumentFilterForm.fkCreatedAt,
+            initialValue: widget.initialFilter.created,
+            labelText: l10n.createdAt,
+            onChanged: (_) => _checkQueryConstraints(),
+            padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+          ),
+          FormBuilderExtendedDateRangePicker(
+            name: DocumentFilterForm.fkAddedAt,
+            initialValue: widget.initialFilter.added,
+            labelText: l10n.addedAt,
+            onChanged: (_) => _checkQueryConstraints(),
+            padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+          ),
+        ],
       ),
-      FormBuilderExtendedDateRangePicker(
-        name: DocumentFilterForm.fkAddedAt,
-        initialValue: widget.initialFilter.added,
-        labelText: S.of(context)!.addedAt,
-        onChanged: (_) {
-          _checkQueryConstraints();
-        },
-        padding: EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+      FilterSection(
+        icon: Icons.label_outline,
+        title: l10n.labels,
+        children: [
+          _buildCorrespondentFormField(),
+          _buildDocumentTypeFormField(),
+          _buildStoragePathFormField(),
+          _buildTagsFormField(),
+          _buildCustomFieldsFormField(),
+        ],
       ),
-      _buildCorrespondentFormField(),
-      _buildDocumentTypeFormField(),
-      _buildStoragePathFormField(),
-      _buildTagsFormField(),
+      FilterSection(
+        icon: Icons.lock_outline,
+        title: l10n.permissions,
+        children: [
+          PermissionsFilterFormField(
+            name: DocumentFilterForm.fkPermissions,
+            currentUserId: context.loggedInUser.profile.id,
+            initialValue: (
+              owner: widget.initialFilter.owner,
+              sharedByUser: widget.initialFilter.sharedByUser,
+            ),
+          ),
+        ],
+      ),
     ].map((e) => SliverToBoxAdapter(child: e)).toList();
   }
 
   void _checkQueryConstraints() {
-    final filter = DocumentFilterForm.assembleFilter(
-      widget.formKey,
-      widget.initialFilter,
-    );
-    if (filter.forceExtendedQuery) {
+    final fields = widget.formKey.currentState?.fields;
+    final requiresExtended = [
+      fields?[DocumentFilterForm.fkCreatedAt]?.value,
+      fields?[DocumentFilterForm.fkAddedAt]?.value,
+      widget.initialFilter.modified,
+    ].any((value) => value is RelativeDateRangeQuery);
+    if (requiresExtended) {
       setState(() => _allowOnlyExtendedQuery = true);
       final queryField =
           widget.formKey.currentState?.fields[DocumentFilterForm.fkQuery];
-      queryField?.didChange(
-        (queryField.value as TextQuery?)?.copyWith(
-          queryType: QueryType.extended,
-        ),
-      );
+      final search = queryField?.value as SearchFilters?;
+      if (search != null && search.query.queryType != QueryType.asn) {
+        queryField?.didChange((
+          query: search.query.copyWith(queryType: QueryType.extended),
+          asn: search.asn,
+          mimeType: search.mimeType,
+          hasDuplicates: search.hasDuplicates,
+        ));
+      }
     } else {
       setState(() => _allowOnlyExtendedQuery = false);
     }
+  }
+
+  Widget _buildCustomFieldsFormField() {
+    if (!context.uiSettings.canViewCustomFields) {
+      return const SizedBox.shrink();
+    }
+    return CustomFieldsFilterFormField(
+      name: DocumentFilterForm.fkCustomFields,
+      initialValue: (
+        include: widget.initialFilter.customFieldsAll ?? const [],
+        exclude: widget.initialFilter.customFieldsNone ?? const [],
+        hasAny: widget.initialFilter.hasCustomFields,
+      ),
+    ).paddedSymmetrically(horizontal: 16, vertical: 4);
   }
 
   Widget _buildDocumentTypeFormField() {
     return MultiLabelFormField<DocumentType>(
       name: DocumentFilterForm.fkDocumentType,
       query: context.documentTypeRepository.getAllQuery(),
+      idOf: (label) => label.id,
+      nameOf: (label) => label.name,
       labelText: S.of(context)!.documentType,
       initialValue: widget.initialFilter.documentType,
       prefixIcon: const Icon(Icons.description_outlined),
@@ -165,6 +238,8 @@ class _DocumentFilterFormState extends State<DocumentFilterForm> {
     return MultiLabelFormField<Correspondent>(
       name: DocumentFilterForm.fkCorrespondent,
       query: context.correspondentRepository.getAllQuery(),
+      idOf: (label) => label.id,
+      nameOf: (label) => label.name,
       labelText: S.of(context)!.correspondent,
       initialValue: widget.initialFilter.correspondent,
       prefixIcon: const Icon(Icons.person_outline),
@@ -179,6 +254,8 @@ class _DocumentFilterFormState extends State<DocumentFilterForm> {
     return MultiLabelFormField<StoragePath>(
       name: DocumentFilterForm.fkStoragePath,
       query: context.storagePathRepository.getAllQuery(),
+      idOf: (label) => label.id,
+      nameOf: (label) => label.name,
       labelText: S.of(context)!.storagePath,
       initialValue: widget.initialFilter.storagePath,
       prefixIcon: const Icon(Icons.folder_outlined),

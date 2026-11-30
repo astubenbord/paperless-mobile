@@ -6,5 +6,5 @@ late final PackageInfo packageInfo;
 late final AndroidDeviceInfo? androidInfo;
 late final IosDeviceInfo? iosInfo;
 
-const minSupportedApiVersion = 10;
+const minSupportedApiVersion = 9;
 const latestSupportedApiVersion = 10;

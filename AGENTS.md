@@ -91,6 +91,7 @@ Localization uses Flutter's ARB pipeline, with Crowdin as the translation platfo
 - **Async:** Check `mounted` (or `context.mounted`) after every `await` before using `BuildContext`.
 - **Lifecycle:** Close cubits and streams you create. Use `BlocProvider(create:)` so Bloc manages closing.
 - **Errors:** Catch at repository or cubit boundaries. Log with the project logger. Map to user-facing localized messages. Never swallow errors silently.
+- **Forms:** Validate and save the form before building a request or submitting it, using localized field validators. Display server-side field validation errors on their corresponding fields, and clear stale server errors when the user edits the form. Handle API exceptions with the standard user-facing error message helper; show unexpected failures through the generic error helper rather than swallowing them. Follow [label_form.dart](lib/features/edit_label/view/label_form.dart) for this pattern.
 - **Repositories:** Extend `CrudRepository` for standard entity CRUD. Keep API details in `api/`, and keep caching and invalidation in `core/repository/`.
 - **Models:** Use `json_serializable` with the project's `build.yaml` settings (`field_rename: snake`, `explicit_to_json: true`). Add `equatable` where value equality matters.
 - **Theming:** Use `Theme.of(context)` and the color scheme from `theme.dart`. Do not hard-code colors or text styles. Support dark mode and dynamic color (`dynamic_color`).

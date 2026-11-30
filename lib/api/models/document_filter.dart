@@ -40,6 +40,19 @@ abstract class DocumentFilter with _$DocumentFilter {
     List<String>? fields,
     List<int>? documentIds,
     bool? hasDuplicates,
+    String? contentContains,
+    bool? isInInbox,
+    int? createdYear,
+    int? createdMonth,
+    int? createdDay,
+    String? customFieldValue,
+    List<int>? customFieldsAll,
+    List<int>? customFieldsAny,
+    List<int>? customFieldsNone,
+    bool? hasCustomFields,
+    String? customFieldsQuery,
+    int? sharedByUser,
+    String? mimeType,
   }) = _DocumentFilter;
 
   bool get forceExtendedQuery {
@@ -74,6 +87,26 @@ abstract class DocumentFilter with _$DocumentFilter {
       if (documentIds?.isNotEmpty ?? false)
         MapEntry('id__in', documentIds!.join(",")),
       if (hasDuplicates != null) MapEntry('has_duplicates', hasDuplicates),
+      if (contentContains != null)
+        MapEntry('content__icontains', contentContains),
+      if (isInInbox != null) MapEntry('is_in_inbox', isInInbox.toString()),
+      if (createdYear != null) MapEntry('created__year', createdYear),
+      if (createdMonth != null) MapEntry('created__month', createdMonth),
+      if (createdDay != null) MapEntry('created__day', createdDay),
+      if (customFieldValue != null)
+        MapEntry('custom_fields__icontains', customFieldValue),
+      if (customFieldsAll?.isNotEmpty ?? false)
+        MapEntry('custom_fields__id__all', customFieldsAll!.join(',')),
+      if (customFieldsAny?.isNotEmpty ?? false)
+        MapEntry('custom_fields__id__in', customFieldsAny!.join(',')),
+      if (customFieldsNone?.isNotEmpty ?? false)
+        MapEntry('custom_fields__id__none', customFieldsNone!.join(',')),
+      if (hasCustomFields != null)
+        MapEntry('has_custom_fields', hasCustomFields),
+      if (customFieldsQuery != null)
+        MapEntry('custom_field_query', customFieldsQuery),
+      if (sharedByUser != null) MapEntry('shared_by__id', sharedByUser),
+      if (mimeType != null) MapEntry('mime_type', mimeType),
     ];
 
     // Reverse ordering can also be encoded using &reverse=1
@@ -129,6 +162,19 @@ abstract class DocumentFilter with _$DocumentFilter {
     },
     (query.queryText?.isNotEmpty ?? false) ? 1 : 0,
     hasDuplicates == null ? 0 : 1,
+    contentContains == null ? 0 : 1,
+    isInInbox == null ? 0 : 1,
+    createdYear == null ? 0 : 1,
+    createdMonth == null ? 0 : 1,
+    createdDay == null ? 0 : 1,
+    customFieldValue == null ? 0 : 1,
+    customFieldsAll?.isNotEmpty ?? false ? 1 : 0,
+    customFieldsAny?.isNotEmpty ?? false ? 1 : 0,
+    customFieldsNone?.isNotEmpty ?? false ? 1 : 0,
+    hasCustomFields == null ? 0 : 1,
+    customFieldsQuery == null ? 0 : 1,
+    sharedByUser == null ? 0 : 1,
+    mimeType == null ? 0 : 1,
   ].fold(0, (previousValue, element) => previousValue + element);
 
   factory DocumentFilter.fromJson(Map<String, dynamic> json) =>

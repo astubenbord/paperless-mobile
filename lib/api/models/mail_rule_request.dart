@@ -5,9 +5,9 @@ import 'package:paperless_mobile/api/models/assign_correspondent_from_enum.dart'
 import 'package:paperless_mobile/api/models/assign_title_from_enum.dart';
 import 'package:paperless_mobile/api/models/attachment_type_enum.dart';
 import 'package:paperless_mobile/api/models/consumption_scope_enum.dart';
-import 'package:paperless_mobile/api/models/correspondent_request_set_permissions.dart';
 import 'package:paperless_mobile/api/models/mail_rule_action_enum.dart';
 import 'package:paperless_mobile/api/models/pdf_layout_enum.dart';
+import 'package:paperless_mobile/api/models/request/set_permissions.dart';
 
 part 'mail_rule_request.freezed.dart';
 part 'mail_rule_request.g.dart';
@@ -64,6 +64,6 @@ abstract class MailRuleRequest with _$MailRuleRequest {
     PdfLayoutEnum? pdfLayout,
     bool? stopProcessing,
     int? owner,
-    CorrespondentRequestSetPermissions? setPermissions,
+    required SetPermissions setPermissions,
   }) = _MailRuleRequest;
 }

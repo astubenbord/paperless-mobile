@@ -1,6 +1,5 @@
 import 'package:cached_query_flutter/cached_query_flutter.dart';
 import 'package:collection/collection.dart';
-import 'package:defer_pointer/defer_pointer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -8,13 +7,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:paperless_mobile/api/paperless_api.dart';
 import 'package:paperless_mobile/core/extensions/context_extensions.dart';
 import 'package:paperless_mobile/core/extensions/document_extensions.dart';
-import 'package:paperless_mobile/core/extensions/flutter_extensions.dart';
 import 'package:paperless_mobile/core/store/bloc/current_user_app_state_builder.dart';
 import 'package:paperless_mobile/core/store/slices/local_user_app_state.dart';
 import 'package:paperless_mobile/features/app_drawer/view/app_drawer.dart';
 import 'package:paperless_mobile/features/document_search/view/sliver_search_bar.dart';
 import 'package:paperless_mobile/features/documents/view/widgets/adaptive_documents_view.dart';
 import 'package:paperless_mobile/features/documents/view/widgets/documents_empty_state.dart';
+import 'package:paperless_mobile/features/documents/view/widgets/document_filter_button.dart';
 import 'package:paperless_mobile/features/documents/view/widgets/saved_views/saved_view_changed_dialog.dart';
 import 'package:paperless_mobile/features/documents/view/widgets/saved_views/saved_views_widget.dart';
 import 'package:paperless_mobile/features/documents/view/widgets/search/document_filter_panel.dart';
@@ -161,10 +160,17 @@ class _DocumentsPageState extends State<DocumentsPage> {
             ? CurrentUserAppDataBuilder(
                 builder: (context, userData) {
                   final filter = userData.appState.currentDocumentFilter;
-                  return _buildFilterButton(
-                    context,
-                    filter.appliedFiltersCount > 0 ||
+                  return DocumentFilterButton(
+                    showExtended: _showExtendedFab,
+                    filterCount: filter.appliedFiltersCount,
+                    canReset:
+                        filter.appliedFiltersCount > 0 ||
                         filter.selectedView != null,
+                    onOpen: _openDocumentFilter,
+                    onReset: () {
+                      HapticFeedback.mediumImpact();
+                      _onResetFilter();
+                    },
                   );
                 },
               ).animate().fadeIn(duration: 200.milliseconds)
@@ -219,90 +225,6 @@ class _DocumentsPageState extends State<DocumentsPage> {
           ),
         ),
       ),
-    );
-  }
-
-  Widget _buildFilterButton(BuildContext context, bool canResetFilter) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: [
-        DeferredPointerHandler(
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              FloatingActionButton.extended(
-                extendedPadding: _showExtendedFab
-                    ? null
-                    : const EdgeInsets.symmetric(horizontal: 16),
-                heroTag: "fab_documents_page_filter",
-                label: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 150),
-                  transitionBuilder: (child, animation) {
-                    return FadeTransition(
-                      opacity: animation,
-                      child: SizeTransition(
-                        sizeFactor: animation,
-                        axis: Axis.horizontal,
-                        child: child,
-                      ),
-                    );
-                  },
-                  child: _showExtendedFab
-                      ? Row(
-                          children: [
-                            const Icon(Icons.filter_alt_outlined),
-                            const SizedBox(width: 8),
-                            Text(S.of(context)!.filterDocuments),
-                          ],
-                        )
-                      : const Icon(Icons.filter_alt_outlined),
-                ),
-                onPressed: _openDocumentFilter,
-              ),
-              if (canResetFilter)
-                Positioned(
-                  top: -20,
-                  right: -8,
-                  child: DeferPointer(
-                    paintOnTop: true,
-                    child: Material(
-                      color: Theme.of(context).colorScheme.error,
-                      borderRadius: BorderRadius.circular(8),
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(8),
-                        onTap: () {
-                          HapticFeedback.mediumImpact();
-                          _onResetFilter();
-                        },
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            if (_showExtendedFab)
-                              Text(
-                                "Reset (${context.currentDocumentFilter$.appliedFiltersCount})", //TODO: INTL
-                                style: Theme.of(context).textTheme.labelLarge
-                                    ?.copyWith(
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.onError,
-                                    ),
-                              ).padded()
-                            else
-                              Icon(
-                                Icons.replay,
-                                color: Theme.of(context).colorScheme.onError,
-                              ).padded(4),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ],
     );
   }
 
