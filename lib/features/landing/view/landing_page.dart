@@ -230,11 +230,14 @@ class _LandingPageState extends State<LandingPage> {
     BuildContext context,
     List<SavedView>? savedViews,
   ) {
+    final savedViewsSettings = context.uiSettings$.settings?.savedViews;
     final savedViewsSortOrder =
-        context.uiSettings$.settings?.savedViews?.dashboardViewsSortOrder ?? [];
+        savedViewsSettings?.dashboardViewsSortOrder ?? [];
+    final visibleIds = savedViewsSettings?.dashboardViewsVisibleIds ?? [];
 
     final dashboardViews =
-        savedViews?.where((element) => element.showOnDashboard).toList() ?? [];
+        savedViews?.where((view) => visibleIds.contains(view.id)).toList() ??
+        [];
 
     return savedViewsSortOrder
         .map((e) => dashboardViews.firstWhereOrNull((view) => view.id == e))

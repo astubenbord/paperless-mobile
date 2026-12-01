@@ -1,6 +1,10 @@
+// ignore_for_file: invalid_annotation_target
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:paperless_mobile/api/models/display_mode_enum.dart';
+import 'package:paperless_mobile/api/models/icon_enum.dart';
 import 'package:paperless_mobile/api/models/saved_view_filter_rule_request.dart';
+import 'package:paperless_mobile/api/models/request/set_permissions.dart';
 
 part 'saved_view_request.freezed.dart';
 part 'saved_view_request.g.dart';
@@ -9,8 +13,9 @@ part 'saved_view_request.g.dart';
 abstract class SavedViewRequest with _$SavedViewRequest {
   factory SavedViewRequest({
     required String name,
-    required bool showOnDashboard,
-    required bool showInSidebar,
+    @JsonKey(includeToJson: false) bool? showOnDashboard,
+    @JsonKey(includeToJson: false) bool? showInSidebar,
+    @Default(IconEnum.funnel) IconEnum? icon,
     String? sortField,
     bool? sortReverse,
     required List<SavedViewFilterRuleRequest> filterRules,
@@ -20,5 +25,6 @@ abstract class SavedViewRequest with _$SavedViewRequest {
     DisplayModeEnum? displayMode,
     List<String>? displayFields,
     int? owner,
+    required SetPermissions setPermissions,
   }) = _SavedViewRequest;
 }

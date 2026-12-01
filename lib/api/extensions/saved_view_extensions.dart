@@ -30,8 +30,17 @@ extension SavedViewExtension on SavedView {
           .toList(),
       sortField: sortField,
       sortReverse: sortReverse,
-      showOnDashboard: showOnDashboard,
-      showInSidebar: showInSidebar,
+      owner: owner,
+      setPermissions: SetPermissions(
+        view: SetPermissionsScope(
+          users: permissions.view?.users ?? const [],
+          groups: permissions.view?.groups ?? const [],
+        ),
+        change: SetPermissionsScope(
+          users: permissions.change?.users ?? const [],
+          groups: permissions.change?.groups ?? const [],
+        ),
+      ),
     );
   }
 }

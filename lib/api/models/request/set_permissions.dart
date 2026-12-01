@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:paperless_mobile/api/models/ui_settings_view_settings.dart';
 
 part 'set_permissions.g.dart';
 
@@ -9,6 +10,20 @@ class SetPermissions with EquatableMixin {
   final SetPermissionsScope? change;
 
   SetPermissions({required this.view, required this.change});
+
+  /// Builds the permissions from the user's configured defaults.
+  factory SetPermissions.fromDefaults(
+    UiSettingsViewSettingsPermissions? defaults,
+  ) => SetPermissions(
+    view: SetPermissionsScope(
+      users: defaults?.defaultViewUsers ?? const [],
+      groups: defaults?.defaultViewGroups ?? const [],
+    ),
+    change: SetPermissionsScope(
+      users: defaults?.defaultEditUsers ?? const [],
+      groups: defaults?.defaultEditGroups ?? const [],
+    ),
+  );
 
   factory SetPermissions.fromJson(Map<String, dynamic> json) =>
       _$SetPermissionsFromJson(json);

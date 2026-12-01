@@ -11,6 +11,9 @@ enum DateRangeUnit { day, week, month, year }
 
 enum DateRangeQueryField { created, added, modified }
 
+DateTime offsetCalendarDate(DateTime date, int days) =>
+    DateTime(date.year, date.month, date.day + days);
+
 sealed class DateRangeQuery {
   const DateRangeQuery();
 
@@ -115,14 +118,14 @@ class AbsoluteDateRangeQuery extends DateRangeQuery with EquatableMixin {
     if (after != null) {
       params.putIfAbsent(
         '${field.name}__date__gt',
-        () => apiDateFormat.format(after!.subtract(const Duration(days: 1))),
+        () => apiDateFormat.format(offsetCalendarDate(after!, -1)),
       );
     }
 
     if (before != null) {
       params.putIfAbsent(
         '${field.name}__date__lt',
-        () => apiDateFormat.format(before!.add(const Duration(days: 1))),
+        () => apiDateFormat.format(offsetCalendarDate(before!, 1)),
       );
     }
     return params;

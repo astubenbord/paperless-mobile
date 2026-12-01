@@ -16,7 +16,11 @@ class AddStoragePathPage extends StatelessWidget {
     return AddLabelPage(
       pageTitle: Text(S.of(context)!.addStoragePath),
       buildRequest: _buildRequest,
-      buildRequestFromName: (name) => StoragePathRequest(name: name, path: ''),
+      buildRequestFromName: (name, setPermissions) => StoragePathRequest(
+        name: name,
+        path: '',
+        setPermissions: setPermissions,
+      ),
       initialName: initialName,
       mutation: context.storagePathRepository.createMutation,
       additionalFields: const [
@@ -37,6 +41,7 @@ class AddStoragePathPage extends StatelessWidget {
       matchingAlgorithm: values.matchingAlgorithm,
       isInsensitive: values.isInsensitive,
       owner: values.owner,
+      setPermissions: values.setPermissions,
     );
   }
 }

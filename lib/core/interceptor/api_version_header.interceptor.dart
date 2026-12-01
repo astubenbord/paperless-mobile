@@ -12,10 +12,7 @@ class ApiVersionHeaderInterceptor extends Interceptor {
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     final apiVersion = getApiVersion();
     if (apiVersion != null) {
-      final effectiveApiVersion = min(
-        max(minSupportedApiVersion, apiVersion),
-        latestSupportedApiVersion,
-      );
+      final effectiveApiVersion = min(apiVersion, latestSupportedApiVersion);
 
       options.headers.addEntries([
         MapEntry(

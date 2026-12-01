@@ -3,9 +3,9 @@ import 'package:paperless_mobile/api/models/assign_correspondent_from_enum.dart'
 import 'package:paperless_mobile/api/models/assign_title_from_enum.dart';
 import 'package:paperless_mobile/api/models/attachment_type_enum.dart';
 import 'package:paperless_mobile/api/models/consumption_scope_enum.dart';
-import 'package:paperless_mobile/api/models/correspondent_request_set_permissions.dart';
 import 'package:paperless_mobile/api/models/mail_rule_action_enum.dart';
 import 'package:paperless_mobile/api/models/pdf_layout_enum.dart';
+import 'package:paperless_mobile/api/models/request/set_permissions.dart';
 import 'package:paperless_mobile/api/utils/patched_value.dart';
 
 part 'patched_mail_rule_request.g.dart';
@@ -68,8 +68,9 @@ class PatchedMailRuleRequest {
   // minimum: 0.0
   // maximum: 2.147483647E9
   final PatchedValue<PdfLayoutEnum?>? pdfLayout;
+  final PatchedValue<bool?>? stopProcessing;
   final PatchedValue<int?>? owner;
-  final PatchedValue<CorrespondentRequestSetPermissions?>? setPermissions;
+  final PatchedValue<SetPermissions?>? setPermissions;
 
   PatchedMailRuleRequest({
     this.name,
@@ -95,6 +96,7 @@ class PatchedMailRuleRequest {
     this.attachmentType,
     this.consumptionScope,
     this.pdfLayout,
+    this.stopProcessing,
     this.owner,
     this.setPermissions,
   });
