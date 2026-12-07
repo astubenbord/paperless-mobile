@@ -42,9 +42,7 @@ class SessionManagerImpl extends ValueNotifier<Dio> implements SessionManager {
       ..sendTimeout = const Duration(seconds: 10)
       ..responseType = ResponseType.json;
     (dio.httpClientAdapter as IOHttpClientAdapter).createHttpClient = () =>
-        HttpClient()
-          ..idleTimeout = 15.seconds
-          ..badCertificateCallback = (cert, host, port) => true;
+        HttpClient()..idleTimeout = 15.seconds;
 
     dio.interceptors.addAll([
       ...interceptors,
@@ -68,7 +66,7 @@ class SessionManagerImpl extends ValueNotifier<Dio> implements SessionManager {
     bool broadcast = true,
   }) {
     if (clientCertificate != null) {
-      final context = SecurityContext()
+      final context = SecurityContext(withTrustedRoots: true)
         ..usePrivateKeyBytes(
           clientCertificate.bytes,
           password: clientCertificate.passphrase,
@@ -82,9 +80,7 @@ class SessionManagerImpl extends ValueNotifier<Dio> implements SessionManager {
           password: clientCertificate.passphrase,
         );
       final adapter = IOHttpClientAdapter()
-        ..createHttpClient = () => HttpClient(context: context)
-          ..badCertificateCallback =
-              (X509Certificate cert, String host, int port) => true;
+        ..createHttpClient = () => HttpClient(context: context);
 
       client.httpClientAdapter = adapter;
     }
