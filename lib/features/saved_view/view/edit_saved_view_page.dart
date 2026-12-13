@@ -107,14 +107,9 @@ class _EditSavedViewPageState extends State<EditSavedViewPage> {
                   ),
                   FormBuilderField<bool>(
                     name: _fkShowOnDashboard,
-                    initialValue:
-                        context
-                            .uiSettings$
-                            .settings
-                            ?.savedViews
-                            ?.dashboardViewsVisibleIds
-                            ?.contains(widget.savedView.id) ??
-                        false,
+                    initialValue: widget.savedView.isVisibleOnDashboard(
+                      context.uiSettings$.settings?.savedViews,
+                    ),
                     builder: (field) {
                       return CheckboxListTile(
                         value: field.value,
@@ -125,14 +120,9 @@ class _EditSavedViewPageState extends State<EditSavedViewPage> {
                   ),
                   FormBuilderField<bool>(
                     name: _fkShowInSidebar,
-                    initialValue:
-                        context
-                            .uiSettings$
-                            .settings
-                            ?.savedViews
-                            ?.sidebarViewsVisibleIds
-                            ?.contains(widget.savedView.id) ??
-                        false,
+                    initialValue: widget.savedView.isVisibleInSidebar(
+                      context.uiSettings$.settings?.savedViews,
+                    ),
                     builder: (field) {
                       return CheckboxListTile(
                         value: field.value,

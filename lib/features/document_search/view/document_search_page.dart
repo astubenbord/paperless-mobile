@@ -269,12 +269,15 @@ class _DocumentSearchPageState extends State<DocumentSearchPage> {
 
   Widget _buildResultsView() {
     final normalizedQuery = _searchTerm.trim();
+    final useSimpleTextSearch = context.loggedInUser.apiVersion >= 10;
     final resultListQuery = context.documentRepository.getAllQuery(
       filter: DocumentFilter(
         query:
             context.uiSettings.settings?.search?.moreLink ==
                 UiSettingsViewSettingsSearchMoreLink.advanced
             ? TextQuery.extended(normalizedQuery)
+            : useSimpleTextSearch
+            ? TextQuery.simpleText(normalizedQuery)
             : TextQuery.titleAndContent(normalizedQuery),
       ),
     );

@@ -17,7 +17,7 @@ abstract class SavedViewRequest with _$SavedViewRequest {
     @JsonKey(includeToJson: false) bool? showInSidebar,
     @Default(IconEnum.funnel) IconEnum? icon,
     String? sortField,
-    bool? sortReverse,
+    @JsonKey(includeIfNull: false) bool? sortReverse,
     required List<SavedViewFilterRuleRequest> filterRules,
     // minimum: 1
     // maximum: 2147483647

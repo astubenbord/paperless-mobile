@@ -1,4 +1,5 @@
 import 'package:cached_query_flutter/cached_query_flutter.dart';
+import 'package:collection/collection.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -8,6 +9,7 @@ import 'package:paperless_mobile/constants.dart';
 import 'package:paperless_mobile/core/extensions/context_extensions.dart';
 import 'package:paperless_mobile/core/extensions/flutter_extensions.dart';
 import 'package:paperless_mobile/core/repository/saved_view_repository.dart';
+import 'package:paperless_mobile/features/saved_view/view/saved_view_icon_mapper.dart';
 import 'package:paperless_mobile/features/sharing/cubit/receive_share_cubit.dart';
 import 'package:paperless_mobile/generated/assets.gen.dart';
 import 'package:paperless_mobile/generated/l10n/app_localizations.dart';
@@ -241,13 +243,27 @@ class AppDrawer extends StatelessWidget {
         if (state.isError) {
           return Text(S.of(context)!.couldNotLoadSavedViews);
         }
-        final visibleIds =
-            uiSettings.settings?.savedViews?.sidebarViewsVisibleIds ?? [];
-        final sidebarViews =
+        final savedViewsSettings = uiSettings.settings?.savedViews;
+        final sidebarSortOrder =
+            savedViewsSettings?.sidebarViewsSortOrder ?? [];
+        final visibleSidebarViews =
             state.data
-                ?.where((view) => visibleIds.contains(view.id))
+                ?.where((view) => view.isVisibleInSidebar(savedViewsSettings))
                 .toList() ??
             [];
+        final sidebarViews =
+            sidebarSortOrder
+                .map(
+                  (id) =>
+                      visibleSidebarViews.firstWhereOrNull((v) => v.id == id),
+                )
+                .whereType<SavedView>()
+                .toList()
+              ..addAll(
+                visibleSidebarViews.where(
+                  (v) => !sidebarSortOrder.contains(v.id),
+                ),
+              );
 
         if (state.data?.isEmpty ?? true) {
           return Text(
@@ -269,6 +285,7 @@ class AppDrawer extends StatelessWidget {
               final view = sidebarViews[index];
               return ListTile(
                 enabled: uiSettings.canViewDocuments,
+                leading: Icon(savedViewMaterialIcon(view.icon)),
                 title: Text(view.name),
                 trailing: const Icon(Icons.arrow_forward),
                 onTap: () {
