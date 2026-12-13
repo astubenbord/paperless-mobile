@@ -334,6 +334,10 @@
   "couldNotLoadUsers": "Could not load users, please try again.",
   "couldNotOpenFilePermissionDenied": "Fișierul nu a putut fi deschis: Permisiune respinsă.",
   "@couldNotOpenFilePermissionDenied": {},
+  "couldNotOpenWebUi": "Could not open the web interface.",
+  "@couldNotOpenWebUi": {
+    "description": "Error shown when no app could open the document in the Paperless-ngx web interface"
+  },
   "couldNotReachYourPaperlessServer": "Nu am putut accesa serverul tău Paperless, este funcțional?",
   "@couldNotReachYourPaperlessServer": {},
   "couldNotUpdateCorrespondent": "Could not update correspondent, please try again.",
@@ -872,6 +876,10 @@
   "@oops": {},
   "openInSystemViewer": "Open in system viewer",
   "@openInSystemViewer": {},
+  "openInWebUi": "Open in web interface",
+  "@openInWebUi": {
+    "description": "Tooltip of the button that opens the document in the Paperless-ngx web interface"
+  },
   "or": "sau",
   "@or": {
     "description": "Used on the scanner page between both main actions when no scans have been captured."

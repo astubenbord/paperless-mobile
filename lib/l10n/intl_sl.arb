@@ -334,6 +334,10 @@
   "couldNotLoadUsers": "Uporabnikov ni bilo mogoče naložiti, poskusite znova.",
   "couldNotOpenFilePermissionDenied": "Ni možno odpreti datoteke: Pravica zavrnjena.",
   "@couldNotOpenFilePermissionDenied": {},
+  "couldNotOpenWebUi": "Could not open the web interface.",
+  "@couldNotOpenWebUi": {
+    "description": "Error shown when no app could open the document in the Paperless-ngx web interface"
+  },
   "couldNotReachYourPaperlessServer": "Paperless strežnik ni dosegljiv, ali je zagnan in dostopen?",
   "@couldNotReachYourPaperlessServer": {},
   "couldNotUpdateCorrespondent": "Dopisnika ni bilo možno posodobiti, poskusi ponovno.",
@@ -872,6 +876,10 @@
   "@oops": {},
   "openInSystemViewer": "Odpri v sistemskem prikazovalniku",
   "@openInSystemViewer": {},
+  "openInWebUi": "Open in web interface",
+  "@openInWebUi": {
+    "description": "Tooltip of the button that opens the document in the Paperless-ngx web interface"
+  },
   "or": "ali",
   "@or": {
     "description": "Used on the scanner page between both main actions when no scans have been captured."

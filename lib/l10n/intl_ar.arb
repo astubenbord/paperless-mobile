@@ -334,6 +334,10 @@
   "couldNotLoadUsers": "Could not load users, please try again.",
   "couldNotOpenFilePermissionDenied": "تعذر فتح الملف: تم رفض الإذن.",
   "@couldNotOpenFilePermissionDenied": {},
+  "couldNotOpenWebUi": "Could not open the web interface.",
+  "@couldNotOpenWebUi": {
+    "description": "Error shown when no app could open the document in the Paperless-ngx web interface"
+  },
   "couldNotReachYourPaperlessServer": "لا يمكن الوصول إلى خادوم paperless عندك. هل أنت متأكد من أنه قيد التشغيل؟",
   "@couldNotReachYourPaperlessServer": {},
   "couldNotUpdateCorrespondent": "تعذّر إنشاء المراسل؛ يُرجى المحاولة مرة أخرى.",
@@ -872,6 +876,10 @@
   "@oops": {},
   "openInSystemViewer": "فتح في عارض النظام",
   "@openInSystemViewer": {},
+  "openInWebUi": "Open in web interface",
+  "@openInWebUi": {
+    "description": "Tooltip of the button that opens the document in the Paperless-ngx web interface"
+  },
   "or": "أو",
   "@or": {
     "description": "Used on the scanner page between both main actions when no scans have been captured."
