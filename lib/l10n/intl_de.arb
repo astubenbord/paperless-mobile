@@ -1026,6 +1026,14 @@
   "@showAll": {
     "description": "Button label shown on a saved view preview to open this view in the documents page"
   },
+  "showFileNameOnUpload": "Dateiname beim Hochladen anzeigen",
+  "@showFileNameOnUpload": {
+    "description": "Label of the setting that shows or hides the file name field when preparing an upload"
+  },
+  "showFileNameOnUploadDescription": "Zeigt beim Vorbereiten eines Uploads das Dateinamen-Feld und die Option, es mit dem Titel zu synchronisieren. Ausgeblendet folgt der Dateiname dem Titel oder behält bei geteilten Dateien den Originalnamen.",
+  "@showFileNameOnUploadDescription": {
+    "description": "Description of the setting that shows or hides the file name field when preparing an upload"
+  },
   "showInSidebar": "In Seitenleiste zeigen",
   "@showInSidebar": {},
   "showOnDashboard": "Auf Startseite zeigen",

@@ -1044,6 +1044,14 @@
   "@showAll": {
     "description": "Button label shown on a saved view preview to open this view in the documents page"
   },
+  "showFileNameOnUpload": "Show file name on upload",
+  "@showFileNameOnUpload": {
+    "description": "Label of the setting that shows or hides the file name field when preparing an upload"
+  },
+  "showFileNameOnUploadDescription": "Show the file name field and the option to synchronize it with the title when preparing an upload. If hidden, the file name follows the title, or keeps the original name of shared files.",
+  "@showFileNameOnUploadDescription": {
+    "description": "Description of the setting that shows or hides the file name field when preparing an upload"
+  },
   "showInSidebar": "Show in sidebar",
   "@showInSidebar": {},
   "showOnDashboard": "Show on dashboard",
