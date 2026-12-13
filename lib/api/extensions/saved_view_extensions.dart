@@ -17,9 +17,26 @@ extension SavedViewExtension on SavedView {
     );
   }
 
+  bool isVisibleOnDashboard(UiSettingsViewSettingsSavedViews? settings) {
+    final visibleIds = settings?.dashboardViewsVisibleIds;
+    if (visibleIds != null) {
+      return visibleIds.contains(id);
+    }
+    return showOnDashboard ?? false;
+  }
+
+  bool isVisibleInSidebar(UiSettingsViewSettingsSavedViews? settings) {
+    final visibleIds = settings?.sidebarViewsVisibleIds;
+    if (visibleIds != null) {
+      return visibleIds.contains(id);
+    }
+    return showInSidebar ?? false;
+  }
+
   SavedViewRequest toRequest() {
     return SavedViewRequest(
       name: name,
+      icon: icon ?? IconEnum.funnel,
       filterRules: filterRules
           .map(
             (e) => SavedViewFilterRuleRequest(
@@ -30,15 +47,18 @@ extension SavedViewExtension on SavedView {
           .toList(),
       sortField: sortField,
       sortReverse: sortReverse,
+      pageSize: pageSize,
+      displayMode: displayMode,
+      displayFields: displayFields,
       owner: owner,
       setPermissions: SetPermissions(
         view: SetPermissionsScope(
-          users: permissions.view?.users ?? const [],
-          groups: permissions.view?.groups ?? const [],
+          users: permissions?.view?.users ?? const [],
+          groups: permissions?.view?.groups ?? const [],
         ),
         change: SetPermissionsScope(
-          users: permissions.change?.users ?? const [],
-          groups: permissions.change?.groups ?? const [],
+          users: permissions?.change?.users ?? const [],
+          groups: permissions?.change?.groups ?? const [],
         ),
       ),
     );

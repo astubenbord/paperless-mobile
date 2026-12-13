@@ -25,11 +25,26 @@ extension FilterRuleToDocumentFilterExtension on SavedViewFilterRule {
         case RuleTypeEnum.hasCustomFieldValue:
           return filter.copyWith(customFieldValue: value!);
         case RuleTypeEnum.hasCustomFields:
-          return filter.copyWith(customFieldsAll: _parseIds(value));
+          return filter.copyWith(
+            customFieldsAll: _mergeUniqueIds(
+              filter.customFieldsAll,
+              _parseIds(value),
+            ),
+          );
         case RuleTypeEnum.hasCustomFieldIn:
-          return filter.copyWith(customFieldsAny: _parseIds(value));
+          return filter.copyWith(
+            customFieldsAny: _mergeUniqueIds(
+              filter.customFieldsAny,
+              _parseIds(value),
+            ),
+          );
         case RuleTypeEnum.doesNotHaveCustomFieldIn:
-          return filter.copyWith(customFieldsNone: _parseIds(value));
+          return filter.copyWith(
+            customFieldsNone: _mergeUniqueIds(
+              filter.customFieldsNone,
+              _parseIds(value),
+            ),
+          );
         case RuleTypeEnum.doesNotHaveCustomField:
           return filter.copyWith(hasCustomFields: _parseBool(value));
         case RuleTypeEnum.customFieldsQuery:
@@ -48,26 +63,31 @@ extension FilterRuleToDocumentFilterExtension on SavedViewFilterRule {
           return filter.copyWith(
             documentType: value == null
                 ? const NotAssignedIdQueryParameter()
-                : IncludeIdsQueryParameter(
-                    ids: value!.split(',').map(int.parse).toList(),
-                  ),
+                : value == '-1'
+                ? const AnyAssignedIdQueryParameter()
+                : IncludeIdsQueryParameter(ids: _parseIds(value)),
           );
         case RuleTypeEnum.hasDocumentTypeIn:
           return filter.copyWith(
-            documentType: IncludeIdsQueryParameter(
-              ids: value!.split(',').map(int.parse).toList(),
+            documentType: _mergeIncludeIdParameter(
+              filter.documentType,
+              _parseIds(value),
             ),
           );
         case RuleTypeEnum.correspondentIs:
           return filter.copyWith(
             correspondent: value == null
                 ? const NotAssignedIdQueryParameter()
+                : value == '-1'
+                ? const AnyAssignedIdQueryParameter()
                 : IncludeIdsQueryParameter(ids: [int.parse(value!)]),
           );
         case RuleTypeEnum.storagePathIs:
           return filter.copyWith(
             storagePath: value == null
                 ? const NotAssignedIdQueryParameter()
+                : value == '-1'
+                ? const AnyAssignedIdQueryParameter()
                 : IncludeIdsQueryParameter(ids: [int.parse(value!)]),
           );
         case RuleTypeEnum.hasAnyTag:
@@ -237,14 +257,13 @@ extension FilterRuleToDocumentFilterExtension on SavedViewFilterRule {
         case RuleTypeEnum.moreLikeThis:
           return filter.copyWith(moreLike: int.parse(value!));
         case RuleTypeEnum.hasTagsIn:
+          final newIds = _parseIds(value);
           return filter.copyWith(
-            tags: IdsTagsQuery(
-              include: value!.split(',').map(int.parse).toList(),
-              exclude: switch (filter.tags) {
-                IdsTagsQuery(exclude: var e) => e,
-                _ => [],
-              },
-            ),
+            tags: switch (filter.tags) {
+              AnyAssignedTagsQuery(tagIds: var existing) =>
+                AnyAssignedTagsQuery(tagIds: _mergeUniqueIds(existing, newIds)),
+              _ => AnyAssignedTagsQuery(tagIds: newIds),
+            },
           );
         case RuleTypeEnum.asnGreaterThan:
           return filter.copyWith(
@@ -260,43 +279,48 @@ extension FilterRuleToDocumentFilterExtension on SavedViewFilterRule {
           );
         case RuleTypeEnum.hasCorrespondentIn:
           return filter.copyWith(
-            correspondent: IncludeIdsQueryParameter(
-              ids: value!.split(',').map(int.parse).toList(),
+            correspondent: _mergeIncludeIdParameter(
+              filter.correspondent,
+              _parseIds(value),
             ),
           );
         case RuleTypeEnum.doesNotHaveCorrespondentIn:
           return filter.copyWith(
-            correspondent: IdQueryParameter.exclude(
-              ids: value!.split(',').map(int.parse).toList(),
+            correspondent: _mergeExcludeIdParameter(
+              filter.correspondent,
+              _parseIds(value),
             ),
           );
         case RuleTypeEnum.doesNotHaveDocumentTypeIn:
           return filter.copyWith(
-            documentType: IdQueryParameter.exclude(
-              ids: value!.split(',').map(int.parse).toList(),
+            documentType: _mergeExcludeIdParameter(
+              filter.documentType,
+              _parseIds(value),
             ),
           );
         case RuleTypeEnum.hasStoragePathIn:
           return filter.copyWith(
-            storagePath: IdQueryParameter.include(
-              ids: value!.split(',').map(int.parse).toList(),
+            storagePath: _mergeIncludeIdParameter(
+              filter.storagePath,
+              _parseIds(value),
             ),
           );
         case RuleTypeEnum.doesNotHaveStoragePathIn:
           return filter.copyWith(
-            storagePath: IdQueryParameter.exclude(
-              ids: value!.split(',').map(int.parse).toList(),
+            storagePath: _mergeExcludeIdParameter(
+              filter.storagePath,
+              _parseIds(value),
             ),
           );
         case RuleTypeEnum.ownerIs:
           return filter.copyWith(
-            owner: IdQueryParameter.single(id: int.parse(value!)),
+            owner: value == null
+                ? const NotAssignedIdQueryParameter()
+                : IdQueryParameter.single(id: int.parse(value!)),
           );
         case RuleTypeEnum.hasOwnerIn:
           return filter.copyWith(
-            owner: IncludeIdsQueryParameter(
-              ids: value!.split(',').map(int.parse).toList(),
-            ),
+            owner: _mergeIncludeIdParameter(filter.owner, _parseIds(value)),
           );
         case RuleTypeEnum.doesNotHaveOwner:
           return filter.copyWith(
@@ -306,9 +330,7 @@ extension FilterRuleToDocumentFilterExtension on SavedViewFilterRule {
           );
         case RuleTypeEnum.doesNotHaveOwnerIn:
           return filter.copyWith(
-            owner: IdQueryParameter.exclude(
-              ids: value!.split(',').map(int.parse).toList(),
-            ),
+            owner: _mergeExcludeIdParameter(filter.owner, _parseIds(value)),
           );
         case RuleTypeEnum.createdTo:
           if (filter.created is AbsoluteDateRangeQuery) {
@@ -374,7 +396,38 @@ extension FilterRuleToDocumentFilterExtension on SavedViewFilterRule {
   }
 
   static List<int> _parseIds(String? value) =>
-      value!.split(',').map(int.parse).toList();
+      value!.split(',').map((s) => int.parse(s.trim())).toList();
+
+  static List<int> _mergeUniqueIds(List<int>? existing, List<int> additions) {
+    final merged = <int>[...?existing];
+    for (final id in additions) {
+      if (!merged.contains(id)) merged.add(id);
+    }
+    return merged;
+  }
+
+  static IdQueryParameter _mergeIncludeIdParameter(
+    IdQueryParameter current,
+    List<int> additions,
+  ) {
+    final existing = switch (current) {
+      IncludeIdsQueryParameter(:final ids) => ids,
+      SingleIdQueryParameter(:final id) => [id],
+      _ => const <int>[],
+    };
+    return IncludeIdsQueryParameter(ids: _mergeUniqueIds(existing, additions));
+  }
+
+  static IdQueryParameter _mergeExcludeIdParameter(
+    IdQueryParameter current,
+    List<int> additions,
+  ) {
+    final existing = switch (current) {
+      ExcludeIdsQueryParameter(:final ids) => ids,
+      _ => const <int>[],
+    };
+    return IdQueryParameter.exclude(ids: _mergeUniqueIds(existing, additions));
+  }
 
   DocumentFilter _parseFulltextQuery(DocumentFilter filter) {
     assert(value != null);
@@ -556,6 +609,13 @@ extension ToFilterRuleExtension on DocumentFilter {
     final tagRules = switch (tags) {
       NotAssignedTagsQuery() => [
         SavedViewFilterRule(ruleType: RuleTypeEnum.hasAnyTag, value: 'false'),
+      ],
+      AnyAssignedTagsQuery(tagIds: var tagIds) when tagIds.isNotEmpty => [
+        for (final id in tagIds)
+          SavedViewFilterRule(
+            ruleType: RuleTypeEnum.hasTagsIn,
+            value: id.toString(),
+          ),
       ],
       AnyAssignedTagsQuery() => [
         SavedViewFilterRule(ruleType: RuleTypeEnum.hasAnyTag, value: 'true'),

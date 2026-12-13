@@ -37,8 +37,17 @@ Future<List<T>> getCollection<T>(
       ),
       queryParameters: queryParams,
     );
-    final Map<String, dynamic>? body = response.data;
-    if (body == null || body['count'] == 0) {
+    final dynamic rawBody = response.data;
+    if (rawBody == null) {
+      return <T>[];
+    }
+    if (rawBody is List<dynamic>) {
+      return _collectionFromJson(
+        _CollectionFromJsonSerializationParams(fromJson, rawBody),
+      );
+    }
+    final body = rawBody as Map<String, dynamic>;
+    if (body['count'] == 0) {
       return <T>[];
     } else {
       return _collectionFromJson(
@@ -47,13 +56,6 @@ Future<List<T>> getCollection<T>(
           body['results'] as List<dynamic>,
         ),
       );
-      // return compute(
-      //   _collectionFromJson,
-      //   _CollectionFromJsonSerializationParams(
-      //     fromJson,
-      //     (body['results'] ?? []).cast<Map<String, dynamic>>(),
-      //   ),
-      // );
     }
   } on DioException catch (exception) {
     throw exception.unravel(orElse: PaperlessApiException(errorCode));
