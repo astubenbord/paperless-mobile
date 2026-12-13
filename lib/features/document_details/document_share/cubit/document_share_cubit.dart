@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:paperless_mobile/api/paperless_api.dart';
 import 'package:paperless_mobile/core/repository/document_repository.dart';
 import 'package:paperless_mobile/core/service/file_service.dart';
+import 'package:paperless_mobile/features/settings/model/file_name_option.dart';
 import 'package:share_plus/share_plus.dart';
 
 part 'document_share_state.dart';
@@ -17,7 +18,10 @@ class DocumentShareCubit extends Cubit<DocumentShareState> {
     required this.documentId,
   }) : super(const DocumentShareInitial());
 
-  Future<void> shareDocument({bool shareOriginal = false}) async {
+  Future<void> shareDocument({
+    bool shareOriginal = false,
+    FileNameOption fileNameOption = FileNameOption.paperlessDefault,
+  }) async {
     emit(const DocumentShareInProgress(0.0));
     try {
       final documentResult = await _documentRepository
@@ -31,6 +35,7 @@ class DocumentShareCubit extends Cubit<DocumentShareState> {
         documentId,
         original: shareOriginal,
         type: PaperlessDirectoryType.temporary,
+        fileNameOption: fileNameOption,
       );
       await _api.downloadToFile(
         documentId,
