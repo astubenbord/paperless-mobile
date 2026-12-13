@@ -21,6 +21,7 @@ class GlobalSettings {
     this.defaultShareType = FileDownloadType.alwaysAsk,
     this.enforceSinglePagePdfUpload = false,
     this.skipDocumentPreprarationOnUpload = false,
+    this.showFileNameOnUpload = true,
     this.disableAnimations = false,
     this.knownHosts = const [],
     this.scannerParameters = const ScannerParameters(),
@@ -35,6 +36,7 @@ class GlobalSettings {
   final FileDownloadType defaultShareType;
   final bool enforceSinglePagePdfUpload;
   final bool skipDocumentPreprarationOnUpload;
+  final bool showFileNameOnUpload;
   final bool disableAnimations;
   final List<String> knownHosts;
   final ScannerParameters scannerParameters;
