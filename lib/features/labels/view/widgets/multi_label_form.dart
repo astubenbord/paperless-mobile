@@ -249,27 +249,28 @@ class _MultiLabelFormState<T extends Label> extends State<MultiLabelForm<T>> {
   }
 
   Widget _buildIncludeExcludeButtonGroup() {
-    return Flexible(
-      child: SegmentedButton<SelectionType>(
-        showSelectedIcon: false,
-        multiSelectionEnabled: false,
-        selected: {_selectionType},
-        onSelectionChanged: (newSelection) {
-          setState(() {
-            _selectionType = newSelection.first;
-          });
-        },
-        segments: [
-          ButtonSegment(
-            value: SelectionType.include,
-            label: Text(S.of(context)!.include),
-          ),
-          ButtonSegment(
-            value: SelectionType.exclude,
-            label: Text(S.of(context)!.exclude),
-          ),
-        ],
-      ),
+    // Not wrapped in Flexible: next to the Expanded option list, a Flexible
+    // would reserve half of the height for this button group, leaving the
+    // list only the other half (#684).
+    return SegmentedButton<SelectionType>(
+      showSelectedIcon: false,
+      multiSelectionEnabled: false,
+      selected: {_selectionType},
+      onSelectionChanged: (newSelection) {
+        setState(() {
+          _selectionType = newSelection.first;
+        });
+      },
+      segments: [
+        ButtonSegment(
+          value: SelectionType.include,
+          label: Text(S.of(context)!.include),
+        ),
+        ButtonSegment(
+          value: SelectionType.exclude,
+          label: Text(S.of(context)!.exclude),
+        ),
+      ],
     );
   }
 }
