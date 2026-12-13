@@ -11,6 +11,7 @@ import 'package:paperless_mobile/features/scanner/models/auto_capture_config.dar
 import 'package:paperless_mobile/features/scanner/models/debug_stage.dart';
 import 'package:paperless_mobile/features/scanner/models/document_frame.dart';
 import 'package:paperless_mobile/features/scanner/models/scan_result.dart';
+import 'package:paperless_mobile/features/scanner/models/torch_session.dart';
 import 'package:paperless_mobile/features/scanner/models/transient_scan_result.dart';
 import 'package:paperless_mobile/features/scanner/processing/detect_edges_from_file.dart';
 import 'package:paperless_mobile/features/scanner/processing/image_edit.dart';
@@ -96,14 +97,25 @@ class _PaperlessMobileDocumentScannerState
   late bool _autoCaptureEnabled;
   CameraController? _controller;
   DebugStage _debugStage = DebugStage.none;
-  bool _isTorchActive = false;
+  final TorchSession _torch = TorchSession();
   bool _handlingSystemBack = false;
   bool _isSettingsOpen = false;
 
   void _setController(CameraController? controller) {
-    if (controller != _controller) {
-      _controller = controller;
-      _isTorchActive = false;
+    if (controller == _controller) return;
+    _controller = controller;
+    if (controller != null) {
+      unawaited(_restoreTorch(controller));
+    }
+  }
+
+  /// Turns the torch back on for a new camera if the user left it on.
+  Future<void> _restoreTorch(CameraController controller) async {
+    if (await _torch.applyTo(controller.setFlashMode)) return;
+    // Only give up if the camera that refused is still the one in use; a
+    // capture may have disposed it in the meantime.
+    if (mounted && controller == _controller) {
+      setState(_torch.disable);
     }
   }
 
@@ -888,14 +900,12 @@ class _PaperlessMobileDocumentScannerState
       onPressed: () async {
         final controller = _controller;
         if (controller == null || !controller.value.isInitialized) return;
-        final wantTorch = !_isTorchActive;
-        await controller.setFlashMode(
-          wantTorch ? FlashMode.torch : FlashMode.off,
-        );
-        setState(() => _isTorchActive = wantTorch);
+        if (await _torch.toggle(controller.setFlashMode) && mounted) {
+          setState(() {});
+        }
       },
       icon: Icon(
-        _isTorchActive ? Icons.flashlight_off : Icons.flashlight_on,
+        _torch.enabled ? Icons.flashlight_off : Icons.flashlight_on,
         size: 32,
       ),
     );
