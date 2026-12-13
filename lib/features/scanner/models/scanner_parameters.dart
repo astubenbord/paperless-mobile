@@ -3,6 +3,7 @@ import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:paperless_mobile/features/scanner/models/edge_detection_config.dart';
 import 'package:paperless_mobile/features/scanner/models/auto_capture_config.dart';
+import 'package:paperless_mobile/features/scanner/models/scan_result.dart';
 
 part 'scanner_parameters.g.dart';
 
@@ -22,6 +23,7 @@ class ScannerParameters {
     this.distanceThreshold = 50.0,
     this.minConsecutiveSimilarFrames = 3,
     this.resolutionPreset = 'max',
+    this.defaultColorFilter = ScanColorFilter.none,
   });
 
   // EdgeDetectionConfig defaults (fast preset)
@@ -41,6 +43,9 @@ class ScannerParameters {
 
   // Camera resolution
   final String resolutionPreset;
+
+  /// Color filter preselected when editing a newly captured or imported page.
+  final ScanColorFilter defaultColorFilter;
 
   ResolutionPreset get resolutionPresetValue {
     return ResolutionPreset.values.firstWhere(

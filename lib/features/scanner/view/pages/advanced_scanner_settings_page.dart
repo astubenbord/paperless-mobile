@@ -4,6 +4,7 @@ import 'package:paperless_mobile/core/extensions/context_extensions.dart';
 import 'package:paperless_mobile/core/store/bloc/global_settings_builder.dart';
 import 'package:paperless_mobile/core/store/slices/global_settings.dart';
 import 'package:paperless_mobile/features/scanner/models/scanner_parameters.dart';
+import 'package:paperless_mobile/features/scanner/models/scan_result.dart';
 import 'package:paperless_mobile/generated/l10n/app_localizations.dart';
 
 class AdvancedScannerSettingsPage extends StatefulWidget {
@@ -38,6 +39,68 @@ class _AdvancedScannerSettingsPageState
         (state) => state.copyWith(scannerParameters: _localParams!),
       );
     }
+  }
+
+  Widget _buildDefaultColorFilterSetting(ScannerParameters current) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            S.of(context)!.scannerParameterDefaultColorFilter,
+            style: theme.textTheme.bodyLarge?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            S.of(context)!.scannerParameterDefaultColorFilterDescription,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 12),
+          DropdownButtonFormField<ScanColorFilter>(
+            key: ValueKey(current.defaultColorFilter),
+            initialValue: current.defaultColorFilter,
+            decoration: InputDecoration(
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 8,
+              ),
+            ),
+            items: [
+              for (final filter in ScanColorFilter.values)
+                DropdownMenuItem(
+                  value: filter,
+                  child: Text(_colorFilterLabel(filter)),
+                ),
+            ],
+            onChanged: (filter) {
+              if (filter != null) {
+                _updateParam((p) => p.copyWith(defaultColorFilter: filter));
+                _persistParams();
+              }
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _colorFilterLabel(ScanColorFilter filter) {
+    return switch (filter) {
+      ScanColorFilter.none => S.of(context)!.scannerParameterColorFilterNone,
+      ScanColorFilter.greyscale =>
+        S.of(context)!.scannerParameterColorFilterGreyscale,
+      ScanColorFilter.blackAndWhite =>
+        S.of(context)!.scannerParameterColorFilterBlackAndWhite,
+    };
   }
 
   Widget _buildSectionHeader(String title) {
@@ -88,6 +151,10 @@ class _AdvancedScannerSettingsPageState
           body: ListView(
             padding: const EdgeInsets.only(bottom: 40),
             children: [
+              _buildSectionHeader(
+                S.of(context)!.scannerParameterImageEditing.toUpperCase(),
+              ),
+              _buildDefaultColorFilterSetting(current),
               _buildSectionHeader(
                 S.of(context)!.scannerParameterCameraSettings.toUpperCase(),
               ),

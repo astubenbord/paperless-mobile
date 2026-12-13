@@ -659,12 +659,19 @@ class _PaperlessMobileDocumentScannerState
       );
     }
 
-    // New capture: bytes already in memory.
+    // New capture: bytes already in memory. Starts with the user's default
+    // color filter (#503); re-edits above keep the filter of the scan.
     return ImageEditView(
       originalImageBytes: _capturedImageBytes!,
       originalImageSize: _capturedImageSize!,
       initialCropFrame: _capturedFrame!,
       initialCroppedBytes: _initialCroppedBytes,
+      initialColorFilter: context
+          .localStore
+          .state
+          .globalSettings
+          .scannerParameters
+          .defaultColorFilter,
       animateEntry: true,
       onConfirmed: _onImageEditConfirmed,
       onCancelled: _onImageEditCancelled,
