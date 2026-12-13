@@ -49,7 +49,14 @@ enum RuleTypeEnum {
   createdFrom(44),
   addedTo(45),
   addedFrom(46),
-  mimeTypeIs(47);
+  mimeTypeIs(47),
+  simpleTitle(48),
+  simpleText(49),
+  hasDuplicates(50),
+
+  /// Fallback for rule types introduced by newer paperless-ngx versions that
+  /// this app does not know yet. Such rules are ignored when applying filters.
+  unknown(-1);
 
   const RuleTypeEnum(this.value);
 

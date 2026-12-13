@@ -1,3 +1,5 @@
+// ignore_for_file: invalid_annotation_target
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:paperless_mobile/api/models/rule_type_enum.dart';
 
@@ -9,6 +11,7 @@ abstract class SavedViewFilterRule with _$SavedViewFilterRule {
   factory SavedViewFilterRule({
     // minimum: 0.0
     // maximum: 2.147483647E9
+    @JsonKey(unknownEnumValue: RuleTypeEnum.unknown)
     required RuleTypeEnum ruleType,
     String? value,
   }) = _SavedViewFilterRule;

@@ -160,6 +160,8 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
         return;
       }
 
+      await _sessionManager.getApiVersion();
+
       emit(Authenticated(localUserId: localUserId));
       logger.fd(
         'Switched to user $redactedId.',
@@ -261,11 +263,12 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
           ) ==
           ReachabilityStatus.reachable;
 
-      if (isPaperlessServerReachable) {
-      } else {
+      if (!isPaperlessServerReachable) {
         emit(ConnectionFailure(serverUrl: localUserData.serverUrl));
         return;
       }
+
+      await _sessionManager.getApiVersion();
 
       _store.setLoggedInAppUserId(restoreSessionUserId);
       emit(Authenticated(localUserId: restoreSessionUserId));
@@ -351,6 +354,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
       authToken: token,
       broadcast: false,
     );
+    await sessionManager.getApiVersion();
 
     final uiSettings = await _getUserProfile();
     final localUserId = _buildLocalUserId(uiSettings, serverUrl);
