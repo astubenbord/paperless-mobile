@@ -604,6 +604,22 @@
   "@fileFormatNotSupported": {},
   "fileName": "Nome file",
   "@fileName": {},
+  "fileNameOption": "File name for downloads and shares",
+  "@fileNameOption": {
+    "description": "Label of the setting that chooses how downloaded and shared files are named"
+  },
+  "fileNameOptionOriginalFileName": "Original file name",
+  "@fileNameOptionOriginalFileName": {
+    "description": "Option to name files like the originally uploaded file"
+  },
+  "fileNameOptionPaperlessDefault": "Paperless default (date, correspondent, title)",
+  "@fileNameOptionPaperlessDefault": {
+    "description": "Option to name files like Paperless-ngx does: created date, correspondent and title"
+  },
+  "fileNameOptionTitle": "Document title",
+  "@fileNameOptionTitle": {
+    "description": "Option to name files after the document title"
+  },
   "filterDocuments": "Filtra Documenti",
   "@filterDocuments": {
     "description": "Title of the document filter"

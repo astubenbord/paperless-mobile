@@ -6,7 +6,9 @@ import 'package:paperless_mobile/api/paperless_api.dart';
 import 'package:paperless_mobile/core/extensions/document_extensions.dart';
 import 'package:paperless_mobile/core/repository/change_notifier_mixin.dart';
 import 'package:paperless_mobile/core/service/file_service.dart';
+import 'package:paperless_mobile/core/util/local_file_name.dart';
 import 'package:paperless_mobile/features/logging/data/logger.dart';
+import 'package:paperless_mobile/features/settings/model/file_name_option.dart';
 import 'package:path/path.dart' as p;
 
 class AssignAsnRequest {
@@ -382,6 +384,7 @@ class DocumentRepository with ChangeNotifierMixin {
     int documentId, {
     bool original = false,
     PaperlessDirectoryType type = PaperlessDirectoryType.temporary,
+    FileNameOption fileNameOption = FileNameOption.paperlessDefault,
   }) async {
     final metadataResult = await getMetaDataQuery(documentId).fetch();
     final documentResult = await getDocumentQuery(documentId).fetch();
@@ -389,14 +392,13 @@ class DocumentRepository with ChangeNotifierMixin {
       throw metadataResult.error ?? documentResult.error;
     }
 
-    final metadata = metadataResult.data!;
-    final document = documentResult.data!;
-
-    final effectiveFilePath =
-        document.archivedFileName ??
-        document.originalFileName ??
-        metadata.mediaFilename;
-    if (effectiveFilePath == null) {
+    final fileName = localFileName(
+      documentResult.data!,
+      original: original,
+      option: fileNameOption,
+      mediaFilename: metadataResult.data!.mediaFilename,
+    );
+    if (fileName == null) {
       logger.fe(
         'No valid filename found for document $documentId',
         className: runtimeType.toString(),
@@ -404,8 +406,6 @@ class DocumentRepository with ChangeNotifierMixin {
       );
       throw Exception('No valid filename found for document $documentId');
     }
-    final normalizedPath = effectiveFilePath.replaceAll("/", " ");
-    final extension = original ? p.extension(normalizedPath) : '.pdf';
-    return "${FileService.instance.getDirectory(type).path}/${p.basenameWithoutExtension(normalizedPath)}$extension";
+    return p.join(FileService.instance.getDirectory(type).path, fileName);
   }
 }
