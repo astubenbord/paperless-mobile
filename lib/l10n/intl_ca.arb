@@ -334,6 +334,10 @@
   "couldNotLoadUsers": "No es poden carregar usuaris, prova de nou.",
   "couldNotOpenFilePermissionDenied": "No es pot obrir arxiu: Accés denegat.",
   "@couldNotOpenFilePermissionDenied": {},
+  "couldNotOpenWebUi": "Could not open the web interface.",
+  "@couldNotOpenWebUi": {
+    "description": "Error shown when no app could open the document in the Paperless-ngx web interface"
+  },
   "couldNotReachYourPaperlessServer": "No es pot connectar al saervidor, està funcionant?",
   "@couldNotReachYourPaperlessServer": {},
   "couldNotUpdateCorrespondent": "No es pot actualitzar corresponsal, prova de nou.",
@@ -872,6 +876,10 @@
   "@oops": {},
   "openInSystemViewer": "Obrir amb visualitzador del sistema",
   "@openInSystemViewer": {},
+  "openInWebUi": "Open in web interface",
+  "@openInWebUi": {
+    "description": "Tooltip of the button that opens the document in the Paperless-ngx web interface"
+  },
   "or": "o",
   "@or": {
     "description": "Used on the scanner page between both main actions when no scans have been captured."

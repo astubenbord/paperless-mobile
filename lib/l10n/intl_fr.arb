@@ -334,6 +334,10 @@
   "couldNotLoadUsers": "Could not load users, please try again.",
   "couldNotOpenFilePermissionDenied": "Impossible d'ouvrir le fichier : permission refusée.",
   "@couldNotOpenFilePermissionDenied": {},
+  "couldNotOpenWebUi": "Could not open the web interface.",
+  "@couldNotOpenWebUi": {
+    "description": "Error shown when no app could open the document in the Paperless-ngx web interface"
+  },
   "couldNotReachYourPaperlessServer": "Impossible d'atteindre votre serveur paperless, êtes-vous sûr qu'il est opérationnel ?",
   "@couldNotReachYourPaperlessServer": {},
   "couldNotUpdateCorrespondent": "Impossible de mettre à jour le correspondant, veuillez réessayer.",
@@ -872,6 +876,10 @@
   "@oops": {},
   "openInSystemViewer": "Ouvrir dans le lecteur système",
   "@openInSystemViewer": {},
+  "openInWebUi": "Open in web interface",
+  "@openInWebUi": {
+    "description": "Tooltip of the button that opens the document in the Paperless-ngx web interface"
+  },
   "or": "ou",
   "@or": {
     "description": "Used on the scanner page between both main actions when no scans have been captured."
