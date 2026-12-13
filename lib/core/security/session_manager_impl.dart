@@ -20,12 +20,23 @@ import 'package:paperless_mobile/features/login/server_connection/model/header_e
 /// an underlying [Dio] client which is injected into all services
 /// requiring authenticated access to the Paperless REST API.
 class SessionManagerImpl extends ValueNotifier<Dio> implements SessionManager {
-  static int? _apiVersion;
+  /// API version negotiated with the server, clamped to the range this app
+  /// supports. Kept per instance so that short-lived managers (e.g. for
+  /// reachability checks) cannot reset the version of the main session.
+  int? _apiVersion;
   @override
   Dio get client => value;
 
   SessionManagerImpl([List<Interceptor> interceptors = const []])
-    : super(_initDio(interceptors));
+    : super(_initDio(interceptors)) {
+    value.interceptors.insert(
+      interceptors.length,
+      ApiVersionHeaderInterceptor(() => _apiVersion),
+    );
+  }
+
+  static int _clampApiVersion(int apiVersion) =>
+      apiVersion.clamp(minSupportedApiVersion, latestSupportedApiVersion);
 
   static Dio _initDio(List<Interceptor> interceptors) {
     //en- and decoded by utf8 by default
@@ -48,7 +59,6 @@ class SessionManagerImpl extends ValueNotifier<Dio> implements SessionManager {
 
     dio.interceptors.addAll([
       ...interceptors,
-      ApiVersionHeaderInterceptor(() => _apiVersion),
       DioUnauthorizedInterceptor(),
       DioHttpErrorInterceptor(),
       DioOfflineInterceptor(),
@@ -90,6 +100,10 @@ class SessionManagerImpl extends ValueNotifier<Dio> implements SessionManager {
     }
 
     if (baseUrl != null) {
+      if (baseUrl != client.options.baseUrl) {
+        // A different server may speak a different API version.
+        _apiVersion = null;
+      }
       client.options.baseUrl = baseUrl;
     }
 
@@ -107,7 +121,9 @@ class SessionManagerImpl extends ValueNotifier<Dio> implements SessionManager {
       ]);
     }
 
-    SessionManagerImpl._apiVersion = apiVersion;
+    if (apiVersion != null) {
+      _apiVersion = _clampApiVersion(apiVersion);
+    }
 
     if (broadcast) {
       notifyListeners();
@@ -116,8 +132,8 @@ class SessionManagerImpl extends ValueNotifier<Dio> implements SessionManager {
 
   @override
   Future<int> getApiVersion() async {
-    if (SessionManagerImpl._apiVersion != null) {
-      return SessionManagerImpl._apiVersion!;
+    if (_apiVersion != null) {
+      return _apiVersion!;
     }
     try {
       final response = await client.head(
@@ -126,6 +142,11 @@ class SessionManagerImpl extends ValueNotifier<Dio> implements SessionManager {
       );
       final apiVersionHeader = response.headers.value('x-api-version');
       if (apiVersionHeader != null) {
+        // Cache the version so that all following requests ask the server for
+        // the API version this app was built against. Without it, newer
+        // servers answer in their latest format (e.g. v10 drops
+        // show_on_dashboard/show_in_sidebar from saved views).
+        _apiVersion = _clampApiVersion(int.parse(apiVersionHeader));
         return int.parse(apiVersionHeader);
       } else {
         logger.fw(
@@ -152,7 +173,7 @@ class SessionManagerImpl extends ValueNotifier<Dio> implements SessionManager {
     client.httpClientAdapter = IOHttpClientAdapter();
     client.options.baseUrl = '';
     client.options.headers.clear();
-    SessionManagerImpl._apiVersion = null;
+    _apiVersion = null;
     if (broadcast) {
       notifyListeners();
     }

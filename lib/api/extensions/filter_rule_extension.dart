@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:paperless_mobile/api/constants/filter_rules.dart';
 import 'package:paperless_mobile/api/converters/local_date_time_json_converter.dart';
 import 'package:paperless_mobile/api/models/query_parameters/asn_query_parameter.dart';
@@ -264,6 +265,18 @@ extension FilterRuleToDocumentFilterExtension on SavedViewFilterRule {
               ),
             );
           }
+        case RuleTypeEnum.customFieldsQuery ||
+            RuleTypeEnum.mimeTypeIs ||
+            RuleTypeEnum.simpleTitle ||
+            RuleTypeEnum.simpleText ||
+            RuleTypeEnum.hasDuplicates:
+          if (value == null) return filter;
+          return filter.copyWith(
+            passthroughRules: {
+              ...filter.passthroughRules,
+              ruleType.value: value!,
+            },
+          );
         default:
           logger.fw(
             'Unsupported filter rule: ${ruleType.name} (#${ruleType.value})',
@@ -643,6 +656,14 @@ extension ToFilterRuleExtension on DocumentFilter {
             value: mergedFulltextQueryRule,
           ),
         );
+    }
+    for (final MapEntry(key: ruleTypeValue, :value)
+        in passthroughRules.entries) {
+      final ruleType = RuleTypeEnum.values.firstWhereOrNull(
+        (e) => e.value == ruleTypeValue,
+      );
+      if (ruleType == null) continue;
+      filterRules.add(SavedViewFilterRule(ruleType: ruleType, value: value));
     }
     return filterRules;
   }

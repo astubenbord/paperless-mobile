@@ -39,7 +39,23 @@ abstract class DocumentFilter with _$DocumentFilter {
     int? selectedView,
     List<String>? fields,
     List<int>? documentIds,
+
+    /// Saved view rules that have no dedicated field in this filter (e.g.
+    /// custom field queries). Keyed by [RuleTypeEnum.value], the raw rule
+    /// value is sent unchanged as query parameter (see
+    /// [passthroughQueryParameterNames]) and written back when the filter is
+    /// converted to saved view rules again.
+    @Default(<int, String>{}) Map<int, String> passthroughRules,
   }) = _DocumentFilter;
+
+  /// Query parameter used by paperless-ngx for each pass-through rule type.
+  static final Map<RuleTypeEnum, String> passthroughQueryParameterNames = {
+    RuleTypeEnum.customFieldsQuery: 'custom_field_query',
+    RuleTypeEnum.mimeTypeIs: 'mime_type',
+    RuleTypeEnum.simpleTitle: 'title_search',
+    RuleTypeEnum.simpleText: 'text',
+    RuleTypeEnum.hasDuplicates: 'has_duplicates',
+  };
 
   bool get forceExtendedQuery {
     debugPrint(
@@ -72,6 +88,7 @@ abstract class DocumentFilter with _$DocumentFilter {
       if (fields?.isNotEmpty ?? false) MapEntry('fields', fields!.join(",")),
       if (documentIds?.isNotEmpty ?? false)
         MapEntry('id__in', documentIds!.join(",")),
+      ..._passthroughQueryParameters(),
     ];
 
     // Reverse ordering can also be encoded using &reverse=1
@@ -126,7 +143,25 @@ abstract class DocumentFilter with _$DocumentFilter {
       _ => 1,
     },
     (query.queryText?.isNotEmpty ?? false) ? 1 : 0,
+    passthroughRules.length,
   ].fold(0, (previousValue, element) => previousValue + element);
+
+  Iterable<MapEntry<String, dynamic>> _passthroughQueryParameters() sync* {
+    for (final MapEntry(key: ruleTypeValue, :value)
+        in passthroughRules.entries) {
+      final ruleType = RuleTypeEnum.values.firstWhereOrNull(
+        (e) => e.value == ruleTypeValue,
+      );
+      final name = passthroughQueryParameterNames[ruleType];
+      if (name == null) continue;
+      yield MapEntry(
+        name,
+        ruleType == RuleTypeEnum.hasDuplicates
+            ? ((value == 'true' || value == '1') ? 1 : 0)
+            : value,
+      );
+    }
+  }
 
   factory DocumentFilter.fromJson(Map<String, dynamic> json) =>
       _$DocumentFilterFromJson(json);
