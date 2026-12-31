@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:paperless_mobile/api/paperless_api.dart';
@@ -497,47 +497,42 @@ class _ScannerPageState extends State<ScannerPage>
   }
 
   void _onUploadFromFilesystem() async {
-    FilePickerResult? result = await FilePicker.platform.pickFiles(
+    final file = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: supportedFileExtensions
           .map((e) => e.replaceAll(".", ""))
           .toList(),
-      withData: true,
-      allowMultiple: false,
     );
-    if (result?.files.single.path != null) {
-      final path = result!.files.single.path!;
-      final extension = p.extension(path);
-      final filename = p.basenameWithoutExtension(path);
-      File file = File(path);
-      if (!supportedFileExtensions.contains(extension.toLowerCase())) {
-        if (!mounted) return;
-        showErrorMessage(
-          context,
-          const PaperlessApiException(ErrorCode.unsupportedFileFormat),
-        );
-        return;
-      }
-      if (!mounted) return;
-      DocumentUploadRoute(
-        $extra: file.readAsBytes(),
-        filename: filename,
-        title: filename,
-        fileExtension: extension,
-      ).push<DocumentUploadResult>(context);
-      // if (uploadResult.success && uploadResult.taskId != null) {
-      //   context
-      //       .read<PendingTasksNotifier>()
-      //       .listenToTaskChanges(uploadResult.taskId!);
-      // }
+    if (file == null || !mounted) {
+      return;
     }
+    final extension = p.extension(file.name);
+    final filename = p.basenameWithoutExtension(file.name);
+    if (!supportedFileExtensions.contains(extension.toLowerCase())) {
+      showErrorMessage(
+        context,
+        const PaperlessApiException(ErrorCode.unsupportedFileFormat),
+      );
+      return;
+    }
+    DocumentUploadRoute(
+      $extra: file.readAsBytes(),
+      filename: filename,
+      title: filename,
+      fileExtension: extension,
+    ).push<DocumentUploadResult>(context);
+    // if (uploadResult.success && uploadResult.taskId != null) {
+    //   context
+    //       .read<PendingTasksNotifier>()
+    //       .listenToTaskChanges(uploadResult.taskId!);
+    // }
   }
 
   ///
   /// Returns the file bytes of either a single file or multiple images concatenated into a single pdf.
   ///
   Future<AssembledFile> _assembleFileBytes(
-    final List<File> files, {
+    List<File> files, {
     bool forcePdf = false,
   }) async {
     assert(files.isNotEmpty);

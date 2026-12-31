@@ -6,7 +6,7 @@ sealed class AuthenticationState {
   bool get isAuthenticated => this is Authenticated;
 }
 
-class Unauthenticated extends AuthenticationState with EquatableMixin {
+class Unauthenticated extends AuthenticationState with Equatable {
   final bool redirectToAccountSelection;
 
   const Unauthenticated({this.redirectToAccountSelection = false});
@@ -32,7 +32,7 @@ class LoggingOutState extends AuthenticationState {
   const LoggingOutState();
 }
 
-class Authenticated extends AuthenticationState with EquatableMixin {
+class Authenticated extends AuthenticationState with Equatable {
   final String localUserId;
 
   const Authenticated({required this.localUserId});
@@ -51,7 +51,7 @@ class ConnectionFailure extends AuthenticationState {
   ConnectionFailure({required this.serverUrl});
 }
 
-class AuthenticationError extends AuthenticationState with EquatableMixin {
+class AuthenticationError extends AuthenticationState with Equatable {
   final dynamic error;
   final String serverUrl;
   final ClientCertificate? clientCertificate;

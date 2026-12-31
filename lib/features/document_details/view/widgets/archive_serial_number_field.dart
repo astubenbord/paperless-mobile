@@ -1,5 +1,5 @@
 import 'package:cached_query_flutter/cached_query_flutter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:paperless_mobile/api/paperless_api.dart';
 import 'package:paperless_mobile/core/bloc/connectivity_cubit.dart';
@@ -36,6 +36,20 @@ class _ArchiveSerialNumberFieldState extends State<ArchiveSerialNumberField> {
       text: widget.initialValue?.toString(),
     )..addListener(_onTextChanged);
     _showClearButton = widget.initialValue != null;
+  }
+
+  @override
+  void didUpdateWidget(ArchiveSerialNumberField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.initialValue != widget.initialValue) {
+      _asnEditingController.text = widget.initialValue?.toString() ?? '';
+    }
+  }
+
+  @override
+  void dispose() {
+    _asnEditingController.dispose();
+    super.dispose();
   }
 
   void _onTextChanged() {
@@ -124,18 +138,8 @@ class _ArchiveSerialNumberFieldState extends State<ArchiveSerialNumberField> {
     bool auto = false,
   }) async {
     FocusScope.of(context).unfocus();
-    int? asn;
-    if (!auto) {
-      final value = _asnEditingController.text;
-      asn = int.tryParse(value);
-    }
-    await assignAsn(AssignAsnRequest(auto: auto, asn: asn));
-    _onAsnUpdated();
-  }
-
-  void _onAsnUpdated() {
     setState(() => _errors = {});
-    FocusScope.of(context).unfocus();
-    showSnackBar(context, S.of(context)!.archiveSerialNumberUpdated);
+    final asn = auto ? null : int.tryParse(_asnEditingController.text);
+    await assignAsn(AssignAsnRequest(auto: auto, asn: asn));
   }
 }

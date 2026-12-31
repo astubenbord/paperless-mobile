@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:paperless_mobile/features/settings/view/widgets/user_avatar.dart';
 
 class UserAccountListTile extends StatelessWidget {

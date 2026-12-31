@@ -11,7 +11,7 @@ part 'task_filter_options.g.dart';
 
 @CopyWith()
 @JsonSerializable(createFactory: false, includeIfNull: false)
-class TaskFilterOptions with EquatableMixin {
+class TaskFilterOptions with Equatable {
   final bool? acknowledged;
   final StatusEnum? status;
   final String? taskId;

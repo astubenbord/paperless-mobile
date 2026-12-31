@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A fallback viewer displayed when the document's MIME type is not supported
 /// for in-app viewing.

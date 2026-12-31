@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:paperless_mobile/api/paperless_api.dart';
 
 class PendingTasksNotifier extends ValueNotifier<Map<String, TasksView>> {

@@ -1,4 +1,5 @@
 {
+  "@@locale": "ca",
   "aboutThisApp": "Sobre l'app",
   "@aboutThisApp": {
     "description": "Label for about this app tile displayed in the drawer"
@@ -145,6 +146,15 @@
   "@authenticationFailedPleaseTryAgain": {},
   "auto": "Auto",
   "@auto": {},
+  "autoCapture": "Auto Capture",
+  "@autoCapture": {
+    "description": "label displayed for the auto-capture option in the document scanner settings"
+  },
+  "autoCaptureDescription": "Automatically capture a photo when the frame is stable.",
+  "autoCaptureDisabled": "Auto Capture disabled",
+  "autoCaptureDisabledDescription": "Requires live detection to be enabled.",
+  "autoCaptureModeEnabled": "Auto capture enabled",
+  "autoCaptureReEnableDescription": "Will resume when live detection is back on.",
   "backToLogin": "Torna a inici de sessió",
   "before": "Abans",
   "@before": {},
@@ -200,6 +210,7 @@
   "@clientcertificate": {},
   "close": "Tanca",
   "@close": {},
+  "collapseScanSettingsTooltip": "Collapse scan assist",
   "color": "Color",
   "@color": {},
   "colors": "Colors",
@@ -505,6 +516,8 @@
     "description": "Warning message shown when the user tries to close a route without saving the changes."
   },
   "discardFile": "Desestimar arxiu?",
+  "discardRemainingScans": "Discard remaining scans?",
+  "discardScannedDocuments": "Are you sure you want to discard the scanned documents?",
   "discardSharedFileHint": "El fitxer compartit encara no s'ha processat. Descartar el fitxer?",
   "disconnect": "Desconnectar",
   "@disconnect": {
@@ -607,6 +620,90 @@
   "filterDocuments": "Filtra Documents",
   "@filterDocuments": {
     "description": "Title of the document filter"
+  },
+  "filterSectionDates": "Dates",
+  "@filterSectionDates": {
+    "description": "Section title grouping the created and added date filters"
+  },
+  "filterSectionProperties": "Properties",
+  "@filterSectionProperties": {
+    "description": "Section title grouping document property filters such as ASN, file type and duplicates"
+  },
+  "filterEquals": "Equals",
+  "@filterEquals": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterGreaterThan": "Greater than",
+  "@filterGreaterThan": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterLessThan": "Less than",
+  "@filterLessThan": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterIsEmpty": "Is empty",
+  "@filterIsEmpty": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterIsNotEmpty": "Is not empty",
+  "filterInvalidNumber": "Enter a valid number.",
+  "@filterInvalidNumber": {
+    "description": "Validation message for an invalid archive serial number filter."
+  },
+  "@filterIsNotEmpty": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterFileType": "File type",
+  "@filterFileType": {
+    "description": "Label of the MIME type filter"
+  },
+  "filterFileTypeHint": "e.g. application/pdf",
+  "@filterFileTypeHint": {
+    "description": "Hint of the MIME type filter"
+  },
+  "filterHasDuplicates": "Duplicates",
+  "@filterHasDuplicates": {
+    "description": "Label of the filter for documents that have duplicates"
+  },
+  "filterYes": "Exist",
+  "@filterYes": {
+    "description": "Duplicates filter option selecting documents that have duplicates"
+  },
+  "filterNo": "None",
+  "@filterNo": {
+    "description": "Duplicates filter option selecting documents without duplicates"
+  },
+  "filterMyDocuments": "My documents",
+  "@filterMyDocuments": {
+    "description": "Permissions filter option showing documents owned by the current user"
+  },
+  "filterSharedWithMe": "Shared with me",
+  "@filterSharedWithMe": {
+    "description": "Permissions filter option showing documents owned by other users"
+  },
+  "filterSharedByMe": "Shared by me",
+  "@filterSharedByMe": {
+    "description": "Permissions filter option showing documents the current user shared"
+  },
+  "filterUnowned": "Unowned",
+  "@filterUnowned": {
+    "description": "Permissions filter option showing documents without an owner"
+  },
+  "filterPermissionsCustom": "Custom",
+  "@filterPermissionsCustom": {
+    "description": "Shown in the permissions filter when a saved view uses a filter that cannot be edited here"
+  },
+  "filterHideUnowned": "Hide unowned documents",
+  "@filterHideUnowned": {
+    "description": "Permissions filter switch hiding documents without an owner"
+  },
+  "filterUsers": "Users",
+  "@filterUsers": {
+    "description": "Label of the field selecting the users whose documents are shown or hidden"
+  },
+  "filterCustomFieldsHint": "Tap a custom field to require it, tap again to exclude it.",
+  "@filterCustomFieldsHint": {
+    "description": "Explains how to select custom fields in the document filter"
   },
   "filterTags": "Filtra etiquetes...",
   "@filterTags": {},
@@ -722,6 +819,9 @@
   "@linkedDocuments": {},
   "list": "Llista",
   "@list": {},
+  "liveDetectionDescription": "Real time preview of the detected document area.",
+  "liveDetectionEnabled": "Manual capture",
+  "livePreview": "Live Preview",
   "loadFullContent": "Carregar contingut",
   "@loadFullContent": {},
   "loadInboxItemSuggestions": "Carregar Suggerències",
@@ -908,6 +1008,14 @@
   "@pendingFiles": {},
   "permissions": "Permisos",
   "@permissions": {},
+  "permissionsCanView": "Can view",
+  "@permissionsCanView": {
+    "description": "Label of the field selecting the users allowed to view an object"
+  },
+  "permissionsCanEdit": "Can edit",
+  "@permissionsCanEdit": {
+    "description": "Label of the field selecting the users allowed to edit an object"
+  },
   "persistingUserInformation": "Informació de l'usuari persistent...",
   "@persistingUserInformation": {},
   "pleaseProvideCredentialsOrApiKey": "Si us plau proveeix o un usuari i password o una clau API.",
@@ -986,17 +1094,24 @@
   "@savedViewSuccessfullyUpdated": {
     "description": "Message shown when a saved view was successfully updated."
   },
+  "savedViewIcon": "Icon",
+  "@savedViewIcon": {
+    "description": "Label for the icon picker in the saved view form."
+  },
   "saveLogsToFile": "Desar registres a arxiu",
   "scan": "Escaneja",
   "@scan": {},
   "scanADocument": "Escaneja document",
   "@scanADocument": {},
+  "scanAssist": "Scan Assist",
+  "scanAssistDisabled": "Disabled",
   "scanner": "Escàner",
   "@scanner": {},
   "scrollToTop": "Torna a dalt",
   "@scrollToTop": {},
   "search": "Cerca",
   "@search": {},
+  "searchContent": "Search content",
   "searchCustomFields": "Cerca camps personalitzats",
   "searchDocuments": "Cerca documents",
   "@searchDocuments": {},
@@ -1130,11 +1245,22 @@
   "@undo": {},
   "unsupportedVersionTitle": "Versió d'API no suportada",
   "unsupportedVersionWarning": "La versió d'API reportada per instancia de paperless-ngx ({apiVersion}) no és suportada oficialment per aquesta versió de l'aplicació. La darrera versió d'API suportada és {latestSupportedApiVersion}.\n\nAixò no succeeix si el servidor executa una versió de paperless-ngx o compatibility s la versió que es remourà a la recent aplicació update.\n\nCom a resultat, algune sopcions no funcionaran correctament i l'app pot fallar.\n\nPer a la millor experiència, actualitza la instància de paperless-ngx per a una versió suportada o instal·la una versió antiga de GitHub o F-Droid.",
+  "@unsupportedVersionWarning": {
+    "placeholders": {
+      "apiVersion": {
+        "type": "int"
+      }
+    }
+  },
   "upload": "Carrega",
   "@upload": {},
   "uploadADocumentFromThisDevice": "Puja document des d'aquest dispositiu",
   "@uploadADocumentFromThisDevice": {
     "description": "Button label on scanner page"
+  },
+  "uploadAll": "Upload all",
+  "@uploadAll": {
+    "description": "Button label on scanner page when scans have been captured and are ready to be uploaded."
   },
   "uploadInferValuesHint": "Si especifiques valors per a aquests camps, la instància de Paperless no obtindrà un valor automàticament. Deixa els camps en blanc si vols que el vostre servidor els ompli automàticament.",
   "@uploadInferValuesHint": {},
@@ -1197,5 +1323,117 @@
   "youHaveNoViewsOnYourDashboardYet": "No has afegit vistes al tauler encara.",
   "@youHaveNoViewsOnYourDashboardYet": {},
   "youreOffline": "Sense connexió.",
-  "@youreOffline": {}
+  "@youreOffline": {},
+  "scannerParameterAdvancedScannerSettings": "Advanced Scanner Settings",
+  "@scannerParameterAdvancedScannerSettings": {},
+  "scannerParameterRestoreDefaults": "Restore Defaults",
+  "@scannerParameterRestoreDefaults": {},
+  "scannerParameterDefaultScannerParametersRestored": "Default scanner parameters restored",
+  "@scannerParameterDefaultScannerParametersRestored": {},
+  "scannerParameterCameraSettings": "Camera Settings",
+  "@scannerParameterCameraSettings": {},
+  "scannerParameterResolutionPreset": "Resolution Preset",
+  "@scannerParameterResolutionPreset": {},
+  "scannerParameterResetToDefaultValue": "Reset to default ({value})",
+  "@scannerParameterResetToDefaultValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "scannerParameterCameraSettingsResolutionPresetDescription": "Sets the physical camera sensor resolution. Higher quality presets produce much sharper and more readable captures, while lower resolutions can significantly improve preview frame rates on older or slower devices.",
+  "@scannerParameterCameraSettingsResolutionPresetDescription": {},
+  "scannerParameterAutoCaptureParameters": "Auto Capture Parameters",
+  "@scannerParameterAutoCaptureParameters": {},
+  "scannerParameterStableDuration": "Stable Duration",
+  "@scannerParameterStableDuration": {},
+  "scannerParameterStableDurationDescription": "Requires the document to be held still for a precise duration before the automatic capture triggers. Shorter delay makes scanning incredibly snappy, while longer values ensure the lens has sufficient time to focus.",
+  "@scannerParameterStableDurationDescription": {},
+  "scannerParameterPreStableDelay": "Pre-Stable Delay",
+  "@scannerParameterPreStableDelay": {},
+  "scannerParameterPreStableDelayDescription": "Introduces a brief suspension after a document is first detected before starting the stillness countdown. Low values start capturing instantly, while high values give you a comfortable buffer window to align the papers.",
+  "@scannerParameterPreStableDelayDescription": {},
+  "scannerParameterDistanceThreshold": "Distance Threshold",
+  "@scannerParameterDistanceThreshold": {},
+  "scannerParameterDistanceThresholdDescription": "Defines the maximum allowed movement deviation between consecutive frames for a document to be classified as stationary. Raising this softens the target for minor hand tremors, while lower values offer strict blur prevention.",
+  "@scannerParameterDistanceThresholdDescription": {},
+  "scannerParameterMinConsecutiveSimilarFrames": "Min Consecutive Similar Frames",
+  "@scannerParameterMinConsecutiveSimilarFrames": {},
+  "scannerParameterMinConsecutiveSimilarFramesDescription": "Ensures a stable lock by verifying the document position matches across multiple consecutive frames. Higher values shield the scanner from trigger-happy background noise and false positives.",
+  "@scannerParameterMinConsecutiveSimilarFramesDescription": {},
+  "scannerParameterEdgeDetectionParameters": "Edge Detection Parameters (Fast Preset)",
+  "@scannerParameterEdgeDetectionParameters": {},
+  "scannerParameterResizeThreshold": "Resize Threshold",
+  "@scannerParameterResizeThreshold": {},
+  "scannerParameterResizeThresholdDescription": "Determines the maximum pixel dimension of the frame used during page detection. Lowering this value makes page detection faster and more responsive, whereas higher values allow for more precise lock-on of documents at a distance.",
+  "@scannerParameterResizeThresholdDescription": {},
+  "scannerParameterBorderPaddingSize": "Border Padding Size",
+  "@scannerParameterBorderPaddingSize": {},
+  "scannerParameterBorderPaddingSizeDescription": "Adds a safety margin around the screen boundaries to assist detection. Try increasing this if the scanner struggles to lock onto documents when they are very close to or touching the edges of the camera view.",
+  "@scannerParameterBorderPaddingSizeDescription": {},
+  "scannerParameterMedianBlurKernel": "Median Blur Kernel",
+  "@scannerParameterMedianBlurKernel": {},
+  "scannerParameterMedianBlurKernelDescription": "Filters sensor noise by applying a smooth blur before edge detection. Higher values help smooth out grain in low-light environments, but raising it too high can blur and round off sharp document corners.",
+  "@scannerParameterMedianBlurKernelDescription": {},
+  "scannerParameterPolygonEpsilonFactor": "Polygon Epsilon Factor",
+  "@scannerParameterPolygonEpsilonFactor": {},
+  "scannerParameterPolygonEpsilonFactorDescription": "Tolerates imperfections when simplifying curves into flat quadrilateral lines. Smaller values verify shape accuracy strictly for clean paper, while higher values accommodate warped, folded, or curved document edges.",
+  "@scannerParameterPolygonEpsilonFactorDescription": {},
+  "scannerParameterMorphologyKernel": "Morphology Kernel",
+  "@scannerParameterMorphologyKernel": {},
+  "scannerParameterMorphologyKernelDescription": "Applies a gap-closing pixel filter on detected outlines. Raising this value joins faint or broken border segments, which is particularly helpful when scanning low-contrast white pages on light surfaces.",
+  "@scannerParameterMorphologyKernelDescription": {},
+  "scannerParameterDilateKernel": "Dilate Kernel",
+  "@scannerParameterDilateKernel": {},
+  "scannerParameterDilateKernelDescription": "Artificially thickens the detected contours before running final corner optimization. Increased thickness helps the scanner latch onto thin outlines, but overly high values may cause edges to blend and lose track.",
+  "@scannerParameterDilateKernelDescription": {},
+  "scannerParameterMinimumAreaFactor": "Minimum Area Factor",
+  "@scannerParameterMinimumAreaFactor": {},
+  "scannerParameterMinimumAreaFactorDescription": "Specifies the minimum screen surface area percentage required for a document outline to be registered. Higher percentages ignore small rectangular clutter in the background, while lower percentages allow scanning small receipts or documents from further away.",
+  "@scannerParameterMinimumAreaFactorDescription": {},
+  "filterCustomFieldConditions": "Value conditions",
+  "@filterCustomFieldConditions": {
+    "description": "Section header for Paperless v3 custom_field_query value conditions in the custom fields filter form."
+  },
+  "filterAddCustomFieldCondition": "Add condition",
+  "@filterAddCustomFieldCondition": {
+    "description": "Button label to add a new custom_field_query filter condition."
+  },
+  "filterCustomFieldComplexQuery": "Custom field query",
+  "@filterCustomFieldComplexQuery": {
+    "description": "Chip and tile label shown when a complex custom_field_query expression cannot be represented as simple conditions."
+  },
+  "filterConditionExists": "Field exists",
+  "@filterConditionExists": {
+    "description": "Operator label for custom_field_query checking that a custom field is present on a document."
+  },
+  "filterConditionNotExists": "Field does not exist",
+  "@filterConditionNotExists": {
+    "description": "Operator label for custom_field_query checking that a custom field is absent from a document."
+  },
+  "filterConditionIsNull": "Value is empty",
+  "@filterConditionIsNull": {
+    "description": "Operator label for custom_field_query checking that a custom field value is null or empty."
+  },
+  "filterConditionIsNotNull": "Value is not empty",
+  "@filterConditionIsNotNull": {
+    "description": "Operator label for custom_field_query checking that a custom field value is not null."
+  },
+  "filterConditionContains": "Contains",
+  "@filterConditionContains": {
+    "description": "Operator label for custom_field_query checking whether a value contains a substring or item."
+  },
+  "filterConditionGreaterOrEqual": "Greater or equal",
+  "@filterConditionGreaterOrEqual": {
+    "description": "Operator label for custom_field_query >= comparison."
+  },
+  "filterConditionLessOrEqual": "Less or equal",
+  "@filterConditionLessOrEqual": {
+    "description": "Operator label for custom_field_query <= comparison."
+  },
+  "filterValue": "Value",
+  "@filterValue": {
+    "description": "Input field label for the comparison value in a custom_field_query condition."
+  }
 }

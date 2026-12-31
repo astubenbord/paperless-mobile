@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:paperless_mobile/api/models/data_type_enum.dart';
 import 'package:paperless_mobile/core/extensions/flutter_extensions.dart';

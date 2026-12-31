@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:paperless_mobile/core/extensions/flutter_extensions.dart';
 import 'package:paperless_mobile/core/widgets/app_logs_footer_widget.dart';
@@ -28,6 +28,7 @@ class OtpInputPage extends StatefulWidget {
 }
 
 class _OtpInputPageState extends State<OtpInputPage> {
+  final _formFieldKey = GlobalKey<FormFieldState<String>>();
   final _controller = TextEditingController();
   final _focusNode = FocusNode();
 
@@ -39,17 +40,18 @@ class _OtpInputPageState extends State<OtpInputPage> {
 
   @override
   Widget build(BuildContext context) {
+    final defaultDecoration = BoxDecoration(
+      borderRadius: BorderRadius.vertical(
+        top: Radius.circular(32),
+        bottom: Radius.circular(32),
+      ),
+      color: Theme.of(context).colorScheme.surfaceContainerHighest,
+    );
     final defaultPinTheme = PinTheme(
       height: 64,
       width: 44,
       textStyle: Theme.of(context).textTheme.titleMedium,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(32),
-          bottom: Radius.circular(32),
-        ),
-        color: Theme.of(context).colorScheme.surfaceContainerHighest,
-      ),
+      decoration: defaultDecoration,
     );
 
     return BlocListener<AuthenticateUserCubit, AuthenticateUserState>(
@@ -101,11 +103,12 @@ class _OtpInputPageState extends State<OtpInputPage> {
               textAlign: TextAlign.center,
             ),
             AutofillGroup(
-              child: Pinput(
+              child: PinputFormField(
+                key: _formFieldKey,
                 focusNode: _focusNode,
                 controller: _controller,
                 autofocus: true,
-                showCursor: false,
+                cursor: const PinCursor.hidden(),
                 length: 6,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
@@ -116,17 +119,21 @@ class _OtpInputPageState extends State<OtpInputPage> {
                   }
                   return null;
                 },
-                focusedPinTheme: defaultPinTheme.copyWith(
-                  decoration: defaultPinTheme.decoration?.copyWith(
-                    color: Theme.of(context).colorScheme.primaryContainer,
-                  ),
-                  textStyle: defaultPinTheme.textStyle?.copyWith(
-                    color: Theme.of(context).colorScheme.onPrimaryContainer,
+                theme: PinThemes(
+                  base: defaultPinTheme,
+                  focused: defaultPinTheme.copyWith(
+                    decoration: defaultDecoration.copyWith(
+                      color: Theme.of(context).colorScheme.primaryContainer,
+                    ),
+                    textStyle: defaultPinTheme.textStyle?.copyWith(
+                      color: Theme.of(context).colorScheme.onPrimaryContainer,
+                    ),
                   ),
                 ),
-                defaultPinTheme: defaultPinTheme,
                 onCompleted: (value) {
-                  _onSubmit(value);
+                  if (_formFieldKey.currentState?.isValid ?? false) {
+                    _onSubmit(value);
+                  }
                 },
               ),
             ),
@@ -152,5 +159,12 @@ class _OtpInputPageState extends State<OtpInputPage> {
       otp: code,
       clientCertificate: widget.clientCertificate,
     );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    _focusNode.dispose();
+    super.dispose();
   }
 }

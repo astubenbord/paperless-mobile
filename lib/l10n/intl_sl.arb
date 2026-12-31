@@ -1,4 +1,5 @@
 {
+  "@@locale": "sl",
   "aboutThisApp": "O aplikaciji",
   "@aboutThisApp": {
     "description": "Label for about this app tile displayed in the drawer"
@@ -145,6 +146,15 @@
   "@authenticationFailedPleaseTryAgain": {},
   "auto": "Samodejno",
   "@auto": {},
+  "autoCapture": "Samodejni zajem",
+  "@autoCapture": {
+    "description": "label displayed for the auto-capture option in the document scanner settings"
+  },
+  "autoCaptureDescription": "Samodejno zajami fotografijo, ko je okvir stabilen.",
+  "autoCaptureDisabled": "Samodejni zajem onemogočen",
+  "autoCaptureDisabledDescription": "Zahteva, da je omogočeno zaznavanje v živo.",
+  "autoCaptureModeEnabled": "Samodejno zajemanje omogočeno",
+  "autoCaptureReEnableDescription": "Nadaljevalo se bo, ko bo zaznavanje v živo spet vklopljeno.",
   "backToLogin": "Nazaj na prijavo",
   "before": "Pred",
   "@before": {},
@@ -200,6 +210,7 @@
   "@clientcertificate": {},
   "close": "Zapri",
   "@close": {},
+  "collapseScanSettingsTooltip": "Strni pomoč pri skeniranju",
   "color": "Barva",
   "@color": {},
   "colors": "Barve",
@@ -505,6 +516,8 @@
     "description": "Warning message shown when the user tries to close a route without saving the changes."
   },
   "discardFile": "Zavrzi datoteko?",
+  "discardRemainingScans": "Zavržem preostale skene?",
+  "discardScannedDocuments": "Ali ste prepričani, da želite zavreči skenirane dokumente?",
   "discardSharedFileHint": "Datoteka v skupni rabi še ni bila obdelana. Ali želite datoteko zavreči?",
   "disconnect": "Prekini povezavo",
   "@disconnect": {
@@ -607,6 +620,90 @@
   "filterDocuments": "Filtriraj dokumente",
   "@filterDocuments": {
     "description": "Title of the document filter"
+  },
+  "filterSectionDates": "Dates",
+  "@filterSectionDates": {
+    "description": "Section title grouping the created and added date filters"
+  },
+  "filterSectionProperties": "Properties",
+  "@filterSectionProperties": {
+    "description": "Section title grouping document property filters such as ASN, file type and duplicates"
+  },
+  "filterEquals": "Equals",
+  "@filterEquals": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterGreaterThan": "Greater than",
+  "@filterGreaterThan": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterLessThan": "Less than",
+  "@filterLessThan": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterIsEmpty": "Is empty",
+  "@filterIsEmpty": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterIsNotEmpty": "Is not empty",
+  "filterInvalidNumber": "Enter a valid number.",
+  "@filterInvalidNumber": {
+    "description": "Validation message for an invalid archive serial number filter."
+  },
+  "@filterIsNotEmpty": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterFileType": "File type",
+  "@filterFileType": {
+    "description": "Label of the MIME type filter"
+  },
+  "filterFileTypeHint": "e.g. application/pdf",
+  "@filterFileTypeHint": {
+    "description": "Hint of the MIME type filter"
+  },
+  "filterHasDuplicates": "Duplicates",
+  "@filterHasDuplicates": {
+    "description": "Label of the filter for documents that have duplicates"
+  },
+  "filterYes": "Exist",
+  "@filterYes": {
+    "description": "Duplicates filter option selecting documents that have duplicates"
+  },
+  "filterNo": "None",
+  "@filterNo": {
+    "description": "Duplicates filter option selecting documents without duplicates"
+  },
+  "filterMyDocuments": "My documents",
+  "@filterMyDocuments": {
+    "description": "Permissions filter option showing documents owned by the current user"
+  },
+  "filterSharedWithMe": "Shared with me",
+  "@filterSharedWithMe": {
+    "description": "Permissions filter option showing documents owned by other users"
+  },
+  "filterSharedByMe": "Shared by me",
+  "@filterSharedByMe": {
+    "description": "Permissions filter option showing documents the current user shared"
+  },
+  "filterUnowned": "Unowned",
+  "@filterUnowned": {
+    "description": "Permissions filter option showing documents without an owner"
+  },
+  "filterPermissionsCustom": "Custom",
+  "@filterPermissionsCustom": {
+    "description": "Shown in the permissions filter when a saved view uses a filter that cannot be edited here"
+  },
+  "filterHideUnowned": "Hide unowned documents",
+  "@filterHideUnowned": {
+    "description": "Permissions filter switch hiding documents without an owner"
+  },
+  "filterUsers": "Users",
+  "@filterUsers": {
+    "description": "Label of the field selecting the users whose documents are shown or hidden"
+  },
+  "filterCustomFieldsHint": "Tap a custom field to require it, tap again to exclude it.",
+  "@filterCustomFieldsHint": {
+    "description": "Explains how to select custom fields in the document filter"
   },
   "filterTags": "Filtriraj oznake...",
   "@filterTags": {},
@@ -722,6 +819,9 @@
   "@linkedDocuments": {},
   "list": "Seznam",
   "@list": {},
+  "liveDetectionDescription": "Predogled zaznanega območja dokumenta v realnem času.",
+  "liveDetectionEnabled": "Ročno zajemanje",
+  "livePreview": "Predogled v živo",
   "loadFullContent": "Naloži celotno vsebin",
   "@loadFullContent": {},
   "loadInboxItemSuggestions": "Naloži predloge",
@@ -908,6 +1008,14 @@
   "@pendingFiles": {},
   "permissions": "Dovoljenja",
   "@permissions": {},
+  "permissionsCanView": "Can view",
+  "@permissionsCanView": {
+    "description": "Label of the field selecting the users allowed to view an object"
+  },
+  "permissionsCanEdit": "Can edit",
+  "@permissionsCanEdit": {
+    "description": "Label of the field selecting the users allowed to edit an object"
+  },
   "persistingUserInformation": "Trajanje uporabniških podatkov...",
   "@persistingUserInformation": {},
   "pleaseProvideCredentialsOrApiKey": "Prosimo, navedite uporabniško ime in geslo ali API ključ.",
@@ -986,17 +1094,24 @@
   "@savedViewSuccessfullyUpdated": {
     "description": "Message shown when a saved view was successfully updated."
   },
+  "savedViewIcon": "Icon",
+  "@savedViewIcon": {
+    "description": "Label for the icon picker in the saved view form."
+  },
   "saveLogsToFile": "Shrani dnevnik v datoteko",
   "scan": "Skeniraj",
   "@scan": {},
   "scanADocument": "Skeniraj dokument",
   "@scanADocument": {},
+  "scanAssist": "Pomoč pri skeniranju",
+  "scanAssistDisabled": "Onemogočeno",
   "scanner": "Bralnik",
   "@scanner": {},
   "scrollToTop": "Pomik na vrh",
   "@scrollToTop": {},
   "search": "Iskanje",
   "@search": {},
+  "searchContent": "Iskanje vsebine",
   "searchCustomFields": "Iskanje polj po meri",
   "searchDocuments": "Preišči dokumente",
   "@searchDocuments": {},
@@ -1130,11 +1245,22 @@
   "@undo": {},
   "unsupportedVersionTitle": "Nepodprta različica API-ja",
   "unsupportedVersionWarning": "Različica API-ja, ki jo je sporočil vaš primerek paperless-ngx ({apiVersion}), ni uradno podprta s to različico aplikacije. Najnovejša podprta različica API-ja je {latestSupportedApiVersion}.\n\nDo tega lahko pride, če vaš strežnik uporablja starejšo različico paperless-ngx ali če je bila združljivost s to različico odstranjena v nedavni posodobitvi aplikacije.\n\nPosledično nekatere funkcije morda ne bodo delovale pravilno, aplikacija pa se lahko obnaša nepredvidljivo ali celo sesuje.\n\nZa najboljšo izkušnjo posodobite svoj primerek paperless-ngx na podprto različico ali namestite starejšo različico iz GitHuba ali F-Droida.",
+  "@unsupportedVersionWarning": {
+    "placeholders": {
+      "apiVersion": {
+        "type": "int"
+      }
+    }
+  },
   "upload": "Naloži",
   "@upload": {},
   "uploadADocumentFromThisDevice": "Naloži dokument s te naprave",
   "@uploadADocumentFromThisDevice": {
     "description": "Button label on scanner page"
+  },
+  "uploadAll": "Naloži vse",
+  "@uploadAll": {
+    "description": "Button label on scanner page when scans have been captured and are ready to be uploaded."
   },
   "uploadInferValuesHint": "Če podate vrednosti za ta polja, vaš brezpapirni primerek ne bo samodejno izpeljal vrednosti. Če želite, da vaš strežnik samodejno izpolni te vrednosti, pustite polja prazna.",
   "@uploadInferValuesHint": {},
@@ -1197,5 +1323,117 @@
   "youHaveNoViewsOnYourDashboardYet": "Na nadzorno ploščo še niste dodali nobenega pogleda.",
   "@youHaveNoViewsOnYourDashboardYet": {},
   "youreOffline": "Ni povezave.",
-  "@youreOffline": {}
+  "@youreOffline": {},
+  "scannerParameterAdvancedScannerSettings": "Napredne nastavitve skenerja",
+  "@scannerParameterAdvancedScannerSettings": {},
+  "scannerParameterRestoreDefaults": "Ponastavi privzeto",
+  "@scannerParameterRestoreDefaults": {},
+  "scannerParameterDefaultScannerParametersRestored": "Privzeti parametri skenerja so obnovljeni",
+  "@scannerParameterDefaultScannerParametersRestored": {},
+  "scannerParameterCameraSettings": "Nastavitve fotoaparata",
+  "@scannerParameterCameraSettings": {},
+  "scannerParameterResolutionPreset": "Prednastavitev ločljivosti",
+  "@scannerParameterResolutionPreset": {},
+  "scannerParameterResetToDefaultValue": "Ponastavi na privzeto ({value})",
+  "@scannerParameterResetToDefaultValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "scannerParameterCameraSettingsResolutionPresetDescription": "Nastavi ločljivost fizičnega senzorja kamere. Prednastavitve višje kakovosti ustvarijo veliko ostrejše in bolj berljive posnetke, nižje ločljivosti pa lahko znatno izboljšajo hitrost predogleda na starejših ali počasnejših napravah.",
+  "@scannerParameterCameraSettingsResolutionPresetDescription": {},
+  "scannerParameterAutoCaptureParameters": "Parametri samodejnega zajemanja",
+  "@scannerParameterAutoCaptureParameters": {},
+  "scannerParameterStableDuration": "Stabilno trajanje",
+  "@scannerParameterStableDuration": {},
+  "scannerParameterStableDurationDescription": "Preden se sproži samodejno zajemanje, mora dokument ostati pri miru določen čas. Krajša zakasnitev omogoča neverjetno hitro skeniranje, daljše vrednosti pa zagotavljajo, da ima objektiv dovolj časa za ostrenje.",
+  "@scannerParameterStableDurationDescription": {},
+  "scannerParameterPreStableDelay": "Predstabilna zakasnitev",
+  "@scannerParameterPreStableDelay": {},
+  "scannerParameterPreStableDelayDescription": "Po zaznavi dokumenta se pred začetkom odštevanja mirovanja uvede kratek premor. Nizke vrednosti začnejo zajemanje takoj, visoke vrednosti pa vam nudijo udobno okno medpomnilnika za poravnavo papirjev.",
+  "@scannerParameterPreStableDelayDescription": {},
+  "scannerParameterDistanceThreshold": "Prag razdalje",
+  "@scannerParameterDistanceThreshold": {},
+  "scannerParameterDistanceThresholdDescription": "Določa največje dovoljeno odstopanje gibanja med zaporednimi okvirji, da se dokument razvrsti kot stacionaren. Z višanjem te vrednosti se cilj zmehča pri manjših tresljajih rok, nižje vrednosti pa strogo preprečujejo zamegljenost.",
+  "@scannerParameterDistanceThresholdDescription": {},
+  "scannerParameterMinConsecutiveSimilarFrames": "Najmanj zaporednih podobnih sličic",
+  "@scannerParameterMinConsecutiveSimilarFrames": {},
+  "scannerParameterMinConsecutiveSimilarFramesDescription": "Zagotavlja stabilno zaklepanje s preverjanjem ujemanja položaja dokumenta v več zaporednih okvirjih. Višje vrednosti ščitijo skener pred šumom v ozadju in lažnimi pozitivnimi rezultati.",
+  "@scannerParameterMinConsecutiveSimilarFramesDescription": {},
+  "scannerParameterEdgeDetectionParameters": "Parametri zaznavanja robov (hitra prednastavitev)",
+  "@scannerParameterEdgeDetectionParameters": {},
+  "scannerParameterResizeThreshold": "Spremeni velikost praga",
+  "@scannerParameterResizeThreshold": {},
+  "scannerParameterResizeThresholdDescription": "Določa največjo dimenzijo slikovnih pik okvirja, ki se uporablja med zaznavanjem strani. Znižanje te vrednosti pospeši zaznavanje strani in poveča odzivnost, višje vrednosti pa omogočajo natančnejše zaznavanje dokumentov na daljavo.",
+  "@scannerParameterResizeThresholdDescription": {},
+  "scannerParameterBorderPaddingSize": "Velikost obrobe",
+  "@scannerParameterBorderPaddingSize": {},
+  "scannerParameterBorderPaddingSizeDescription": "Doda varnostno mejo okoli robov zaslona za lažje zaznavanje. Poskusite jo povečati, če ima skener težave z zaznavanjem dokumentov, ko so zelo blizu ali se dotikajo robov vidnega polja kamere.",
+  "@scannerParameterBorderPaddingSizeDescription": {},
+  "scannerParameterMedianBlurKernel": "Jedro mediane zameglitve",
+  "@scannerParameterMedianBlurKernel": {},
+  "scannerParameterMedianBlurKernelDescription": "Filtrira šum senzorja z uporabo gladke zameglitve pred zaznavanjem robov. Višje vrednosti pomagajo zgladiti zrnatost v okoljih s slabo svetlobo, vendar lahko previsoka vrednost povzroči zameglitev in zaokrožitev ostrih robov dokumenta.",
+  "@scannerParameterMedianBlurKernelDescription": {},
+  "scannerParameterPolygonEpsilonFactor": "Faktor epsilona poligona",
+  "@scannerParameterPolygonEpsilonFactor": {},
+  "scannerParameterPolygonEpsilonFactorDescription": "Tolerira nepopolnosti pri poenostavljanju krivulj v ravne štirikotne črte. Manjše vrednosti preverjajo natančnost oblike izključno za čist papir, višje vrednosti pa upoštevajo ukrivljene, prepognjene ali ukrivljene robove dokumenta.",
+  "@scannerParameterPolygonEpsilonFactorDescription": {},
+  "scannerParameterMorphologyKernel": "Morfološko jedro",
+  "@scannerParameterMorphologyKernel": {},
+  "scannerParameterMorphologyKernelDescription": "Na zaznane obrise uporabi filter slikovnih pik, ki zapira vrzel. Z zvišanjem te vrednosti se združijo šibki ali prekinjenimi obrobnimi segmenti, kar je še posebej koristno pri skeniranju belih strani z nizkim kontrastom na svetlih površinah.",
+  "@scannerParameterMorphologyKernelDescription": {},
+  "scannerParameterDilateKernel": "Razširite jedro",
+  "@scannerParameterDilateKernel": {},
+  "scannerParameterDilateKernelDescription": "Umetno zgosti zaznane konture pred izvedbo končne optimizacije vogalov. Povečana debelina pomaga skenerju, da se oprime tankih obrisov, vendar lahko previsoke vrednosti povzročijo, da se robovi zlijejo in izgubijo sled.",
+  "@scannerParameterDilateKernelDescription": {},
+  "scannerParameterMinimumAreaFactor": "Faktor minimalne površine",
+  "@scannerParameterMinimumAreaFactor": {},
+  "scannerParameterMinimumAreaFactorDescription": "Določa najmanjši odstotek površine zaslona, ​​potreben za registracijo orisa dokumenta. Višji odstotki prezrejo majhne pravokotne elemente v ozadju, nižji odstotki pa omogočajo skeniranje majhnih računov ali dokumentov z večje razdalje.",
+  "@scannerParameterMinimumAreaFactorDescription": {},
+  "filterCustomFieldConditions": "Value conditions",
+  "@filterCustomFieldConditions": {
+    "description": "Section header for Paperless v3 custom_field_query value conditions in the custom fields filter form."
+  },
+  "filterAddCustomFieldCondition": "Add condition",
+  "@filterAddCustomFieldCondition": {
+    "description": "Button label to add a new custom_field_query filter condition."
+  },
+  "filterCustomFieldComplexQuery": "Custom field query",
+  "@filterCustomFieldComplexQuery": {
+    "description": "Chip and tile label shown when a complex custom_field_query expression cannot be represented as simple conditions."
+  },
+  "filterConditionExists": "Field exists",
+  "@filterConditionExists": {
+    "description": "Operator label for custom_field_query checking that a custom field is present on a document."
+  },
+  "filterConditionNotExists": "Field does not exist",
+  "@filterConditionNotExists": {
+    "description": "Operator label for custom_field_query checking that a custom field is absent from a document."
+  },
+  "filterConditionIsNull": "Value is empty",
+  "@filterConditionIsNull": {
+    "description": "Operator label for custom_field_query checking that a custom field value is null or empty."
+  },
+  "filterConditionIsNotNull": "Value is not empty",
+  "@filterConditionIsNotNull": {
+    "description": "Operator label for custom_field_query checking that a custom field value is not null."
+  },
+  "filterConditionContains": "Contains",
+  "@filterConditionContains": {
+    "description": "Operator label for custom_field_query checking whether a value contains a substring or item."
+  },
+  "filterConditionGreaterOrEqual": "Greater or equal",
+  "@filterConditionGreaterOrEqual": {
+    "description": "Operator label for custom_field_query >= comparison."
+  },
+  "filterConditionLessOrEqual": "Less or equal",
+  "@filterConditionLessOrEqual": {
+    "description": "Operator label for custom_field_query <= comparison."
+  },
+  "filterValue": "Value",
+  "@filterValue": {
+    "description": "Input field label for the comparison value in a custom_field_query condition."
+  }
 }

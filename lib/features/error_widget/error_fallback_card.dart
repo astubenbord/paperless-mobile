@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:paperless_mobile/core/extensions/flutter_extensions.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -6,7 +6,6 @@ import 'package:url_launcher/url_launcher_string.dart';
 class ErrorFallbackCard extends StatefulWidget {
   final FlutterErrorDetails errorDetails;
 
-  @override
   const ErrorFallbackCard({super.key, required this.errorDetails});
 
   @override

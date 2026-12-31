@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:open_file/open_file.dart';
 import 'package:paperless_mobile/api/models/status_enum.dart';
@@ -36,7 +36,7 @@ class LocalNotificationService {
           iOS: initializationSettingsDarwin,
         );
     await _plugin.initialize(
-      initializationSettings,
+      settings: initializationSettings,
       onDidReceiveNotificationResponse: onDidReceiveNotificationResponse,
       onDidReceiveBackgroundNotificationResponse:
           onDidReceiveBackgroundNotificationResponse,
@@ -62,7 +62,7 @@ class LocalNotificationService {
             channel.id.startsWith(
               '${NotificationChannel.documentDownload.id}_',
             )) {
-          await androidPlugin.deleteNotificationChannel(channel.id);
+          await androidPlugin.deleteNotificationChannel(channelId: channel.id);
         }
       }
     } catch (e, stackTrace) {
@@ -75,10 +75,10 @@ class LocalNotificationService {
 
   Future<void> notifyFileDownload({required String filePath}) async {
     await _plugin.show(
-      filePath.hashCode,
-      filePath,
-      "File download complete.",
-      NotificationDetails(
+      id: filePath.hashCode,
+      title: filePath,
+      body: "File download complete.",
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           NotificationChannel.fileDownload.id,
           NotificationChannel.fileDownload.name,
@@ -108,12 +108,12 @@ class LocalNotificationService {
     final tr = await S.delegate.load(Locale(locale));
 
     await _plugin.show(
-      documentId,
-      filename,
-      finished
+      id: documentId,
+      title: filename,
+      body: finished
           ? tr.notificationDownloadComplete
           : tr.notificationDownloadingDocument,
-      NotificationDetails(
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           NotificationChannel.documentDownload.id,
           NotificationChannel.documentDownload.name,
@@ -154,12 +154,12 @@ class LocalNotificationService {
     final tr = await S.delegate.load(Locale(locale));
 
     await _plugin.show(
-      filePath.hashCode,
-      filename,
-      finished
+      id: filePath.hashCode,
+      title: filename,
+      body: finished
           ? tr.notificationDownloadComplete
           : tr.notificationDownloadingDocument,
-      NotificationDetails(
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           NotificationChannel.documentDownload.id,
           NotificationChannel.documentDownload.name,
@@ -231,10 +231,10 @@ class LocalNotificationService {
         return;
     }
     await _plugin.show(
-      id,
-      title,
-      body,
-      NotificationDetails(
+      id: id,
+      title: title,
+      body: body,
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           NotificationChannel.task.id,
           NotificationChannel.task.name,
@@ -268,7 +268,8 @@ class LocalNotificationService {
 
   Future<void> cancelUserNotifications(String userId) async {
     await Future.wait([
-      for (var id in _pendingNotifications[userId] ?? []) _plugin.cancel(id),
+      for (var id in _pendingNotifications[userId] ?? [])
+        _plugin.cancel(id: id),
     ]);
   }
 
@@ -290,6 +291,8 @@ class LocalNotificationService {
           response.actionId!,
         );
         _handleResponseButtonAction(action, response);
+        break;
+      case NotificationResponseType.notificationDismissed:
         break;
     }
   }

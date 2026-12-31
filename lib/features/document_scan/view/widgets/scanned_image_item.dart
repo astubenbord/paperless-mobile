@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:paperless_mobile/core/store/bloc/global_settings_builder.dart';
 import 'package:paperless_mobile/features/document_scan/model/document_scan.dart';
 import 'package:paperless_mobile/generated/l10n/app_localizations.dart';

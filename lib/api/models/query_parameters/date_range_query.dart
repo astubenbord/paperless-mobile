@@ -51,7 +51,7 @@ class UnsetDateRangeQuery extends DateRangeQuery {
 
 @CopyWith()
 @JsonSerializable()
-class RelativeDateRangeQuery extends DateRangeQuery with EquatableMixin {
+class RelativeDateRangeQuery extends DateRangeQuery with Equatable {
   @JsonKey(includeToJson: true, includeFromJson: false)
   @override
   final type = 'RelativeDateRangeQuery';
@@ -94,7 +94,7 @@ class RelativeDateRangeQuery extends DateRangeQuery with EquatableMixin {
 
 @CopyWith()
 @JsonSerializable()
-class AbsoluteDateRangeQuery extends DateRangeQuery with EquatableMixin {
+class AbsoluteDateRangeQuery extends DateRangeQuery with Equatable {
   @JsonKey(includeToJson: true, includeFromJson: true)
   @override
   final type = 'AbsoluteDateRangeQuery';

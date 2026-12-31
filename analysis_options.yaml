@@ -26,4 +26,10 @@ linter:
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
 analyzer:
-  exclude: ["**/*.g.dart", "**/*.freezed.dart", "flutter/**"]
+  exclude:
+    - "**\/*.g.dart"
+    - "**\/*.freezed.dart"
+    - flutter/**
+    - build/**
+    - android/**
+    - ios/**

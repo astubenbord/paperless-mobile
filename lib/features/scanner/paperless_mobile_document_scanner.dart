@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:paperless_mobile/features/scanner/constants/constants.dart';
@@ -420,7 +420,6 @@ class _PaperlessMobileDocumentScannerState
 
   void _onScanReordered(int oldIndex, int newIndex) {
     setState(() {
-      if (newIndex > oldIndex) newIndex--;
       final scan = _scans.removeAt(oldIndex);
       _scans.insert(newIndex, scan);
     });
@@ -778,7 +777,7 @@ class _PaperlessMobileDocumentScannerState
                         scans: _scans,
                         onDelete: _onScanDeleted,
                         onTap: _onScanTapped,
-                        onReorder: _onScanReordered,
+                        onReorderItem: _onScanReordered,
                         height: _scanPreviewListHeight,
                       ),
                   ],

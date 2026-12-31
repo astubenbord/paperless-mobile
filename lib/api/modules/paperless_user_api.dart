@@ -58,7 +58,7 @@ class PaperlessUserApiImpl extends PaperlessUserApi
           details: "Could not retrieve current user from UI settings.",
         );
       }
-      return get(uiSettings.user.id!);
+      return await get(uiSettings.user.id!);
     } on DioException catch (exception) {
       throw exception.unravel(
         orElse: const PaperlessApiException(ErrorCode.userGetError),
@@ -100,8 +100,7 @@ class PaperlessUserApiImpl extends PaperlessUserApi
       if (!data.containsKey('user')) {
         throw PaperlessApiException(
           ErrorCode.uiSettingsLoadFailed,
-          details:
-              'The v10 UI settings response omits user identity required by the current UI.',
+          details: 'The v10 UI settings response omits user identity required by the current UI.',
         );
       }
       return UiSettingsView.fromJson(data);

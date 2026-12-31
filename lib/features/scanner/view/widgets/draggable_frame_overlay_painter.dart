@@ -1,6 +1,6 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:paperless_mobile/features/scanner/models/document_frame.dart';
 
 /// Paints the edge overlay with draggable corner handles on the captured image.

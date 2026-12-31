@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:paperless_mobile/core/widgets/shimmer_placeholder.dart';
 import 'package:paperless_mobile/core/extensions/flutter_extensions.dart';
 import 'package:paperless_mobile/features/documents/view/widgets/placeholder/tags_placeholder.dart';
@@ -6,7 +6,6 @@ import 'package:paperless_mobile/features/documents/view/widgets/placeholder/tex
 
 class DocumentGridLoadingWidget extends StatelessWidget {
   final bool _isSliver;
-  @override
   const DocumentGridLoadingWidget({super.key}) : _isSliver = false;
 
   const DocumentGridLoadingWidget.sliver({super.key}) : _isSliver = true;
@@ -68,9 +67,10 @@ class DocumentGridLoadingWidget extends StatelessWidget {
                       const Spacer(),
                       TextPlaceholder(
                         length: 100,
-                        fontSize: Theme.of(
-                          context,
-                        ).textTheme.bodySmall!.fontSize!,
+                        fontSize: Theme.of(context)
+                            .textTheme
+                            .bodySmall!
+                            .fontSize!,
                       ),
                     ],
                   ),

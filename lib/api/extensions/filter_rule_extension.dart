@@ -7,7 +7,7 @@ import 'package:paperless_mobile/features/logging/data/logger.dart';
 extension FilterRuleToDocumentFilterExtension on SavedViewFilterRule {
   static const _dateTimeConverter = LocalDateTimeJsonConverter();
 
-  DocumentFilter applyToFilter(final DocumentFilter filter) {
+  DocumentFilter applyToFilter(DocumentFilter filter) {
     try {
       switch (ruleType) {
         case RuleTypeEnum.titleContains:
@@ -445,7 +445,7 @@ extension FilterRuleToDocumentFilterExtension on SavedViewFilterRule {
 
   DocumentFilter _parseRelativeDateRangeQuery(
     String query,
-    final DocumentFilter filter,
+    DocumentFilter filter,
   ) {
     DocumentFilter newFilter = filter;
     final matches = RegExp(lastNDateRangeQueryRegex).allMatches(query);

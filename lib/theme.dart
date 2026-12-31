@@ -1,8 +1,7 @@
 import 'package:dynamic_color/dynamic_color.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:paperless_mobile/features/settings/model/color_scheme_option.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 
 const _classicThemeColorSeed = Colors.lightGreen;
 
@@ -36,34 +35,26 @@ ThemeData buildTheme({
       colorScheme = dynamicScheme ?? classicScheme;
       break;
   }
-  final theme =
-      ThemeData.from(
-        colorScheme: colorScheme.harmonized(),
-        useMaterial3: true,
-      ).copyWith(
-        bottomNavigationBarTheme: BottomNavigationBarThemeData(
-          backgroundColor: colorScheme.surface,
-        ),
-        navigationBarTheme: NavigationBarThemeData(
-          backgroundColor: colorScheme.surface,
-        ),
-        cardTheme: _defaultCardTheme,
-        inputDecorationTheme: _defaultInputDecorationTheme,
-        listTileTheme: _defaultListTileTheme,
-        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        appBarTheme: const AppBarTheme(scrolledUnderElevation: 0),
-        chipTheme: ChipThemeData(
-          backgroundColor: colorScheme.surfaceContainerHighest,
-          checkmarkColor: colorScheme.onSurfaceVariant,
-          deleteIconColor: colorScheme.onSurfaceVariant,
-        ),
-      );
-  return theme.copyWith(
-    extensions: [
-      brightness == Brightness.dark
-          ? SkeletonizerConfigData.dark()
-          : SkeletonizerConfigData(),
-    ],
+  return ThemeData.from(
+    colorScheme: colorScheme.harmonized(),
+    useMaterial3: true,
+  ).copyWith(
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: colorScheme.surface,
+    ),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: colorScheme.surface,
+    ),
+    cardTheme: _defaultCardTheme,
+    inputDecorationTheme: _defaultInputDecorationTheme,
+    listTileTheme: _defaultListTileTheme,
+    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    appBarTheme: const AppBarTheme(scrolledUnderElevation: 0),
+    chipTheme: ChipThemeData(
+      backgroundColor: colorScheme.surfaceContainerHighest,
+      checkmarkColor: colorScheme.onSurfaceVariant,
+      deleteIconColor: colorScheme.onSurfaceVariant,
+    ),
   );
 }
 
