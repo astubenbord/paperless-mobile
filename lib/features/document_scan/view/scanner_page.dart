@@ -19,6 +19,7 @@ import 'package:paperless_mobile/features/app_drawer/view/app_drawer.dart';
 import 'package:paperless_mobile/features/document_scan/cubit/document_scanner_cubit.dart';
 import 'package:paperless_mobile/features/document_scan/model/document_scan.dart';
 import 'package:paperless_mobile/features/document_scan/view/widgets/export_scans_dialog.dart';
+import 'package:paperless_mobile/features/document_scan/view/widgets/scan_pages_preview.dart';
 import 'package:paperless_mobile/features/document_scan/view/widgets/scanned_image_item.dart';
 import 'package:paperless_mobile/features/document_search/view/sliver_search_bar.dart';
 import 'package:paperless_mobile/features/document_upload/model/document_upload_queue.dart';
@@ -324,7 +325,10 @@ class _ScannerPageState extends State<ScannerPage>
 
     await Navigator.of(context, rootNavigator: true).push(
       MaterialPageRoute(
-        builder: (context) => DocumentView(bytes: editedFile.readAsBytes()),
+        builder: (context) => ScanPagesPreview(
+          pages: documentScan.pageFiles,
+          initialPage: pageIndex,
+        ),
       ),
     );
   }
