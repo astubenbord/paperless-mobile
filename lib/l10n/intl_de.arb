@@ -1,4 +1,5 @@
 {
+  "@@locale": "de",
   "aboutThisApp": "Über diese App",
   "@aboutThisApp": {
     "description": "Label for about this app tile displayed in the drawer"
@@ -145,6 +146,15 @@
   "@authenticationFailedPleaseTryAgain": {},
   "auto": "Auto",
   "@auto": {},
+  "autoCapture": "Automatisches Auslösen",
+  "@autoCapture": {
+    "description": "label displayed for the auto-capture option in the document scanner settings"
+  },
+  "autoCaptureDescription": "Automatisches Auslösen bei stabilem Rahmen.",
+  "autoCaptureDisabled": "Automatisches Auslösen deaktiviert",
+  "autoCaptureDisabledDescription": "Erfordert, dass Live-Erkennung aktiviert ist.",
+  "autoCaptureModeEnabled": "Automatisches Auslösen aktiviert",
+  "autoCaptureReEnableDescription": "Wird fortgesetzt, wenn die Live-Erkennung wieder aktiviert ist.",
   "backToLogin": "Zurück zur Anmeldung",
   "before": "Vor",
   "@before": {},
@@ -200,6 +210,7 @@
   "@clientcertificate": {},
   "close": "Schließen",
   "@close": {},
+  "collapseScanSettingsTooltip": "Scan-Assistenten ausblenden",
   "color": "Farbe",
   "@color": {},
   "colors": "Farben",
@@ -505,6 +516,8 @@
     "description": "Warning message shown when the user tries to close a route without saving the changes."
   },
   "discardFile": "Datei verwerfen?",
+  "discardRemainingScans": "Verbleibende Scans verwerfen?",
+  "discardScannedDocuments": "Möchten Sie die gescannten Dokumente wirklich verwerfen?",
   "discardSharedFileHint": "Die freigegebene Datei wurde noch nicht verarbeitet. Möchtest Du die Datei verwerfen?",
   "disconnect": "Verbindung trennen",
   "@disconnect": {
@@ -607,6 +620,90 @@
   "filterDocuments": "Dokumente filtern",
   "@filterDocuments": {
     "description": "Title of the document filter"
+  },
+  "filterSectionDates": "Datum",
+  "@filterSectionDates": {
+    "description": "Section title grouping the created and added date filters"
+  },
+  "filterSectionProperties": "Eigenschaften",
+  "@filterSectionProperties": {
+    "description": "Section title grouping document property filters such as ASN, file type and duplicates"
+  },
+  "filterEquals": "Gleich",
+  "@filterEquals": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterGreaterThan": "Größer als",
+  "@filterGreaterThan": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterLessThan": "Kleiner als",
+  "@filterLessThan": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterIsEmpty": "Ist leer",
+  "@filterIsEmpty": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterIsNotEmpty": "Ist nicht leer",
+  "filterInvalidNumber": "Gib eine gültige Zahl ein.",
+  "@filterInvalidNumber": {
+    "description": "Validation message for an invalid archive serial number filter."
+  },
+  "@filterIsNotEmpty": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterFileType": "Dateityp",
+  "@filterFileType": {
+    "description": "Label of the MIME type filter"
+  },
+  "filterFileTypeHint": "z.B. application/pdf",
+  "@filterFileTypeHint": {
+    "description": "Hint of the MIME type filter"
+  },
+  "filterHasDuplicates": "Duplikate",
+  "@filterHasDuplicates": {
+    "description": "Label of the filter for documents that have duplicates"
+  },
+  "filterYes": "Existieren",
+  "@filterYes": {
+    "description": "Duplicates filter option selecting documents that have duplicates"
+  },
+  "filterNo": "Keine",
+  "@filterNo": {
+    "description": "Duplicates filter option selecting documents without duplicates"
+  },
+  "filterMyDocuments": "Meine Dokumente",
+  "@filterMyDocuments": {
+    "description": "Permissions filter option showing documents owned by the current user"
+  },
+  "filterSharedWithMe": "Mit mir geteilt",
+  "@filterSharedWithMe": {
+    "description": "Permissions filter option showing documents owned by other users"
+  },
+  "filterSharedByMe": "Von mir geteilt",
+  "@filterSharedByMe": {
+    "description": "Permissions filter option showing documents the current user shared"
+  },
+  "filterUnowned": "Ohne Eigentümer",
+  "@filterUnowned": {
+    "description": "Permissions filter option showing documents without an owner"
+  },
+  "filterPermissionsCustom": "Benutzerdefiniert",
+  "@filterPermissionsCustom": {
+    "description": "Shown in the permissions filter when a saved view uses a filter that cannot be edited here"
+  },
+  "filterHideUnowned": "Dokumente ohne Eigentümer ausblenden",
+  "@filterHideUnowned": {
+    "description": "Permissions filter switch hiding documents without an owner"
+  },
+  "filterUsers": "Nutzer",
+  "@filterUsers": {
+    "description": "Label of the field selecting the users whose documents are shown or hidden"
+  },
+  "filterCustomFieldsHint": "Tippe auf ein benutzerdefiniertes Feld, um es als erforderlich zu kennzeichnen, tippe erneut, um es auszuschließen.",
+  "@filterCustomFieldsHint": {
+    "description": "Explains how to select custom fields in the document filter"
   },
   "filterTags": "Beginne zu tippen...",
   "@filterTags": {},
@@ -722,6 +819,9 @@
   "@linkedDocuments": {},
   "list": "Liste",
   "@list": {},
+  "liveDetectionDescription": "Echtzeitvorschau des erkannten Dokumentbereichs.",
+  "liveDetectionEnabled": "Manuelle Aufnahme",
+  "livePreview": "Live-Vorschau",
   "loadFullContent": "Lade gesamten Inhalt",
   "@loadFullContent": {},
   "loadInboxItemSuggestions": "Vorschläge laden",
@@ -908,6 +1008,14 @@
   "@pendingFiles": {},
   "permissions": "Berechtigungen",
   "@permissions": {},
+  "permissionsCanView": "Darf ansehen",
+  "@permissionsCanView": {
+    "description": "Label of the field selecting the users allowed to view an object"
+  },
+  "permissionsCanEdit": "Darf bearbeiten",
+  "@permissionsCanEdit": {
+    "description": "Label of the field selecting the users allowed to edit an object"
+  },
   "persistingUserInformation": "Nutzerinformationen werden gespeichert...",
   "@persistingUserInformation": {},
   "pleaseProvideCredentialsOrApiKey": "Bitte gebe entweder Benutzername und Passwort oder einen API-Authentifizierungstoken an.",
@@ -986,17 +1094,24 @@
   "@savedViewSuccessfullyUpdated": {
     "description": "Message shown when a saved view was successfully updated."
   },
+  "savedViewIcon": "Symbol",
+  "@savedViewIcon": {
+    "description": "Label for the icon picker in the saved view form."
+  },
   "saveLogsToFile": "Logs in Datei speichern",
   "scan": "Aufnahme",
   "@scan": {},
   "scanADocument": "Scanne ein Dokument",
   "@scanADocument": {},
+  "scanAssist": "Scan-Assistent",
+  "scanAssistDisabled": "Deaktiviert",
   "scanner": "Scanner",
   "@scanner": {},
   "scrollToTop": "Zum Anfang",
   "@scrollToTop": {},
   "search": "Suche",
   "@search": {},
+  "searchContent": "Inhalt suchen",
   "searchCustomFields": "Benutzerdefinierte Felder durchsuchen",
   "searchDocuments": "Durchsuche Dokumente",
   "@searchDocuments": {},
@@ -1130,11 +1245,22 @@
   "@undo": {},
   "unsupportedVersionTitle": "Nicht unterstützte API-Version",
   "unsupportedVersionWarning": "Die von deiner paperless-ngx-Instanz gemeldete API-Version ({apiVersion}) wird von dieser App-Version offiziell nicht unterstützt. Die neueste unterstützte API-Version ist {latestSupportedApiVersion}. \n\nDas kann passieren, wenn auf deinem Server eine ältere Version von paperless-ngx läuft oder wenn die Unterstützung für diese Version in einem neueren App-Update entfernt wurde.\n\nDadurch funktionieren manche Features möglicherweise nicht richtig, und die App kann sich unvorhersehbar verhalten oder sogar abstürzen.\n\nFür die beste Nutzungserfahrung aktualisiere deine paperless-ngx-Instanz auf eine unterstützte Version oder installiere eine ältere App-Version über GitHub oder F-Droid.",
+  "@unsupportedVersionWarning": {
+    "placeholders": {
+      "apiVersion": {
+        "type": "int"
+      }
+    }
+  },
   "upload": "Hochladen",
   "@upload": {},
   "uploadADocumentFromThisDevice": "Lade ein Dokument von diesem Gerät hoch",
   "@uploadADocumentFromThisDevice": {
     "description": "Button label on scanner page"
+  },
+  "uploadAll": "Alle hochladen",
+  "@uploadAll": {
+    "description": "Button label on scanner page when scans have been captured and are ready to be uploaded."
   },
   "uploadInferValuesHint": "Wenn Werte für diese Felder angegeben werden, wird Paperless nicht automatisch einen Wert zuweisen. Wenn diese Felder automatisch von Paperless erkannt werden sollen, sollten die Felder leer bleiben.",
   "@uploadInferValuesHint": {},
@@ -1197,5 +1323,117 @@
   "youHaveNoViewsOnYourDashboardYet": "Du hast noch keine Ansichten zu deinem Dashboard hinzugefügt.",
   "@youHaveNoViewsOnYourDashboardYet": {},
   "youreOffline": "Du bist offline.",
-  "@youreOffline": {}
+  "@youreOffline": {},
+  "scannerParameterAdvancedScannerSettings": "Erweiterte Scanner-Einstellungen",
+  "@scannerParameterAdvancedScannerSettings": {},
+  "scannerParameterRestoreDefaults": "Standardwerte wiederherstellen",
+  "@scannerParameterRestoreDefaults": {},
+  "scannerParameterDefaultScannerParametersRestored": "Standard Scanner-Parameter wiederhergestellt",
+  "@scannerParameterDefaultScannerParametersRestored": {},
+  "scannerParameterCameraSettings": "Kameraeinstellungen",
+  "@scannerParameterCameraSettings": {},
+  "scannerParameterResolutionPreset": "Auflösungsvoreinstellung",
+  "@scannerParameterResolutionPreset": {},
+  "scannerParameterResetToDefaultValue": "Standardwerte wiederherstellen ({value})",
+  "@scannerParameterResetToDefaultValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "scannerParameterCameraSettingsResolutionPresetDescription": "Legt die physische Auflösung des Kamerasensors fest. Voreinstellungen mit höherer Qualität liefern deutlich schärfere und besser lesbare Aufnahmen, während niedrigere Auflösungen die Bildraten der Vorschau auf älteren oder langsameren Geräten erheblich verbessern können.",
+  "@scannerParameterCameraSettingsResolutionPresetDescription": {},
+  "scannerParameterAutoCaptureParameters": "Parameter für automatische Auslösung",
+  "@scannerParameterAutoCaptureParameters": {},
+  "scannerParameterStableDuration": "Dauer für stabilen Rahmen",
+  "@scannerParameterStableDuration": {},
+  "scannerParameterStableDurationDescription": "Das Dokument muss für eine bestimmte Zeit ruhig gehalten werden, bevor die automatische Erfassung ausgelöst wird. Eine kürzere Verzögerung sorgt für eine schnellere Erfassung, während höhere Werte sicherstellen, dass die Kamera genügend Zeit zum Fokussieren hat und die Kamera nicht vorzeitig auslöst.",
+  "@scannerParameterStableDurationDescription": {},
+  "scannerParameterPreStableDelay": "Verzögerung vor Auslösung",
+  "@scannerParameterPreStableDelay": {},
+  "scannerParameterPreStableDelayDescription": "Verzögert die Auslösung um eine bestimmte Zeit, nachdem ein Dokument erkannt wurde. Bei niedrigen Werten beginnt die Auslösung sofort, während hohe Werte das Ausrichten durch ein Puffer vereinfachen.",
+  "@scannerParameterPreStableDelayDescription": {},
+  "scannerParameterDistanceThreshold": "Distanz Schwellenwert",
+  "@scannerParameterDistanceThreshold": {},
+  "scannerParameterDistanceThresholdDescription": "Legt die maximal zulässige Bewegung zwischen aufeinanderfolgenden Bildern fest, damit ein erkannter Rahmen als stabil erkannt wird. Eine Erhöhung dieses Werts lockert die Anforderungen bei leichten Handzittern oder unruhigen Umgebungen, während niedrigere Werte Unschärfe besser vorbeugen.",
+  "@scannerParameterDistanceThresholdDescription": {},
+  "scannerParameterMinConsecutiveSimilarFrames": "Minimale Anzahl aufeinanderfolgender ähnlicher Rahmen",
+  "@scannerParameterMinConsecutiveSimilarFrames": {},
+  "scannerParameterMinConsecutiveSimilarFramesDescription": "Stellt eine stabile Erkennung sicher, indem überprüft wird, ob die Position des Dokuments über eine bestimmte Anzahl aufeinanderfolgender Bilder hinweg übereinstimmt. Höhere Werte schützen den Scanner vor unerwünschten Hintergrundrauschen und falsch-positiven Auslösungen.",
+  "@scannerParameterMinConsecutiveSimilarFramesDescription": {},
+  "scannerParameterEdgeDetectionParameters": "Parameter für die Kantenerkennung (Voreinstellung)",
+  "@scannerParameterEdgeDetectionParameters": {},
+  "scannerParameterResizeThreshold": "Maximale Größe des Rahmens für Kantenerkennung",
+  "@scannerParameterResizeThreshold": {},
+  "scannerParameterResizeThresholdDescription": "Legt die maximale Größe des Rahmens in Pixeln fest, welcher bei der Kantenerkennung verwendet wird. Durch Verringern dieses Werts wird die Kantenerkennung schneller und weniger rechenintensiv, während höhere Werte eine präzisere Erfassung von Dokumenten aus größerer Entfernung ermöglichen.",
+  "@scannerParameterResizeThresholdDescription": {},
+  "scannerParameterBorderPaddingSize": "Pufferzone für erkannte Rahmen",
+  "@scannerParameterBorderPaddingSize": {},
+  "scannerParameterBorderPaddingSizeDescription": "Erstellt eine Pufferzone um das erkannte Dokument, um Kanten nahe der Bildschirmränder zu erkennen. Erhöhe diesen Wert, wenn der Scanner Schwierigkeiten hat, Dokumente zu erfassen, die sich sehr nahe an den Rändern des Kamerabildes befinden oder diese berühren.",
+  "@scannerParameterBorderPaddingSizeDescription": {},
+  "scannerParameterMedianBlurKernel": "Medianfilter",
+  "@scannerParameterMedianBlurKernel": {},
+  "scannerParameterMedianBlurKernelDescription": "Filtert Sensorrauschen heraus, indem vor der Kantenerkennung eine sanfte Unschärfe angewendet wird. Höhere Werte tragen dazu bei, Bildrauschen bei schlechten Lichtverhältnissen zu glätten, doch eine zu hohe Einstellung kann scharfe Ecken im Dokument verwischen und abrunden.",
+  "@scannerParameterMedianBlurKernelDescription": {},
+  "scannerParameterPolygonEpsilonFactor": "Polygon-Epsilon-Faktor",
+  "@scannerParameterPolygonEpsilonFactor": {},
+  "scannerParameterPolygonEpsilonFactorDescription": "Berücksichtigt Unregelmäßigkeiten bei der Vereinfachung von Kurven zu geraden Vierecklinien. Kleinere Werte erlauben eine strenge Formgenauigkeit nur bei makellosem Papier, während höhere Werte Verformungen, Falten oder gekrümmte Dokumentkanten berücksichtigen.",
+  "@scannerParameterPolygonEpsilonFactorDescription": {},
+  "scannerParameterMorphologyKernel": "Morphologie-Kernel",
+  "@scannerParameterMorphologyKernel": {},
+  "scannerParameterMorphologyKernelDescription": "Wendet einen Pixel-Filter zum Schließen von Lücken auf erkannte Konturen an. Durch Erhöhen dieses Werts werden schwache oder unterbrochene Randsegmente verbunden, was besonders beim Scannen von kontrastarmen weißen Seiten auf hellen Oberflächen hilfreich ist.",
+  "@scannerParameterMorphologyKernelDescription": {},
+  "scannerParameterDilateKernel": "Dilatations-Kernel",
+  "@scannerParameterDilateKernel": {},
+  "scannerParameterDilateKernelDescription": "Die erkannten Konturen werden künstlich verdickt (dilatiert), bevor die abschließende Optimierung der Ecken durchgeführt wird. Eine erhöhte Dicke hilft dem Scanner, dünne Umrisse zu erfassen, doch zu hohe Werte können dazu führen, dass Kanten verschmelzen und der Scanner die aktuelle Erfassung abbricht.",
+  "@scannerParameterDilateKernelDescription": {},
+  "scannerParameterMinimumAreaFactor": "Minimaler Flächenfaktor",
+  "@scannerParameterMinimumAreaFactor": {},
+  "scannerParameterMinimumAreaFactorDescription": "Legt den Mindestprozentsatz der Bildschirmfläche fest, der erforderlich ist, damit die Umrisse eines Dokumentes erkannt werden. Bei höheren Prozentsätzen werden kleine rechteckige Störelemente im Hintergrund ignoriert, während niedrigere Prozentsätze das Scannen kleiner Belege oder Dokumente aus größerer Entfernung ermöglichen.",
+  "@scannerParameterMinimumAreaFactorDescription": {},
+  "filterCustomFieldConditions": "Wertbedingungen",
+  "@filterCustomFieldConditions": {
+    "description": "Section header for Paperless v3 custom_field_query value conditions in the custom fields filter form."
+  },
+  "filterAddCustomFieldCondition": "Bedingung hinzufügen",
+  "@filterAddCustomFieldCondition": {
+    "description": "Button label to add a new custom_field_query filter condition."
+  },
+  "filterCustomFieldComplexQuery": "Benutzerdefinierte-Felder Query",
+  "@filterCustomFieldComplexQuery": {
+    "description": "Chip and tile label shown when a complex custom_field_query expression cannot be represented as simple conditions."
+  },
+  "filterConditionExists": "Feld existiert",
+  "@filterConditionExists": {
+    "description": "Operator label for custom_field_query checking that a custom field is present on a document."
+  },
+  "filterConditionNotExists": "Feld existiert nicht",
+  "@filterConditionNotExists": {
+    "description": "Operator label for custom_field_query checking that a custom field is absent from a document."
+  },
+  "filterConditionIsNull": "Leerer Wert",
+  "@filterConditionIsNull": {
+    "description": "Operator label for custom_field_query checking that a custom field value is null or empty."
+  },
+  "filterConditionIsNotNull": "Nicht-leerer Wert",
+  "@filterConditionIsNotNull": {
+    "description": "Operator label for custom_field_query checking that a custom field value is not null."
+  },
+  "filterConditionContains": "Enthält",
+  "@filterConditionContains": {
+    "description": "Operator label for custom_field_query checking whether a value contains a substring or item."
+  },
+  "filterConditionGreaterOrEqual": "Größer oder gleich",
+  "@filterConditionGreaterOrEqual": {
+    "description": "Operator label for custom_field_query >= comparison."
+  },
+  "filterConditionLessOrEqual": "Kleiner oder gleich",
+  "@filterConditionLessOrEqual": {
+    "description": "Operator label for custom_field_query <= comparison."
+  },
+  "filterValue": "Wert",
+  "@filterValue": {
+    "description": "Input field label for the comparison value in a custom_field_query condition."
+  }
 }

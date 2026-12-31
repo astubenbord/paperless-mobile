@@ -1,4 +1,5 @@
 {
+  "@@locale": "it",
   "aboutThisApp": "Info sull'app",
   "@aboutThisApp": {
     "description": "Label for about this app tile displayed in the drawer"
@@ -11,33 +12,33 @@
   "@accounts": {
     "description": "Title of the account management dialog"
   },
-  "aClientCertificateWasExpectedButNotSent": "È previsto un certificato del client ma non è stato inviato. Si prega di fornire un certificato del client valido.",
+  "aClientCertificateWasExpectedButNotSent": "È previsto un certificato del client ma non è stato inviato. Fornire un certificato client valido.",
   "@aClientCertificateWasExpectedButNotSent": {},
-  "add": "Add",
+  "add": "Aggiungi",
   "addAccount": "Aggiungi account",
   "@addAccount": {
     "description": "Label of add account action"
   },
-  "addAdditionalHeadersHint": "You can add HTTP headers to be included with each API request. This may be useful for custom authentication schemes, VPNs or other scenarios.",
+  "addAdditionalHeadersHint": "È possibile aggiungere header HTTP da includere con ogni richiesta API. Questo può essere utile per schemi di autenticazione personalizzati, VPN o altri scenari.",
   "addAnotherAccount": "Aggiungi un altro account",
   "@addAnotherAccount": {},
-  "addCorrespondent": "Nuovo Corrispondente",
+  "addCorrespondent": "Nuovo corrispondente",
   "@addCorrespondent": {
     "description": "Title when adding a new correspondent"
   },
-  "addCustomField": "New Custom Field",
+  "addCustomField": "Nuovo campo personalizzato",
   "@addCustomField": {},
-  "addCustomFieldToDocument": "Add custom field",
-  "addDocumentType": "Nuovo Tipo Di Documento",
+  "addCustomFieldToDocument": "Aggiungi campo personalizzato",
+  "addDocumentType": "Nuovo tipo di documento",
   "@addDocumentType": {
     "description": "Title when adding a new document type"
   },
-  "addedAt": "Aggiunto il",
+  "addedAt": "Aggiunto in data",
   "@addedAt": {},
-  "additionalHeaders": "Additional Headers",
+  "additionalHeaders": "Header aggiuntivi",
   "addNewCorrespondent": "Aggiungi nuovo corrispondente",
   "@addNewCorrespondent": {},
-  "addNewCustomField": "Add new custom field",
+  "addNewCustomField": "Aggiungi un nuovo campo personalizzato",
   "@addNewCustomField": {},
   "addNewDocumentType": "Aggiungi nuovo tipo di documento",
   "@addNewDocumentType": {},
@@ -46,7 +47,7 @@
   "addNewTag": "Aggiungi nuova etichetta",
   "@addNewTag": {},
   "addNote": "Aggiungi nota",
-  "addStoragePath": "Nuovo Percorso Di Archiviazione",
+  "addStoragePath": "Nuovo percorso di archiviazione",
   "@addStoragePath": {
     "description": "Title when adding a new storage path"
   },
@@ -77,7 +78,7 @@
   "@amount": {},
   "anErrorOccurredRemovingTheScans": "Si è verificato un errore durante la rimozione delle scansioni.",
   "@anErrorOccurredRemovingTheScans": {},
-  "anErrorOccurredWhileTryingToAutocompleteYourQuery": "Si è verificato un errore durante il tentativo di completare automaticamente la query.",
+  "anErrorOccurredWhileTryingToAutocompleteYourQuery": "Si è verificato un errore durante il tentativo di completare automaticamente la richiesta.",
   "@anErrorOccurredWhileTryingToAutocompleteYourQuery": {},
   "anInternetConnectionCouldNotBeEstablished": "Impossibile stabilire una connessione Internet.",
   "@anInternetConnectionCouldNotBeEstablished": {},
@@ -91,9 +92,9 @@
   "@anyTag": {
     "description": "Label shown when any tag should be filtered"
   },
-  "apiKey": "API Key",
+  "apiKey": "Chiave API",
   "@apiKey": {},
-  "apiKeyMustNotBeEmpty": "API Key must not be empty.",
+  "apiKeyMustNotBeEmpty": "La chiave API non deve essere vuota.",
   "@apiKeyMustNotBeEmpty": {},
   "appearance": "Aspetto",
   "@appearance": {},
@@ -119,7 +120,7 @@
       "count": {}
     }
   },
-  "areYouSureYouWantToMarkAllDocumentsAsSeen": "Sei sicuro di voler contrassegnare tutti i documenti come visti? Questo eseguirà un'operazione di modifica di massa rimuovendo tutti i tag di posta in arrivo dai documenti. Questa azione non è reversibile! Sei sicuro di voler continuare?",
+  "areYouSureYouWantToMarkAllDocumentsAsSeen": "Sei sicuro di voler contrassegnare tutti i documenti come visti? Questo eseguirà un'operazione di modifica di massa rimuovendo tutti i tag di Posta in Arrivo dai documenti. Questa azione non è reversibile! Sei sicuro di voler continuare?",
   "@areYouSureYouWantToMarkAllDocumentsAsSeen": {},
   "ascending": "Crescente",
   "@ascending": {},
@@ -145,6 +146,15 @@
   "@authenticationFailedPleaseTryAgain": {},
   "auto": "Auto",
   "@auto": {},
+  "autoCapture": "Acquisizione automatica",
+  "@autoCapture": {
+    "description": "label displayed for the auto-capture option in the document scanner settings"
+  },
+  "autoCaptureDescription": "Acquisisci automaticamente quando l'immagine è a fuoco",
+  "autoCaptureDisabled": "Acquisizione automatica disattivata",
+  "autoCaptureDisabledDescription": "Richiede il rilevamento in tempo reale per essere abilitato.",
+  "autoCaptureModeEnabled": "Acquisizione automatica attivata",
+  "autoCaptureReEnableDescription": "Riprenderà quando il rilevamento in tempo reale è di nuovo attivo.",
   "backToLogin": "Torna al login",
   "before": "Prima",
   "@before": {},
@@ -200,6 +210,7 @@
   "@clientcertificate": {},
   "close": "Chiudi",
   "@close": {},
+  "collapseScanSettingsTooltip": "Chiudi aiuto scansione",
   "color": "Colore",
   "@color": {},
   "colors": "Colori",
@@ -208,7 +219,7 @@
   "@colorSchemeHint": {},
   "colorSchemeNotSupportedWarning": "Il tema dinamico è supportato solo per i dispositivi che eseguono Android 12 e versioni precedenti. Selezionando l'opzione 'Dinamica' potrebbe non avere alcun effetto in base all'implementazione del tuo sistema operativo.",
   "@colorSchemeNotSupportedWarning": {},
-  "configureAdditionalHttpHeaders": "Configure additional HTTP headers to be sent with each request",
+  "configureAdditionalHttpHeaders": "Configura header HTTP aggiuntivi da inviare con ogni richiesta",
   "configureMutualTLSAuthentication": "Configura Autenticazione TLS Mutua",
   "@configureMutualTLSAuthentication": {},
   "confirm": "Conferma",
@@ -230,7 +241,7 @@
   "@content": {
     "description": "Label shown in the tabbar on details page"
   },
-  "continueAnyway": "Continue anyway",
+  "continueAnyway": "Continua comunque",
   "continueLabel": "Continua",
   "@continueLabel": {},
   "convertSinglePageScanToPdf": "Convertire sempre le scansioni di singola pagina in PDF prima di caricare",
@@ -248,33 +259,33 @@
   "@couldNotAcknowledgeTasks": {},
   "couldNotAssignArchiveSerialNumber": "Impossibile assegnare il numero seriale di archivio.",
   "@couldNotAssignArchiveSerialNumber": {},
-  "couldNotBulkEditDocuments": "Could not bulk edit documents, please try again.",
+  "couldNotBulkEditDocuments": "Impossibile modificare in massa i documenti, per favore riprova.",
   "@couldNotBulkEditDocuments": {},
   "couldNotCreateCorrespondent": "Impossibile creare il corrispondente, per favore riprova.",
   "@couldNotCreateCorrespondent": {},
-  "couldNotCreateCustomField": "Could not create custom field, please try again.",
+  "couldNotCreateCustomField": "Impossibile creare il campo personalizzato, per favore riprova.",
   "couldNotCreateDocument": "Impossibile creare il documento, riprova.",
   "@couldNotCreateDocument": {},
-  "couldNotCreateNote": "Could not create note, please try again.",
+  "couldNotCreateNote": "Impossibile creare nota, per favore riprova.",
   "couldNotCreateSavedView": "Impossibile creare la vista salvata, riprova.",
   "@couldNotCreateSavedView": {},
   "couldNotCreateStoragePath": "Impossibile creare il percorso di archiviazione, per favore riprova.",
   "@couldNotCreateStoragePath": {},
   "couldNotCreateTag": "Impossibile creare il tag, riprova.",
   "@couldNotCreateTag": {},
-  "couldNotCreateUser": "Could not create user, please try again.",
+  "couldNotCreateUser": "Impossibile creare utente, per favore riprova.",
   "couldNotDeleteCorrespondent": "Impossibile eliminare il corrispondente, per favore riprova.",
   "@couldNotDeleteCorrespondent": {
     "description": "Message shown in snackbar when a correspondent could not be deleted."
   },
-  "couldNotDeleteCustomField": "Could not delete custom field, please try again.",
+  "couldNotDeleteCustomField": "Impossibile eliminare il campo personalizzato, per favore riprova.",
   "couldNotDeleteDocument": "Impossibile eliminare il documento, per favore riprova.",
   "@couldNotDeleteDocument": {},
   "couldNotDeleteDocumentType": "Impossibile eliminare il tipo di documento, per favore riprova.",
   "@couldNotDeleteDocumentType": {
     "description": "Message shown when a document type could not be deleted"
   },
-  "couldNotDeleteNote": "Could not delete note, please try again.",
+  "couldNotDeleteNote": "Impossibile eliminare nota, per favore riprova.",
   "couldNotDeleteSavedView": "Impossibile eliminare la vista salvata, riprova",
   "@couldNotDeleteSavedView": {},
   "couldNotDeleteStoragePath": "Impossibile eliminare il percorso di archiviazione, per favore riprova.",
@@ -285,13 +296,13 @@
   "@couldNotDeleteTag": {
     "description": "Message shown when a tag could not be deleted"
   },
-  "couldNotDeleteUser": "Could not delete user, please try again.",
-  "couldNotDownloadDocuments": "Could not download documents, please try again.",
+  "couldNotDeleteUser": "Impossibile eliminare l'utente, per favore riprova.",
+  "couldNotDownloadDocuments": "Impossibile scaricare il documento, per favore riprova.",
   "couldNotEstablishConnectionToTheServer": "Impossibile stabilire una connessione con il server.",
   "@couldNotEstablishConnectionToTheServer": {},
   "couldNotLoadCorrespondents": "Impossibile caricare i corrispondenti.",
   "@couldNotLoadCorrespondents": {},
-  "couldNotLoadCustomField": "Could not load custom field.",
+  "couldNotLoadCustomField": "Impossibile caricare il campo personalizzato.",
   "couldNotLoadDocumentPreview": "Impossibile caricare l'anteprima del documento.",
   "@couldNotLoadDocumentPreview": {},
   "couldNotLoadDocuments": "Impossibile caricare il documento, per favore riprova.",
@@ -299,7 +310,7 @@
   "couldNotLoadDocumentTypes": "Impossibile caricare i tipi di documento, per favore riprova.",
   "@couldNotLoadDocumentTypes": {},
   "couldNotLoadLogfileFrom": "Impossibile caricare il file di log da {date}.",
-  "couldNotLoadPermissions": "Could not load permissions.",
+  "couldNotLoadPermissions": "Impossibile caricare i permessi.",
   "couldNotLoadSavedViews": "Impossibile caricare le viste salvate.",
   "@couldNotLoadSavedViews": {},
   "couldNotLoadServerInformation": "Impossibile caricare le informazioni del server.",
@@ -326,12 +337,12 @@
   "@couldNotLoadUISettings": {
     "description": "Message shown when the UI settings could not be loaded"
   },
-  "couldNotLoadUser": "Could not load user, please try again.",
-  "couldNotLoadUserProfile": "Could not load user profile, please try again.",
+  "couldNotLoadUser": "Impossibile caricare l'utente, per favore riprova.",
+  "couldNotLoadUserProfile": "Impossibile caricare il profilo utente, per favore riprova.",
   "@couldNotLoadUserProfile": {
     "description": "Message shown when the user profile could not be loaded from the server."
   },
-  "couldNotLoadUsers": "Could not load users, please try again.",
+  "couldNotLoadUsers": "Impossibile caricare gli utenti, per favore riprova.",
   "couldNotOpenFilePermissionDenied": "Impossibile aprire il file: Permesso negato.",
   "@couldNotOpenFilePermissionDenied": {},
   "couldNotReachYourPaperlessServer": "Impossibile raggiungere il server Paperless, è in esecuzione?",
@@ -340,7 +351,7 @@
   "@couldNotUpdateCorrespondent": {
     "description": "Message shown when a correspondent could not be updated"
   },
-  "couldNotUpdateCustomField": "Could not delete custom field, please try again.",
+  "couldNotUpdateCustomField": "Impossibile eliminare il campo personalizzato, per favore riprova.",
   "couldNotUpdateDocument": "Impossibile aggiornare il documento, riprova.",
   "@couldNotUpdateDocument": {},
   "couldNotUpdateDocumentType": "Impossibile aggiornare il tipo di documento, per favore riprova.",
@@ -356,7 +367,7 @@
   "@couldNotUpdateTag": {
     "description": "Message shown when a tag could not be updated"
   },
-  "couldNotUpdateUser": "Could not update user, please try again.",
+  "couldNotUpdateUser": "Impossibile aggiornare l'utente, per favore riprova.",
   "couldNotUploadDocument": "Impossibile caricare il documento, per favore riprova.",
   "@couldNotUploadDocument": {},
   "countSelected": "{count} selezionati",
@@ -374,38 +385,38 @@
   "@createFromCurrentFilter": {
     "description": "Tooltip of the \"New saved view\" button"
   },
-  "createInboxTag": "Create inbox tag",
+  "createInboxTag": "Crea tag posta in arrivo",
   "createsASavedViewBasedOnTheCurrentFilterCriteria": "Crea una nuova visualizzazione in base ai criteri di filtro correnti.",
   "@createsASavedViewBasedOnTheCurrentFilterCriteria": {},
   "createViewsToQuicklyFilterYourDocuments": "Crea viste per filtrare rapidamente i tuoi documenti.",
   "@createViewsToQuicklyFilterYourDocuments": {},
-  "customFieldCreatedSuccessfully": "Custom field created successfully.",
+  "customFieldCreatedSuccessfully": "Campo personalizzato creato con successo.",
   "@customFieldCreatedSuccessfully": {},
-  "customFieldDataType": "Data Type",
+  "customFieldDataType": "Tipo Di Dato",
   "@customFieldDataType": {},
-  "customFieldDeletedSuccessfully": "Custom field deleted successfully.",
+  "customFieldDeletedSuccessfully": "Campo personalizzato eliminato con successo.",
   "@customFieldDeletedSuccessfully": {},
-  "customFieldMonetaryDefaultCurrencyHelperText": "Enter the default currency (e.g., USD, EUR, GBP)",
+  "customFieldMonetaryDefaultCurrencyHelperText": "Inserisci la valuta predefinita (es. USD, EUR, GBP)",
   "@customFieldMonetaryDefaultCurrencyHelperText": {
     "description": "Helper text for the default currency field in a custom monetary field"
   },
-  "customFieldMonetaryDefaultCurrencyHintText": "Refer to the default ISO currency code of your region (USD, EUR, GBP, ...)",
+  "customFieldMonetaryDefaultCurrencyHintText": "Fare riferimento al codice di valuta ISO predefinito della tua regione (USD, EUR, GBP, ...)",
   "@customFieldMonetaryDefaultCurrencyHintText": {
     "description": "Hint text for the default currency field in a custom monetary field"
   },
-  "customFieldMonetaryDefaultCurrencyLabel": "Default Currency",
+  "customFieldMonetaryDefaultCurrencyLabel": "Valuta Predefinita",
   "@customFieldMonetaryDefaultCurrencyLabel": {
     "description": "Label for the default currency field in a custom monetary field"
   },
-  "customFieldName": "Field Name",
+  "customFieldName": "Nome del Campo",
   "@customFieldName": {},
-  "customFields": "Custom Fields",
+  "customFields": "Campi Personalizzati",
   "@customFields": {},
-  "customFieldSelectAddOption": "Add option",
+  "customFieldSelectAddOption": "Aggiungi opzione",
   "@customFieldSelectAddOption": {
     "description": "Label for the button to add a new option to a custom field with select data type"
   },
-  "customFieldSelectOptionHintText": "Option {index}",
+  "customFieldSelectOptionHintText": "Opzione {index}",
   "@customFieldSelectOptionHintText": {
     "description": "Hint text for the text field to add or edit an option of a custom field with select data type",
     "placeholders": {
@@ -414,20 +425,20 @@
       }
     }
   },
-  "customFieldSelectOptions": "Options",
+  "customFieldSelectOptions": "Opzioni",
   "@customFieldSelectOptions": {
     "description": "Label shown above the options of a custom field with select data type"
   },
-  "customFieldTypeBoolean": "Boolean",
-  "customFieldTypeDate": "Date",
-  "customFieldTypeDocumentLink": "Document Link",
-  "customFieldTypeFloat": "Float",
-  "customFieldTypeInteger": "Integer",
-  "customFieldTypeMonetary": "Currency",
-  "customFieldTypeSelect": "Select",
-  "customFieldTypeText": "Text",
+  "customFieldTypeBoolean": "Booleano",
+  "customFieldTypeDate": "Data",
+  "customFieldTypeDocumentLink": "Link Del Documento",
+  "customFieldTypeFloat": "Virgola mobile",
+  "customFieldTypeInteger": "Intero",
+  "customFieldTypeMonetary": "Valuta",
+  "customFieldTypeSelect": "Selezione",
+  "customFieldTypeText": "Testo",
   "customFieldTypeUrl": "URL",
-  "customFieldUpdatedSuccessfully": "Custom field updated successfully.",
+  "customFieldUpdatedSuccessfully": "Campo personalizzato aggiornato con successo.",
   "@customFieldUpdatedSuccessfully": {},
   "dark": "Scuro",
   "@dark": {},
@@ -465,7 +476,7 @@
   "@delete": {},
   "deleteAllScans": "Elimina tutte le scansioni",
   "@deleteAllScans": {},
-  "deleteCustomFieldWarningText": "This custom field contains references to other documents. By deleting this label, all references will be removed. Continue?",
+  "deleteCustomFieldWarningText": "Questo campo personalizzato contiene riferimenti ad altri documenti. Eliminando questa etichetta, tutti i riferimenti verranno rimossi. Continuare?",
   "@deleteCustomFieldWarningText": {},
   "deleteDocument": "Elimina documento",
   "@deleteDocument": {
@@ -489,8 +500,8 @@
       "name": {}
     }
   },
-  "disableAnimations": "Disable animations",
-  "disableAnimationsDescription": "Disables page transitions and most animations. Temporary workaround until system accessibility settings can be used.",
+  "disableAnimations": "Disabilita animazioni",
+  "disableAnimationsDescription": "Disabilita le transizioni della pagina e la maggior parte delle animazioni. Soluzione temporanea alternativa  fino a quando le impostazioni di accessibilità del sistema potranno essere utilizzate.",
   "disableMatching": "Non taggare i documenti automaticamente",
   "@disableMatching": {
     "description": "One of the options for automatic tagging of documents"
@@ -505,7 +516,9 @@
     "description": "Warning message shown when the user tries to close a route without saving the changes."
   },
   "discardFile": "Eliminare il file?",
-  "discardSharedFileHint": "The shared file was not yet processed. Do you want to discard the file?",
+  "discardRemainingScans": "Scartare le scansioni rimanenti?",
+  "discardScannedDocuments": "Sei sicuro di che voler scartare i documenti scanditi?",
+  "discardSharedFileHint": "Il file condiviso non è stato ancora elaborato. Vuoi scartare il file?",
   "disconnect": "Disconnetti",
   "@disconnect": {
     "description": "Logout button label"
@@ -541,7 +554,7 @@
   "@documentType": {},
   "documentTypes": "Tipi Di Documento",
   "@documentTypes": {},
-  "documentUploadUploading": "Uploading...",
+  "documentUploadUploading": "Caricamento...",
   "donate": "Fai una donazione",
   "@donate": {
     "description": "Label of the in-app donate button"
@@ -566,7 +579,7 @@
   "@dynamicColorScheme": {},
   "edit": "Modifica",
   "@edit": {},
-  "editCustomField": "Edit Custom Field",
+  "editCustomField": "Modifica Campo Personalizzato",
   "@editCustomField": {},
   "editDocument": "Modifica Documento",
   "@editDocument": {},
@@ -578,14 +591,14 @@
   "@editView": {
     "description": "Title of the edit saved view page"
   },
-  "enabled": "Enabled",
+  "enabled": "Attivo",
   "errorRetrievingServerVersion": "Si è verificato un errore nella risoluzione della versione del server.",
   "@errorRetrievingServerVersion": {
     "description": "Message shown at the bottom of the settings page when the remote server version could not be resolved."
   },
   "exact": "Esatto",
   "@exact": {},
-  "exclude": "Exclude",
+  "exclude": "Escludi",
   "export": "Esporta",
   "@export": {
     "description": "Label for button that exports scanned images to pdf (before upload)"
@@ -608,6 +621,90 @@
   "@filterDocuments": {
     "description": "Title of the document filter"
   },
+  "filterSectionDates": "Dates",
+  "@filterSectionDates": {
+    "description": "Section title grouping the created and added date filters"
+  },
+  "filterSectionProperties": "Properties",
+  "@filterSectionProperties": {
+    "description": "Section title grouping document property filters such as ASN, file type and duplicates"
+  },
+  "filterEquals": "Equals",
+  "@filterEquals": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterGreaterThan": "Greater than",
+  "@filterGreaterThan": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterLessThan": "Less than",
+  "@filterLessThan": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterIsEmpty": "Is empty",
+  "@filterIsEmpty": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterIsNotEmpty": "Is not empty",
+  "filterInvalidNumber": "Enter a valid number.",
+  "@filterInvalidNumber": {
+    "description": "Validation message for an invalid archive serial number filter."
+  },
+  "@filterIsNotEmpty": {
+    "description": "Comparison option of the archive serial number filter"
+  },
+  "filterFileType": "File type",
+  "@filterFileType": {
+    "description": "Label of the MIME type filter"
+  },
+  "filterFileTypeHint": "e.g. application/pdf",
+  "@filterFileTypeHint": {
+    "description": "Hint of the MIME type filter"
+  },
+  "filterHasDuplicates": "Duplicates",
+  "@filterHasDuplicates": {
+    "description": "Label of the filter for documents that have duplicates"
+  },
+  "filterYes": "Exist",
+  "@filterYes": {
+    "description": "Duplicates filter option selecting documents that have duplicates"
+  },
+  "filterNo": "None",
+  "@filterNo": {
+    "description": "Duplicates filter option selecting documents without duplicates"
+  },
+  "filterMyDocuments": "My documents",
+  "@filterMyDocuments": {
+    "description": "Permissions filter option showing documents owned by the current user"
+  },
+  "filterSharedWithMe": "Shared with me",
+  "@filterSharedWithMe": {
+    "description": "Permissions filter option showing documents owned by other users"
+  },
+  "filterSharedByMe": "Shared by me",
+  "@filterSharedByMe": {
+    "description": "Permissions filter option showing documents the current user shared"
+  },
+  "filterUnowned": "Unowned",
+  "@filterUnowned": {
+    "description": "Permissions filter option showing documents without an owner"
+  },
+  "filterPermissionsCustom": "Custom",
+  "@filterPermissionsCustom": {
+    "description": "Shown in the permissions filter when a saved view uses a filter that cannot be edited here"
+  },
+  "filterHideUnowned": "Hide unowned documents",
+  "@filterHideUnowned": {
+    "description": "Permissions filter switch hiding documents without an owner"
+  },
+  "filterUsers": "Users",
+  "@filterUsers": {
+    "description": "Label of the field selecting the users whose documents are shown or hidden"
+  },
+  "filterCustomFieldsHint": "Tap a custom field to require it, tap again to exclude it.",
+  "@filterCustomFieldsHint": {
+    "description": "Explains how to select custom fields in the document filter"
+  },
   "filterTags": "Filtra Tag...",
   "@filterTags": {},
   "findTheSourceCodeOn": "Trova il codice sorgente attivo",
@@ -624,7 +721,7 @@
   },
   "fuzzy": "Simile",
   "@fuzzy": {},
-  "gotIt": "Capito!",
+  "gotIt": "Ci sono!",
   "@gotIt": {},
   "goToLogin": "Vai al login",
   "@goToLogin": {
@@ -632,9 +729,9 @@
   },
   "grid": "Griglia",
   "@grid": {},
-  "headerNameAlreadyExists": "The header already exists.",
-  "headerNameMustNotBeEmpty": "Header name must not be empty",
-  "headerValueMustNotBeEmpty": "Header value must not be empty",
+  "headerNameAlreadyExists": "Header già esistente.",
+  "headerNameMustNotBeEmpty": "Il nome dell'header non può essere vuoto",
+  "headerValueMustNotBeEmpty": "Il valore dell'header non può essere vuoto",
   "hidePdf": "Nascondi PDF",
   "@hidePdf": {
     "description": "Tooltip shown on the \"show pdf\" icon button on the document edit page"
@@ -651,15 +748,15 @@
   "@hostCouldNotBeResolved": {},
   "inbox": "Posta in arrivo",
   "@inbox": {},
-  "inboxItemReloadSuggestions": "Reload suggestions",
-  "inboxTag": "Inbox-Tag",
+  "inboxItemReloadSuggestions": "Ricarica suggerimenti",
+  "inboxTag": "Tag inbox",
   "@inboxTag": {},
-  "include": "Include",
+  "include": "Includi",
   "incorrectOrMissingCertificatePassphrase": "Passphrase del certificato errata o mancante.",
   "@incorrectOrMissingCertificatePassphrase": {},
   "invalidAddress": "Indirizzo non valido.",
   "@invalidAddress": {},
-  "invalidApiKey": "Invalid API key.",
+  "invalidApiKey": "Chiave API non valida.",
   "@invalidApiKey": {
     "description": "Message shown when the provided API key is invalid."
   },
@@ -671,7 +768,7 @@
   "@invalidFilenameCharacter": {
     "description": "For validating filename in export dialogue"
   },
-  "key": "Key",
+  "key": "Chiave",
   "labels": "Etichette",
   "@labels": {},
   "language": "Lingua",
@@ -722,9 +819,12 @@
   "@linkedDocuments": {},
   "list": "Lista",
   "@list": {},
+  "liveDetectionDescription": "Anteprima in tempo reale dell'area del documento rilevata.",
+  "liveDetectionEnabled": "Acquisizione manuale",
+  "livePreview": "Anteprima",
   "loadFullContent": "Carica intero contenuto",
   "@loadFullContent": {},
-  "loadInboxItemSuggestions": "Load suggestions",
+  "loadInboxItemSuggestions": "Carica suggerimenti",
   "@loadInboxItemSuggestions": {},
   "loadingLogsFrom": "Caricamento log da {date}...",
   "@loadingLogsFrom": {},
@@ -774,13 +874,13 @@
   "@metaData": {
     "description": "Label shown in the tabbar on details page"
   },
-  "mfaCodeInvalidLengthValidationMessage": "Code must be 6 digits.",
+  "mfaCodeInvalidLengthValidationMessage": "Il codice deve contenere 6 cifre.",
   "@mfaCodeInvalidLengthValidationMessage": {},
-  "mfaCodeRequired": "MFA Code required",
+  "mfaCodeRequired": "Codice MFA richiesto",
   "@mfaCodeRequired": {},
-  "mfaCodeRequiredValidationMessage": "Please enter the MFA code.",
+  "mfaCodeRequiredValidationMessage": "Inserisci il codice MFA.",
   "@mfaCodeRequiredValidationMessage": {},
-  "mfaFormFieldHint": "Your account is protected by two-factor authentication. Please enter an authentication code:",
+  "mfaFormFieldHint": "Il tuo account è protetto da un'autenticazione a due fattori. Inserisci un codice di autenticazione:",
   "@mfaFormFieldHint": {},
   "misc": "Varie",
   "@misc": {},
@@ -818,7 +918,7 @@
   "@noAppToDisplayPDFFilesFound": {},
   "noCorrespondentsSetUp": "Sembra che non abbiate alcun corrispondente impostato.",
   "@noCorrespondentsSetUp": {},
-  "noCustomFieldsSetUp": "You don't seem to have any custom fields set up.",
+  "noCustomFieldsSetUp": "Sembra che non abbiate impostato alcun campo personalizzato.",
   "@noCustomFieldsSetUp": {},
   "noDocumentsFound": "Nessun documento trovato.",
   "@noDocumentsFound": {
@@ -828,7 +928,7 @@
   "@noDocumentsScannedYet": {},
   "noDocumentTypesSetUp": "Sembra che non abbiate impostato nessun tipo di documento.",
   "@noDocumentTypesSetUp": {},
-  "noInboxTagsSetUpHint": "Inbox tags are automatically assigned to newly received documents. Create one and those documents will start appearing here for review.",
+  "noInboxTagsSetUpHint": "I tag Posta in arrivo vengono automaticamente assegnati ai nuovi documenti ricevuti. Createne uno e questi documenti cominceranno a comparire qui per la revisione.",
   "@noInboxTagsSetUpHint": {},
   "noItemsFound": "Nessun elemento trovato!",
   "@noItemsFound": {},
@@ -844,7 +944,7 @@
   },
   "noStoragePathsSetUp": "Sembra che non abbiate impostato alcun percorso di archiviazione.",
   "@noStoragePathsSetUp": {},
-  "noSuggestionsForThisDocument": "No suggestions available.",
+  "noSuggestionsForThisDocument": "Nessun suggerimento disponibile.",
   "noTagsSetUp": "Sembra che non abbiate impostato alcuna etichetta.",
   "@noTagsSetUp": {},
   "notAssigned": "Non assegnato",
@@ -859,7 +959,7 @@
   "@notificationDownloadingDocument": {
     "description": "Notification title shown when a document download is pending"
   },
-  "noViewsMarkedInSidebar": "You did not mark any views to be shown in the sidebar.",
+  "noViewsMarkedInSidebar": "Non hai contrassegnato nessuna vista da mostrare nella barra laterale.",
   "nUnseen": "{count} non visti",
   "@nUnseen": {
     "placeholders": {
@@ -882,7 +982,7 @@
   "@original": {
     "description": "Option to chose when downloading a document"
   },
-  "originalFilename": "Original Filename",
+  "originalFilename": "Nome Del File Originale",
   "@originalFilename": {},
   "originalFileSize": "Dimensione File Originale",
   "@originalFileSize": {},
@@ -894,7 +994,7 @@
   "@overview": {
     "description": "Label shown in the tabbar on details page"
   },
-  "owner": "Owner",
+  "owner": "Proprietario",
   "@owner": {},
   "paperlessServerVersion": "Versione server Paperless",
   "@paperlessServerVersion": {},
@@ -904,13 +1004,21 @@
   "@password": {},
   "passwordMustNotBeEmpty": "La password non deve essere vuota.",
   "@passwordMustNotBeEmpty": {},
-  "pendingFiles": "Pending Files",
+  "pendingFiles": "File In Attesa",
   "@pendingFiles": {},
   "permissions": "Permessi",
   "@permissions": {},
+  "permissionsCanView": "Can view",
+  "@permissionsCanView": {
+    "description": "Label of the field selecting the users allowed to view an object"
+  },
+  "permissionsCanEdit": "Can edit",
+  "@permissionsCanEdit": {
+    "description": "Label of the field selecting the users allowed to edit an object"
+  },
   "persistingUserInformation": "Salvataggio informazioni utente...",
   "@persistingUserInformation": {},
-  "pleaseProvideCredentialsOrApiKey": "Please provide either username & password or an API key.",
+  "pleaseProvideCredentialsOrApiKey": "Fornisci nome utente e password o una chiave API.",
   "@pleaseProvideCredentialsOrApiKey": {},
   "prepareDocument": "Prepara documento",
   "@prepareDocument": {},
@@ -948,9 +1056,9 @@
   "@removeFromSearchHistory": {},
   "removeQueryFromSearchHistory": "Rimuovere dalla cronologia di ricerca?",
   "@removeQueryFromSearchHistory": {},
-  "removeUser": "Remove user",
+  "removeUser": "Rimuovi utente",
   "@removeUser": {},
-  "removeUserAndLogOut": "Remove user and log out",
+  "removeUserAndLogOut": "Rimuovi utente e disconnetti",
   "@removeUserAndLogOut": {},
   "report": "REPORT",
   "@report": {},
@@ -986,18 +1094,25 @@
   "@savedViewSuccessfullyUpdated": {
     "description": "Message shown when a saved view was successfully updated."
   },
+  "savedViewIcon": "Icon",
+  "@savedViewIcon": {
+    "description": "Label for the icon picker in the saved view form."
+  },
   "saveLogsToFile": "Salva i log su file",
   "scan": "Scansione",
   "@scan": {},
   "scanADocument": "Scansiona un documento",
   "@scanADocument": {},
+  "scanAssist": "Aiuto scansione",
+  "scanAssistDisabled": "Disattivato",
   "scanner": "Scansiona",
   "@scanner": {},
   "scrollToTop": "Scorri all'inizio",
   "@scrollToTop": {},
   "search": "Cerca",
   "@search": {},
-  "searchCustomFields": "Search custom fields",
+  "searchContent": "Cerca",
+  "searchCustomFields": "Cerca campi personalizzati",
   "searchDocuments": "Cerca documenti",
   "@searchDocuments": {},
   "security": "Sicurezza",
@@ -1008,7 +1123,7 @@
   "@selectDateRange": {},
   "selectFile": "Seleziona file...",
   "@selectFile": {},
-  "selectLogLevels": "Select log levels",
+  "selectLogLevels": "Seleziona livelli di log",
   "serverAddress": "Indirizzo Server",
   "@serverAddress": {},
   "serverAddressMustIncludeAScheme": "L'indirizzo del server deve includere uno schema.",
@@ -1017,7 +1132,7 @@
   "@serverAddressMustNotBeEmpty": {},
   "settings": "Impostazioni",
   "@settings": {},
-  "setUpYourInbox": "Set up your inbox first",
+  "setUpYourInbox": "Imposta prima la tua casella di posta in arrivo",
   "shareTooltip": "Condividi",
   "@shareTooltip": {
     "description": "Tooltip shown for the share button on details page"
@@ -1105,7 +1220,7 @@
   "@theme": {
     "description": "Title of the theme mode setting"
   },
-  "thereAreNoPendingFiles": "There are no pending files.",
+  "thereAreNoPendingFiles": "Non ci sono file in attesa.",
   "thereSeemsToBeNothingHere": "Sembra che non ci sia niente qui...",
   "@thereSeemsToBeNothingHere": {},
   "thisActionIsIrreversibleDoYouWishToProceedAnyway": "Questa azione è irreversibile. Vuoi procedere comunque?",
@@ -1125,16 +1240,27 @@
   "totalCharacters": "Totale caratteri",
   "totalDocuments": "Totale documenti",
   "tryAgain": "Riprova",
-  "unauthorizedErrorMessage": "You are not authorized to perform this action. Please contact your admin or make sure you have the necessary permissions.",
+  "unauthorizedErrorMessage": "Non sei autorizzato a eseguire questa azione. Contatta il tuo amministratore o assicurati di avere i permessi necessari.",
   "undo": "Annullare",
   "@undo": {},
-  "unsupportedVersionTitle": "Unsupported API version",
-  "unsupportedVersionWarning": "The API version reported by your paperless-ngx instance ({apiVersion}) is not officially supported by this version of the app. The latest supported API version is {latestSupportedApiVersion}.\n\nThis may occur if your server is running an older version of paperless-ngx or if compatibility with that version was removed in a recent app update.\n\nAs a result, some features may not work correctly, and the app may behave unpredictably or even crash.\n\nFor the best experience, update your paperless-ngx instance to a supported version or install an older version from GitHub or F-Droid.",
+  "unsupportedVersionTitle": "Versione API non supportata",
+  "unsupportedVersionWarning": "La versione API riportata dalla tua istanza di paperless-ngx ({apiVersion}) non è ufficialmente supportata da questa versione dell'app. L'ultima versione API supportata è {latestSupportedApiVersion}.\n\nQuesto può accadere se il tuo server sta eseguendo una versione precedente di paperless-ngx o se la compatibilità con quella versione è stata rimossa in un recente aggiornamento dell'app.\n\nDi conseguenza, alcune funzionalità potrebbero non funzionare correttamente e l'app potrebbe comportarsi in modo imprevedibile o addirittura crashare.\n\nPer la migliore esperienza, aggiorna la tua istanza di paperless-ngx a una versione supportata o installa una versione precedente dell'app da GitHub o F-Droid.",
+  "@unsupportedVersionWarning": {
+    "placeholders": {
+      "apiVersion": {
+        "type": "int"
+      }
+    }
+  },
   "upload": "Upload",
   "@upload": {},
   "uploadADocumentFromThisDevice": "Carica un documento da questo dispositivo",
   "@uploadADocumentFromThisDevice": {
     "description": "Button label on scanner page"
+  },
+  "uploadAll": "Carica tutti",
+  "@uploadAll": {
+    "description": "Button label on scanner page when scans have been captured and are ready to be uploaded."
   },
   "uploadInferValuesHint": "Se specifichi dei valori per questi campi, paperless non li compilerà in automatico. Se vuoi che questi campi siano compilati automaticamente dal server, lasciali in bianco.",
   "@uploadInferValuesHint": {},
@@ -1142,7 +1268,7 @@
   "@uploadScansAsPdf": {
     "description": "Title of the setting which toggles whether scans are always uploaded as pdf"
   },
-  "uploadStatusDocumentReceived": "Document received",
+  "uploadStatusDocumentReceived": "Documento ricevuto",
   "uploadWithoutPromptingUploadForm": "Carica sempre senza richiedere il modulo di caricamento quando condividi file con l'app.",
   "userAlreadyExists": "Utente già esistente.",
   "@userAlreadyExists": {
@@ -1160,7 +1286,7 @@
   },
   "useTheConfiguredBiometricFactorToAuthenticate": "Usa il riconoscimento biometrico configurato per autenticarti e sbloccare i tuoi documenti.",
   "@useTheConfiguredBiometricFactorToAuthenticate": {},
-  "value": "Value",
+  "value": "Valore",
   "verifyIdentity": "Verifica Identità",
   "@verifyIdentity": {},
   "verifyYourIdentity": "Verifica la tua identità",
@@ -1194,8 +1320,120 @@
   },
   "youDoNotHaveUnseenDocuments": "Non hai documenti non visti.",
   "@youDoNotHaveUnseenDocuments": {},
-  "youHaveNoViewsOnYourDashboardYet": "You have not added any views to your dashboard yet.",
+  "youHaveNoViewsOnYourDashboardYet": "Non hai ancora aggiunto nessuna vista alla tua dashboard.",
   "@youHaveNoViewsOnYourDashboardYet": {},
   "youreOffline": "Sei offline.",
-  "@youreOffline": {}
+  "@youreOffline": {},
+  "scannerParameterAdvancedScannerSettings": "Impostazioni avanzate dello scanner",
+  "@scannerParameterAdvancedScannerSettings": {},
+  "scannerParameterRestoreDefaults": "Ripristina le impostazioni predefinite",
+  "@scannerParameterRestoreDefaults": {},
+  "scannerParameterDefaultScannerParametersRestored": "Impostazioni dello scanner ripristinate",
+  "@scannerParameterDefaultScannerParametersRestored": {},
+  "scannerParameterCameraSettings": "Impostazioni fotocamera",
+  "@scannerParameterCameraSettings": {},
+  "scannerParameterResolutionPreset": "Risoluzione predefinita",
+  "@scannerParameterResolutionPreset": {},
+  "scannerParameterResetToDefaultValue": "Ripristina il valore predefinito ({value})",
+  "@scannerParameterResetToDefaultValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "scannerParameterCameraSettingsResolutionPresetDescription": "Imposta la risoluzione del sensore fotocamera. Una qualità superiore produce scansioni molto più nitide e più leggibili, mentre una risoluzioni inferiori possono migliorare significativamente la velocità di produzione dell'anteprima sui dispositivi più vecchi o più lenti.",
+  "@scannerParameterCameraSettingsResolutionPresetDescription": {},
+  "scannerParameterAutoCaptureParameters": "Parametri acquisizione automatica",
+  "@scannerParameterAutoCaptureParameters": {},
+  "scannerParameterStableDuration": "Periodo di stabilità",
+  "@scannerParameterStableDuration": {},
+  "scannerParameterStableDurationDescription": "Richiede che il documento sia tenuto fermo per un tempo stabilito prima di essere sottoposto all'acquisizione automatica. Il ritardo più breve rende la scansione molto rapida, mentre i valori più lunghi assicurano che la messa a fuoco sia più accurata.",
+  "@scannerParameterStableDurationDescription": {},
+  "scannerParameterPreStableDelay": "Ritardo prestabilito",
+  "@scannerParameterPreStableDelay": {},
+  "scannerParameterPreStableDelayDescription": "Introduce una breve pausa dopo che un documento è stato rilevato e prima d'iniziare il conto alla rovescia. Valori bassi fanno partire la cattura istantaneamente, mentre valori alti ti danno una comoda finestra di tempo per allineare le carte.",
+  "@scannerParameterPreStableDelayDescription": {},
+  "scannerParameterDistanceThreshold": "Soglia di distanza",
+  "@scannerParameterDistanceThreshold": {},
+  "scannerParameterDistanceThresholdDescription": "Definisce la deviazione massima consentita di movimento tra fotogrammi consecutivi per un documento da classificare come stazionario. Aumentare questo valore ammorbidisce il bersaglio per i piccoli e naturali tremori delle mani, mentre valori più bassi offrono una rigorosa prevenzione della sfocatura.",
+  "@scannerParameterDistanceThresholdDescription": {},
+  "scannerParameterMinConsecutiveSimilarFrames": "Minimo fotogrammi simili consecutivi",
+  "@scannerParameterMinConsecutiveSimilarFrames": {},
+  "scannerParameterMinConsecutiveSimilarFramesDescription": "Assicura un ancoraggio stabile verificando che la posizione del documento corrisponda in più fotogrammi consecutivi. Valori più elevati evitano rumore di fondo e falsi positivi.",
+  "@scannerParameterMinConsecutiveSimilarFramesDescription": {},
+  "scannerParameterEdgeDetectionParameters": "Parametri rilevamento bordi (fast preset)",
+  "@scannerParameterEdgeDetectionParameters": {},
+  "scannerParameterResizeThreshold": "Soglia ridimensionamento",
+  "@scannerParameterResizeThreshold": {},
+  "scannerParameterResizeThresholdDescription": "Determina la dimensione massima del pixel del fotogramma usato durante il rilevamento della pagina. La riduzione di questo valore rende il rilevamento della pagina più veloce, mentre valori più alti consentono un ancoraggio più preciso dei documenti a distanza.",
+  "@scannerParameterResizeThresholdDescription": {},
+  "scannerParameterBorderPaddingSize": "Dimensioni della bombatura dei bordi",
+  "@scannerParameterBorderPaddingSize": {},
+  "scannerParameterBorderPaddingSizeDescription": "Aggiunge un margine di sicurezza ai bordi dello schermo per aiutare il rilevamento. Prova ad aumentare il valore se lo scanner fatica ad ancorare i documenti quando sono molto vicini o toccano i bordi della schermata.",
+  "@scannerParameterBorderPaddingSizeDescription": {},
+  "scannerParameterMedianBlurKernel": "Maschera filtro mediano",
+  "@scannerParameterMedianBlurKernel": {},
+  "scannerParameterMedianBlurKernelDescription": "Filtra il rumore del sensore applicando una sfocatura prima della rilevazione del bordo. Valori più alti aiutano ad eliminare il rumore/la grana in ambienti a bassa luce, ma aumentarlo troppo può sfocare e arrotondare gli angoli dei documenti.",
+  "@scannerParameterMedianBlurKernelDescription": {},
+  "scannerParameterPolygonEpsilonFactor": "Tolleranza epsilon per i poligoni",
+  "@scannerParameterPolygonEpsilonFactor": {},
+  "scannerParameterPolygonEpsilonFactorDescription": "Tollera le imperfezioni quando si semplificano le curve in linee spezzate. Valori più piccoli verificano l'accuratezza della forma del foglio, mentre valori più alti sono migliori per bordi deformati, piegati o curvi.",
+  "@scannerParameterPolygonEpsilonFactorDescription": {},
+  "scannerParameterMorphologyKernel": "Morphology kernel",
+  "@scannerParameterMorphologyKernel": {},
+  "scannerParameterMorphologyKernelDescription": "Applica un filtro gap-closing sui contorni rilevati. L'aumento di questo valore unisce segmenti di bordo scarsamente visibili o irregolari, il che è particolarmente utile quando si scandiscono pagine bianche a basso contrasto su superfici chiare.",
+  "@scannerParameterMorphologyKernelDescription": {},
+  "scannerParameterDilateKernel": "Dilate kernel",
+  "@scannerParameterDilateKernel": {},
+  "scannerParameterDilateKernelDescription": "Aumenta artificialmente i contorni rilevati prima di eseguire l'ottimizzazione dell'angolo. L'aumento dello spessore aiuta lo scanner a fermarsi sui contorni sottili, ma valori troppo alti possono causare la fusione dei bordi.",
+  "@scannerParameterDilateKernelDescription": {},
+  "scannerParameterMinimumAreaFactor": "Area minima",
+  "@scannerParameterMinimumAreaFactor": {},
+  "scannerParameterMinimumAreaFactorDescription": "Specifica la percentuale minima di superficie dello schermo richiesta per la cattura del contorno di un documento. Le percentuali più elevate ignorano piccoli elementi nell'area scandita, mentre le percentuali più basse consentono la scansione di piccoli documenti o documenti inquadrati da lontano.",
+  "@scannerParameterMinimumAreaFactorDescription": {},
+  "filterCustomFieldConditions": "Value conditions",
+  "@filterCustomFieldConditions": {
+    "description": "Section header for Paperless v3 custom_field_query value conditions in the custom fields filter form."
+  },
+  "filterAddCustomFieldCondition": "Add condition",
+  "@filterAddCustomFieldCondition": {
+    "description": "Button label to add a new custom_field_query filter condition."
+  },
+  "filterCustomFieldComplexQuery": "Custom field query",
+  "@filterCustomFieldComplexQuery": {
+    "description": "Chip and tile label shown when a complex custom_field_query expression cannot be represented as simple conditions."
+  },
+  "filterConditionExists": "Field exists",
+  "@filterConditionExists": {
+    "description": "Operator label for custom_field_query checking that a custom field is present on a document."
+  },
+  "filterConditionNotExists": "Field does not exist",
+  "@filterConditionNotExists": {
+    "description": "Operator label for custom_field_query checking that a custom field is absent from a document."
+  },
+  "filterConditionIsNull": "Value is empty",
+  "@filterConditionIsNull": {
+    "description": "Operator label for custom_field_query checking that a custom field value is null or empty."
+  },
+  "filterConditionIsNotNull": "Value is not empty",
+  "@filterConditionIsNotNull": {
+    "description": "Operator label for custom_field_query checking that a custom field value is not null."
+  },
+  "filterConditionContains": "Contains",
+  "@filterConditionContains": {
+    "description": "Operator label for custom_field_query checking whether a value contains a substring or item."
+  },
+  "filterConditionGreaterOrEqual": "Greater or equal",
+  "@filterConditionGreaterOrEqual": {
+    "description": "Operator label for custom_field_query >= comparison."
+  },
+  "filterConditionLessOrEqual": "Less or equal",
+  "@filterConditionLessOrEqual": {
+    "description": "Operator label for custom_field_query <= comparison."
+  },
+  "filterValue": "Value",
+  "@filterValue": {
+    "description": "Input field label for the comparison value in a custom_field_query condition."
+  }
 }
