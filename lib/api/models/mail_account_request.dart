@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:paperless_mobile/api/models/account_type_enum.dart';
-import 'package:paperless_mobile/api/models/correspondent_request_set_permissions.dart';
 import 'package:paperless_mobile/api/models/imap_security_enum.dart';
+import 'package:paperless_mobile/api/models/request/set_permissions.dart';
 
 part 'mail_account_request.freezed.dart';
 part 'mail_account_request.g.dart';
@@ -12,7 +12,6 @@ abstract class MailAccountRequest with _$MailAccountRequest {
     required String name,
     required String imapServer,
 
-    /// This is usually 143 for unencrypted and STARTTLS connections, and 993 for SSL connections.
     // minimum: -2147483648
     // maximum: 2147483647
     int? imapPort,
@@ -26,7 +25,7 @@ abstract class MailAccountRequest with _$MailAccountRequest {
     String? characterSet,
     bool? isToken,
     int? owner,
-    CorrespondentRequestSetPermissions? setPermissions,
+    required SetPermissions setPermissions,
     // minimum: 0.0
     // maximum: 2.147483647E9
     AccountTypeEnum? accountType,

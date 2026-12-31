@@ -132,6 +132,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
       final decryptedState = (await _encryptedLocalStore.read(localUserId))!;
 
       await _resetExternalState();
+
       _sessionManager.updateSettings(
         authToken: decryptedState.credentials.token,
         clientCertificate: decryptedState.credentials.clientCertificate,
@@ -160,6 +161,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
         return;
       }
 
+      await _sessionManager.getApiVersion();
       emit(Authenticated(localUserId: localUserId));
       logger.fd(
         'Switched to user $redactedId.',
@@ -262,6 +264,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
           ReachabilityStatus.reachable;
 
       if (isPaperlessServerReachable) {
+        await _sessionManager.getApiVersion();
       } else {
         emit(ConnectionFailure(serverUrl: localUserData.serverUrl));
         return;
@@ -352,6 +355,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
       broadcast: false,
     );
 
+    await sessionManager.getApiVersion();
     final uiSettings = await _getUserProfile();
     final localUserId = _buildLocalUserId(uiSettings, serverUrl);
 

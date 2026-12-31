@@ -15,7 +15,8 @@ class AddCorrespondentPage extends StatelessWidget {
     return AddLabelPage(
       pageTitle: Text(S.of(context)!.addCorrespondent),
       buildRequest: _buildRequest,
-      buildRequestFromName: (name) => CorrespondentRequest(name: name),
+      buildRequestFromName: (name, setPermissions) =>
+          CorrespondentRequest(name: name, setPermissions: setPermissions),
       initialName: initialName,
       mutation: context.correspondentRepository.createMutation,
     );
@@ -31,6 +32,7 @@ class AddCorrespondentPage extends StatelessWidget {
       matchingAlgorithm: values.matchingAlgorithm,
       isInsensitive: values.isInsensitive,
       owner: values.owner,
+      setPermissions: values.setPermissions,
     );
   }
 }

@@ -2,7 +2,6 @@ import 'package:cached_query_flutter/cached_query_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:paperless_mobile/api/paperless_api.dart';
 import 'package:paperless_mobile/core/extensions/flutter_extensions.dart';
-import 'package:paperless_mobile/core/extensions/label_list_extension.dart';
 import 'package:paperless_mobile/generated/l10n/app_localizations.dart';
 
 enum SelectionType { include, exclude }
@@ -11,10 +10,12 @@ enum SelectionType { include, exclude }
 ///
 /// This form is used when multiple labels can be selected, such as in filters
 /// where you may want to filter for multiple labels.
-class MultiLabelForm<T extends Label> extends StatefulWidget {
+class MultiLabelForm<T> extends StatefulWidget {
   /// If null, this will resolve to [UnsetIdQueryParameter].
   final IdQueryParameter initialValue;
   final Query<List<T>> query;
+  final int Function(T item) idOf;
+  final String Function(T item) nameOf;
   final void Function({IdQueryParameter returnValue}) onSubmit;
   final Widget leadingIcon;
   final bool autofocus;
@@ -24,6 +25,8 @@ class MultiLabelForm<T extends Label> extends StatefulWidget {
     super.key,
     this.initialValue = const IdQueryParameter.unset(),
     required this.query,
+    required this.idOf,
+    required this.nameOf,
     required this.onSubmit,
     required this.leadingIcon,
     this.autofocus = true,
@@ -34,7 +37,7 @@ class MultiLabelForm<T extends Label> extends StatefulWidget {
   State<MultiLabelForm<T>> createState() => _MultiLabelFormState<T>();
 }
 
-class _MultiLabelFormState<T extends Label> extends State<MultiLabelForm<T>> {
+class _MultiLabelFormState<T> extends State<MultiLabelForm<T>> {
   bool _showClearIcon = false;
   final _textEditingController = TextEditingController();
   final _focusNode = FocusNode();
@@ -84,7 +87,9 @@ class _MultiLabelFormState<T extends Label> extends State<MultiLabelForm<T>> {
     return QueryBuilder(
       query: widget.query,
       builder: (context, state) {
-        final options = state.data?.toIdMap() ?? {};
+        final options = {
+          for (final item in state.data ?? <T>[]) widget.idOf(item): item,
+        };
         final filteredOptions = _filterOptionsByQuery(
           _textEditingController.text,
           options,
@@ -195,7 +200,10 @@ class _MultiLabelFormState<T extends Label> extends State<MultiLabelForm<T>> {
 
     yield* options.entries
         .where(
-          (entry) => entry.value.name.toLowerCase().contains(normalizedQuery),
+          (entry) => widget
+              .nameOf(entry.value)
+              .toLowerCase()
+              .contains(normalizedQuery),
         )
         .map((e) => e.key);
   }
@@ -218,7 +226,11 @@ class _MultiLabelFormState<T extends Label> extends State<MultiLabelForm<T>> {
               SelectionType.include => S.of(context)!.anyAssigned,
               SelectionType.exclude => S.of(context)!.notAssigned,
             })
-          : Text(options[option]?.name ?? '?'),
+          : Text(
+              options[option] == null
+                  ? '?'
+                  : widget.nameOf(options[option] as T),
+            ),
       onTap: () => _onOptionTap(option),
     );
   }

@@ -19,13 +19,13 @@ sealed class AsnQueryParameter with _$AsnQueryParameter {
 }
 
 extension AsnQueryParameterMethods on AsnQueryParameter {
-  Map<String, String> toQueryParameter() {
+  Map<String, Object> toQueryParameter() {
     return when(
-      empty: () => {'asn__isnull': '1'},
-      notEmpty: () => {'asn__isnull': '0'},
-      equals: (value) => {'asn': value.toString()},
-      greaterThan: (value) => {'asn__gt': value.toString()},
-      lessThan: (value) => {'asn__lt': value.toString()},
+      empty: () => {'archive_serial_number__isnull': true},
+      notEmpty: () => {'archive_serial_number__isnull': false},
+      equals: (value) => {'archive_serial_number': value},
+      greaterThan: (value) => {'archive_serial_number__gt': value},
+      lessThan: (value) => {'archive_serial_number__lt': value},
     );
   }
 }

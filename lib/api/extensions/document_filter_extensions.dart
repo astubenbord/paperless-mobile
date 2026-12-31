@@ -4,8 +4,10 @@ import 'package:paperless_mobile/api/models/models.dart';
 extension SavedViewRequestExtensions on DocumentFilter {
   SavedViewRequest toSavedViewRequest({
     required String name,
+    required IconEnum icon,
     required bool showInSidebar,
     required bool showOnDashboard,
+    required SetPermissions setPermissions,
   }) {
     return SavedViewRequest(
       name: name,
@@ -20,8 +22,10 @@ extension SavedViewRequestExtensions on DocumentFilter {
           )
           .toList(),
       sortField: sortField?.value,
+      icon: icon,
       showInSidebar: showInSidebar,
       showOnDashboard: showOnDashboard,
+      setPermissions: setPermissions,
       sortReverse: sortOrder == SortOrder.descending,
     );
   }

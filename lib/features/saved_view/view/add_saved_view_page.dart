@@ -1,14 +1,23 @@
+import 'package:cached_query_flutter/cached_query_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:go_router/go_router.dart';
 import 'package:paperless_mobile/api/paperless_api.dart';
 import 'package:paperless_mobile/core/extensions/context_extensions.dart';
+import 'package:paperless_mobile/core/repository/user_profile_repository.dart';
+import 'package:paperless_mobile/core/widgets/form_builder_fields/set_permissions_form_field.dart';
+import 'package:paperless_mobile/core/widgets/icon_loading_widget.dart';
 import 'package:paperless_mobile/core/widgets/hint_card.dart';
+import 'package:paperless_mobile/features/saved_view/view/saved_view_icon_mapper.dart';
 import 'package:paperless_mobile/generated/l10n/app_localizations.dart';
+import 'package:paperless_mobile/helpers/message_helpers.dart';
+import 'package:provider/provider.dart';
 
 const _fkName = 'name';
+const _fkIcon = 'icon';
 const _fkShowOnDashboard = 'show_on_dashboard';
 const _fkShowInSidebar = 'show_in_sidebar';
+const _fkSetPermissions = 'set_permissions';
 
 class AddSavedViewPage extends StatefulWidget {
   final DocumentFilter? initialFilter;
@@ -27,15 +36,29 @@ class AddSavedViewPage extends StatefulWidget {
 
 class _AddSavedViewPageState extends State<AddSavedViewPage> {
   final _savedViewFormKey = GlobalKey<FormBuilderState>();
+  late final Mutation<SavedView, SavedViewRequest> _createMutation;
+  Map<String, String> _errors = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _createMutation = context.savedViewRepository.createMutation;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(S.of(context)!.newView)),
-      floatingActionButton: FloatingActionButton.extended(
-        heroTag: "fab_add_saved_view_page",
-        icon: const Icon(Icons.add),
-        onPressed: () => _onCreate(context),
-        label: Text(S.of(context)!.create),
+      floatingActionButton: MutationBuilder(
+        mutation: _createMutation,
+        builder: (context, state, _) {
+          return FloatingActionButton.extended(
+            heroTag: "fab_add_saved_view_page",
+            icon: state.isLoading ? IconLoadingWidget() : const Icon(Icons.add),
+            onPressed: state.isLoading ? null : _onCreate,
+            label: Text(S.of(context)!.create),
+          );
+        },
       ),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
@@ -46,6 +69,7 @@ class _AddSavedViewPageState extends State<AddSavedViewPage> {
             FormBuilder(
               key: _savedViewFormKey,
               child: Column(
+                spacing: 16,
                 children: [
                   FormBuilderTextField(
                     name: _fkName,
@@ -57,7 +81,32 @@ class _AddSavedViewPageState extends State<AddSavedViewPage> {
                     },
                     decoration: InputDecoration(
                       label: Text(S.of(context)!.name),
+                      errorText: _errors[_fkName],
                     ),
+                    onChanged: (_) => _clearErrors(),
+                  ),
+                  FormBuilderDropdown<IconEnum>(
+                    name: _fkIcon,
+                    initialValue: IconEnum.funnel,
+                    decoration: InputDecoration(
+                      labelText: S.of(context)!.savedViewIcon,
+                      errorText: _errors[_fkIcon],
+                    ),
+                    onChanged: (_) => _clearErrors(),
+                    items: IconEnum.values
+                        .map(
+                          (icon) => DropdownMenuItem<IconEnum>(
+                            value: icon,
+                            child: Row(
+                              spacing: 4,
+                              children: [
+                                Icon(savedViewMaterialIcon(icon)),
+                                Text(icon.value),
+                              ],
+                            ),
+                          ),
+                        )
+                        .toList(),
                   ),
                   FormBuilderField<bool>(
                     name: _fkShowOnDashboard,
@@ -81,6 +130,7 @@ class _AddSavedViewPageState extends State<AddSavedViewPage> {
                       );
                     },
                   ),
+                  SetPermissionsFormField(name: _fkSetPermissions),
                 ],
               ),
             ),
@@ -94,20 +144,55 @@ class _AddSavedViewPageState extends State<AddSavedViewPage> {
     );
   }
 
-  void _onCreate(BuildContext context) async {
-    if (_savedViewFormKey.currentState?.saveAndValidate() ?? false) {
-      var savedView = (widget.initialFilter ?? const DocumentFilter())
+  Future<void> _onCreate() async {
+    if (!(_savedViewFormKey.currentState?.saveAndValidate() ?? false)) return;
+
+    try {
+      final formState = _savedViewFormKey.currentState!;
+      final savedView = (widget.initialFilter ?? const DocumentFilter())
           .toSavedViewRequest(
-            name: _savedViewFormKey.currentState?.value[_fkName] as String,
-            showOnDashboard:
-                _savedViewFormKey.currentState?.value[_fkShowOnDashboard]
-                    as bool,
-            showInSidebar:
-                _savedViewFormKey.currentState?.value[_fkShowInSidebar] as bool,
+            name: formState.value[_fkName] as String,
+            icon: formState.value[_fkIcon] as IconEnum,
+            showOnDashboard: formState.value[_fkShowOnDashboard] as bool,
+            showInSidebar: formState.value[_fkShowInSidebar] as bool,
+            setPermissions:
+                formState.value[_fkSetPermissions] as SetPermissions,
           );
-      final router = GoRouter.of(context);
-      await context.savedViewRepository.createMutation.mutate(savedView);
-      router.pop();
+      final mutationResult = await _createMutation.mutate(savedView);
+      if (mutationResult is MutationError) {
+        throw mutationResult.error;
+      }
+      if (!mounted) return;
+      await context
+          .read<SessionDataRepository>()
+          .userProfileQuery(context.loggedInAppUserId!)
+          .refetch();
+      if (mounted) context.pop();
+    } on PaperlessApiException catch (error, stackTrace) {
+      if (mounted) showErrorMessage(context, error, stackTrace);
+    } on PaperlessFormValidationException catch (error) {
+      _handleValidationError(error);
+    } catch (error, stackTrace) {
+      if (mounted) showGenericError(context, error, stackTrace);
+    }
+  }
+
+  void _clearErrors() {
+    if (_errors.isNotEmpty) setState(() => _errors = {});
+  }
+
+  void _handleValidationError(PaperlessFormValidationException error) {
+    if (!mounted) return;
+    final fieldErrors = Map<String, String>.from(error.validationMessages)
+      ..removeWhere((key, _) => key != _fkName && key != _fkIcon);
+    final unhandledErrors = error.validationMessages.entries
+        .where((entry) => entry.key != _fkName && entry.key != _fkIcon)
+        .map((entry) => '${entry.key}: ${entry.value}')
+        .join('\n');
+
+    setState(() => _errors = fieldErrors);
+    if (unhandledErrors.isNotEmpty) {
+      showGenericError(context, unhandledErrors);
     }
   }
 }

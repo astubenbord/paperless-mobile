@@ -221,7 +221,7 @@ class TagsFormField extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(top: 6),
       child: GestureDetector(
-        onTap: openForm,
+        onTap: enabled ? openForm : null,
         child: InputDecorator(
           isEmpty: children.isEmpty,
           decoration: InputDecoration(

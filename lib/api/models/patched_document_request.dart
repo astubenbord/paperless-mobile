@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:paperless_mobile/api/models/correspondent_request_set_permissions.dart';
 import 'package:paperless_mobile/api/models/custom_field_instance_request.dart';
+import 'package:paperless_mobile/api/models/request/set_permissions.dart';
 import 'package:paperless_mobile/api/utils/patched_value.dart';
 
 part 'patched_document_request.g.dart';
@@ -27,7 +27,7 @@ class PatchedDocumentRequest {
   // maximum: 4294967295
   final PatchedValue<int?>? archiveSerialNumber;
   final PatchedValue<int?>? owner;
-  final CorrespondentRequestSetPermissions? setPermissions;
+  final SetPermissions? setPermissions;
   final PatchedValue<List<CustomFieldInstanceRequest>?>? customFields;
   final PatchedValue<bool?>? removeInboxTags;
 

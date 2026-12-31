@@ -15,7 +15,8 @@ class AddDocumentTypePage extends StatelessWidget {
     return AddLabelPage(
       pageTitle: Text(S.of(context)!.addDocumentType),
       buildRequest: _buildRequest,
-      buildRequestFromName: (name) => DocumentTypeRequest(name: name),
+      buildRequestFromName: (name, setPermissions) =>
+          DocumentTypeRequest(name: name, setPermissions: setPermissions),
       initialName: initialName,
       mutation: context.documentTypeRepository.createMutation,
     );
@@ -31,6 +32,7 @@ class AddDocumentTypePage extends StatelessWidget {
       matchingAlgorithm: values.matchingAlgorithm,
       isInsensitive: values.isInsensitive,
       owner: values.owner,
+      setPermissions: values.setPermissions,
     );
   }
 }

@@ -15,11 +15,14 @@ class LabelFormValues {
   /// for edit round-trips.
   final int? owner;
 
+  final SetPermissions setPermissions;
+
   const LabelFormValues({
     required this.name,
     this.match,
     this.matchingAlgorithm,
     this.isInsensitive,
     this.owner,
+    required this.setPermissions,
   });
 }

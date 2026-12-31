@@ -1,3 +1,4 @@
+import 'package:paperless_mobile/core/widgets/form_builder_fields/set_permissions_form_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:paperless_mobile/api/paperless_api.dart';
@@ -22,6 +23,7 @@ class EditTagPage extends StatelessWidget {
         matchingAlgorithm: tag.matchingAlgorithm,
         isInsensitive: tag.isInsensitive,
         owner: tag.owner,
+        setPermissions: SetPermissionsFormField.defaultValue(context),
         color: tag.color?.toHex(),
         isInboxTag: tag.isInboxTag,
       ),
@@ -63,6 +65,7 @@ class EditTagPage extends StatelessWidget {
       matchingAlgorithm: values.matchingAlgorithm,
       isInsensitive: values.isInsensitive,
       owner: values.owner,
+      setPermissions: values.setPermissions,
       color: color?.toHex(),
       isInboxTag: formState.value[Tag.isInboxTagKey] as bool?,
     );

@@ -12,30 +12,82 @@ extension FilterRuleToDocumentFilterExtension on SavedViewFilterRule {
       switch (ruleType) {
         case RuleTypeEnum.titleContains:
           return filter.copyWith(query: TextQuery.title(value));
+        case RuleTypeEnum.contentContains:
+          return filter.copyWith(contentContains: value!);
+        case RuleTypeEnum.isInInbox:
+          return filter.copyWith(isInInbox: _parseBool(value));
+        case RuleTypeEnum.createdYearIs:
+          return filter.copyWith(createdYear: int.parse(value!));
+        case RuleTypeEnum.createdMonthIs:
+          return filter.copyWith(createdMonth: int.parse(value!));
+        case RuleTypeEnum.createdDayIs:
+          return filter.copyWith(createdDay: int.parse(value!));
+        case RuleTypeEnum.hasCustomFieldValue:
+          return filter.copyWith(customFieldValue: value!);
+        case RuleTypeEnum.hasCustomFields:
+          return filter.copyWith(
+            customFieldsAll: _mergeUniqueIds(
+              filter.customFieldsAll,
+              _parseIds(value),
+            ),
+          );
+        case RuleTypeEnum.hasCustomFieldIn:
+          return filter.copyWith(
+            customFieldsAny: _mergeUniqueIds(
+              filter.customFieldsAny,
+              _parseIds(value),
+            ),
+          );
+        case RuleTypeEnum.doesNotHaveCustomFieldIn:
+          return filter.copyWith(
+            customFieldsNone: _mergeUniqueIds(
+              filter.customFieldsNone,
+              _parseIds(value),
+            ),
+          );
+        case RuleTypeEnum.doesNotHaveCustomField:
+          return filter.copyWith(hasCustomFields: _parseBool(value));
+        case RuleTypeEnum.customFieldsQuery:
+          return filter.copyWith(customFieldsQuery: value!);
+        case RuleTypeEnum.isSharedByMe:
+          return filter.copyWith(sharedByUser: int.parse(value!));
+        case RuleTypeEnum.mimeTypeIs:
+          return filter.copyWith(mimeType: value!);
+        case RuleTypeEnum.simpleTitleSearch:
+          return filter.copyWith(query: TextQuery.titleSearch(value));
+        case RuleTypeEnum.simpleTextSearch:
+          return filter.copyWith(query: TextQuery.simpleText(value));
+        case RuleTypeEnum.hasDuplicates:
+          return filter.copyWith(hasDuplicates: _parseBool(value));
         case RuleTypeEnum.documentTypeIs:
           return filter.copyWith(
             documentType: value == null
                 ? const NotAssignedIdQueryParameter()
-                : IncludeIdsQueryParameter(
-                    ids: value!.split(',').map(int.parse).toList(),
-                  ),
+                : value == '-1'
+                ? const AnyAssignedIdQueryParameter()
+                : IncludeIdsQueryParameter(ids: _parseIds(value)),
           );
         case RuleTypeEnum.hasDocumentTypeIn:
           return filter.copyWith(
-            documentType: IncludeIdsQueryParameter(
-              ids: value!.split(',').map(int.parse).toList(),
+            documentType: _mergeIncludeIdParameter(
+              filter.documentType,
+              _parseIds(value),
             ),
           );
         case RuleTypeEnum.correspondentIs:
           return filter.copyWith(
             correspondent: value == null
                 ? const NotAssignedIdQueryParameter()
+                : value == '-1'
+                ? const AnyAssignedIdQueryParameter()
                 : IncludeIdsQueryParameter(ids: [int.parse(value!)]),
           );
         case RuleTypeEnum.storagePathIs:
           return filter.copyWith(
             storagePath: value == null
                 ? const NotAssignedIdQueryParameter()
+                : value == '-1'
+                ? const AnyAssignedIdQueryParameter()
                 : IncludeIdsQueryParameter(ids: [int.parse(value!)]),
           );
         case RuleTypeEnum.hasAnyTag:
@@ -70,13 +122,19 @@ extension FilterRuleToDocumentFilterExtension on SavedViewFilterRule {
           if (filter.created is AbsoluteDateRangeQuery) {
             return filter.copyWith(
               created: (filter.created as AbsoluteDateRangeQuery).copyWith(
-                before: _dateTimeConverter.fromJson(value!),
+                before: offsetCalendarDate(
+                  _dateTimeConverter.fromJson(value!),
+                  -1,
+                ),
               ),
             );
           } else {
             return filter.copyWith(
               created: AbsoluteDateRangeQuery(
-                before: _dateTimeConverter.fromJson(value!),
+                before: offsetCalendarDate(
+                  _dateTimeConverter.fromJson(value!),
+                  -1,
+                ),
               ),
             );
           }
@@ -84,13 +142,19 @@ extension FilterRuleToDocumentFilterExtension on SavedViewFilterRule {
           if (filter.created is AbsoluteDateRangeQuery) {
             return filter.copyWith(
               created: (filter.created as AbsoluteDateRangeQuery).copyWith(
-                after: _dateTimeConverter.fromJson(value!),
+                after: offsetCalendarDate(
+                  _dateTimeConverter.fromJson(value!),
+                  1,
+                ),
               ),
             );
           } else {
             return filter.copyWith(
               created: AbsoluteDateRangeQuery(
-                after: _dateTimeConverter.fromJson(value!),
+                after: offsetCalendarDate(
+                  _dateTimeConverter.fromJson(value!),
+                  1,
+                ),
               ),
             );
           }
@@ -98,13 +162,19 @@ extension FilterRuleToDocumentFilterExtension on SavedViewFilterRule {
           if (filter.added is AbsoluteDateRangeQuery) {
             return filter.copyWith(
               added: (filter.added as AbsoluteDateRangeQuery).copyWith(
-                before: _dateTimeConverter.fromJson(value!),
+                before: offsetCalendarDate(
+                  _dateTimeConverter.fromJson(value!),
+                  -1,
+                ),
               ),
             );
           } else {
             return filter.copyWith(
               added: AbsoluteDateRangeQuery(
-                before: _dateTimeConverter.fromJson(value!),
+                before: offsetCalendarDate(
+                  _dateTimeConverter.fromJson(value!),
+                  -1,
+                ),
               ),
             );
           }
@@ -112,13 +182,19 @@ extension FilterRuleToDocumentFilterExtension on SavedViewFilterRule {
           if (filter.added is AbsoluteDateRangeQuery) {
             return filter.copyWith(
               added: (filter.added as AbsoluteDateRangeQuery).copyWith(
-                after: _dateTimeConverter.fromJson(value!),
+                after: offsetCalendarDate(
+                  _dateTimeConverter.fromJson(value!),
+                  1,
+                ),
               ),
             );
           } else {
             return filter.copyWith(
               added: AbsoluteDateRangeQuery(
-                after: _dateTimeConverter.fromJson(value!),
+                after: offsetCalendarDate(
+                  _dateTimeConverter.fromJson(value!),
+                  1,
+                ),
               ),
             );
           }
@@ -126,13 +202,19 @@ extension FilterRuleToDocumentFilterExtension on SavedViewFilterRule {
           if (filter.modified is AbsoluteDateRangeQuery) {
             return filter.copyWith(
               modified: (filter.modified as AbsoluteDateRangeQuery).copyWith(
-                before: _dateTimeConverter.fromJson(value!),
+                before: offsetCalendarDate(
+                  _dateTimeConverter.fromJson(value!),
+                  -1,
+                ),
               ),
             );
           } else {
             return filter.copyWith(
               modified: AbsoluteDateRangeQuery(
-                before: _dateTimeConverter.fromJson(value!),
+                before: offsetCalendarDate(
+                  _dateTimeConverter.fromJson(value!),
+                  -1,
+                ),
               ),
             );
           }
@@ -140,13 +222,19 @@ extension FilterRuleToDocumentFilterExtension on SavedViewFilterRule {
           if (filter.modified is AbsoluteDateRangeQuery) {
             return filter.copyWith(
               modified: (filter.modified as AbsoluteDateRangeQuery).copyWith(
-                after: _dateTimeConverter.fromJson(value!),
+                after: offsetCalendarDate(
+                  _dateTimeConverter.fromJson(value!),
+                  1,
+                ),
               ),
             );
           } else {
             return filter.copyWith(
-              added: AbsoluteDateRangeQuery(
-                after: _dateTimeConverter.fromJson(value!),
+              modified: AbsoluteDateRangeQuery(
+                after: offsetCalendarDate(
+                  _dateTimeConverter.fromJson(value!),
+                  1,
+                ),
               ),
             );
           }
@@ -162,19 +250,20 @@ extension FilterRuleToDocumentFilterExtension on SavedViewFilterRule {
           );
         case RuleTypeEnum.doesNotHaveAsn:
           return filter.copyWith(
-            archiveSerialNumber: AsnQueryParameter.empty(),
+            archiveSerialNumber: _parseBool(value)
+                ? AsnQueryParameter.empty()
+                : AsnQueryParameter.notEmpty(),
           );
         case RuleTypeEnum.moreLikeThis:
           return filter.copyWith(moreLike: int.parse(value!));
         case RuleTypeEnum.hasTagsIn:
+          final newIds = _parseIds(value);
           return filter.copyWith(
-            tags: IdsTagsQuery(
-              include: value!.split(',').map(int.parse).toList(),
-              exclude: switch (filter.tags) {
-                IdsTagsQuery(exclude: var e) => e,
-                _ => [],
-              },
-            ),
+            tags: switch (filter.tags) {
+              AnyAssignedTagsQuery(tagIds: var existing) =>
+                AnyAssignedTagsQuery(tagIds: _mergeUniqueIds(existing, newIds)),
+              _ => AnyAssignedTagsQuery(tagIds: newIds),
+            },
           );
         case RuleTypeEnum.asnGreaterThan:
           return filter.copyWith(
@@ -190,51 +279,58 @@ extension FilterRuleToDocumentFilterExtension on SavedViewFilterRule {
           );
         case RuleTypeEnum.hasCorrespondentIn:
           return filter.copyWith(
-            correspondent: IncludeIdsQueryParameter(
-              ids: value!.split(',').map(int.parse).toList(),
+            correspondent: _mergeIncludeIdParameter(
+              filter.correspondent,
+              _parseIds(value),
             ),
           );
         case RuleTypeEnum.doesNotHaveCorrespondentIn:
           return filter.copyWith(
-            correspondent: IdQueryParameter.exclude(
-              ids: value!.split(',').map(int.parse).toList(),
+            correspondent: _mergeExcludeIdParameter(
+              filter.correspondent,
+              _parseIds(value),
             ),
           );
         case RuleTypeEnum.doesNotHaveDocumentTypeIn:
           return filter.copyWith(
-            documentType: IdQueryParameter.exclude(
-              ids: value!.split(',').map(int.parse).toList(),
+            documentType: _mergeExcludeIdParameter(
+              filter.documentType,
+              _parseIds(value),
             ),
           );
         case RuleTypeEnum.hasStoragePathIn:
           return filter.copyWith(
-            storagePath: IdQueryParameter.include(
-              ids: value!.split(',').map(int.parse).toList(),
+            storagePath: _mergeIncludeIdParameter(
+              filter.storagePath,
+              _parseIds(value),
             ),
           );
         case RuleTypeEnum.doesNotHaveStoragePathIn:
           return filter.copyWith(
-            storagePath: IdQueryParameter.exclude(
-              ids: value!.split(',').map(int.parse).toList(),
+            storagePath: _mergeExcludeIdParameter(
+              filter.storagePath,
+              _parseIds(value),
             ),
           );
         case RuleTypeEnum.ownerIs:
           return filter.copyWith(
-            owner: IdQueryParameter.single(id: int.parse(value!)),
+            owner: value == null
+                ? const NotAssignedIdQueryParameter()
+                : IdQueryParameter.single(id: int.parse(value!)),
           );
         case RuleTypeEnum.hasOwnerIn:
           return filter.copyWith(
-            owner: IncludeIdsQueryParameter(
-              ids: value!.split(',').map(int.parse).toList(),
-            ),
+            owner: _mergeIncludeIdParameter(filter.owner, _parseIds(value)),
           );
         case RuleTypeEnum.doesNotHaveOwner:
-          return filter.copyWith(owner: const NotAssignedIdQueryParameter());
+          return filter.copyWith(
+            owner: _parseBool(value)
+                ? const NotAssignedIdQueryParameter()
+                : const AnyAssignedIdQueryParameter(),
+          );
         case RuleTypeEnum.doesNotHaveOwnerIn:
           return filter.copyWith(
-            owner: IdQueryParameter.exclude(
-              ids: value!.split(',').map(int.parse).toList(),
-            ),
+            owner: _mergeExcludeIdParameter(filter.owner, _parseIds(value)),
           );
         case RuleTypeEnum.createdTo:
           if (filter.created is AbsoluteDateRangeQuery) {
@@ -264,13 +360,24 @@ extension FilterRuleToDocumentFilterExtension on SavedViewFilterRule {
               ),
             );
           }
-        default:
-          logger.fw(
-            'Unsupported filter rule: ${ruleType.name} (#${ruleType.value})',
-            className: runtimeType.toString(),
-            methodName: 'applyToFilter',
+        case RuleTypeEnum.addedTo:
+          final range = filter.added;
+          return filter.copyWith(
+            added: range is AbsoluteDateRangeQuery
+                ? range.copyWith(before: _dateTimeConverter.fromJson(value!))
+                : AbsoluteDateRangeQuery(
+                    before: _dateTimeConverter.fromJson(value!),
+                  ),
           );
-          return filter;
+        case RuleTypeEnum.addedFrom:
+          final range = filter.added;
+          return filter.copyWith(
+            added: range is AbsoluteDateRangeQuery
+                ? range.copyWith(after: _dateTimeConverter.fromJson(value!))
+                : AbsoluteDateRangeQuery(
+                    after: _dateTimeConverter.fromJson(value!),
+                  ),
+          );
       }
     } catch (e) {
       logger.fe(
@@ -280,6 +387,46 @@ extension FilterRuleToDocumentFilterExtension on SavedViewFilterRule {
       );
       return filter;
     }
+  }
+
+  static bool _parseBool(String? value) {
+    if (value == 'true') return true;
+    if (value == 'false') return false;
+    throw FormatException('Invalid filter rule boolean: $value');
+  }
+
+  static List<int> _parseIds(String? value) =>
+      value!.split(',').map((s) => int.parse(s.trim())).toList();
+
+  static List<int> _mergeUniqueIds(List<int>? existing, List<int> additions) {
+    final merged = <int>[...?existing];
+    for (final id in additions) {
+      if (!merged.contains(id)) merged.add(id);
+    }
+    return merged;
+  }
+
+  static IdQueryParameter _mergeIncludeIdParameter(
+    IdQueryParameter current,
+    List<int> additions,
+  ) {
+    final existing = switch (current) {
+      IncludeIdsQueryParameter(:final ids) => ids,
+      SingleIdQueryParameter(:final id) => [id],
+      _ => const <int>[],
+    };
+    return IncludeIdsQueryParameter(ids: _mergeUniqueIds(existing, additions));
+  }
+
+  static IdQueryParameter _mergeExcludeIdParameter(
+    IdQueryParameter current,
+    List<int> additions,
+  ) {
+    final existing = switch (current) {
+      ExcludeIdsQueryParameter(:final ids) => ids,
+      _ => const <int>[],
+    };
+    return IdQueryParameter.exclude(ids: _mergeUniqueIds(existing, additions));
   }
 
   DocumentFilter _parseFulltextQuery(DocumentFilter filter) {
@@ -343,6 +490,52 @@ extension ToFilterRuleExtension on DocumentFilter {
   ///
   List<SavedViewFilterRule> toFilterRules() {
     List<SavedViewFilterRule> filterRules = [];
+    void addRule(RuleTypeEnum type, Object? value) {
+      if (value != null) {
+        filterRules.add(
+          SavedViewFilterRule(ruleType: type, value: value.toString()),
+        );
+      }
+    }
+
+    addRule(RuleTypeEnum.contentContains, contentContains);
+    addRule(RuleTypeEnum.isInInbox, isInInbox);
+    addRule(RuleTypeEnum.createdYearIs, createdYear);
+    addRule(RuleTypeEnum.createdMonthIs, createdMonth);
+    addRule(RuleTypeEnum.createdDayIs, createdDay);
+    addRule(RuleTypeEnum.hasCustomFieldValue, customFieldValue);
+    if (customFieldsAll?.isNotEmpty ?? false) {
+      addRule(RuleTypeEnum.hasCustomFields, customFieldsAll!.join(','));
+    }
+    if (customFieldsAny?.isNotEmpty ?? false) {
+      addRule(RuleTypeEnum.hasCustomFieldIn, customFieldsAny!.join(','));
+    }
+    if (customFieldsNone?.isNotEmpty ?? false) {
+      addRule(
+        RuleTypeEnum.doesNotHaveCustomFieldIn,
+        customFieldsNone!.join(','),
+      );
+    }
+    addRule(RuleTypeEnum.doesNotHaveCustomField, hasCustomFields);
+    addRule(RuleTypeEnum.customFieldsQuery, customFieldsQuery);
+    addRule(RuleTypeEnum.isSharedByMe, sharedByUser);
+    addRule(RuleTypeEnum.mimeTypeIs, mimeType);
+    addRule(RuleTypeEnum.hasDuplicates, hasDuplicates);
+    addRule(RuleTypeEnum.moreLikeThis, moreLike);
+    switch (owner) {
+      case SingleIdQueryParameter(id: final id):
+        addRule(RuleTypeEnum.ownerIs, id);
+      case IncludeIdsQueryParameter(ids: final ids):
+        addRule(RuleTypeEnum.hasOwnerIn, ids.join(','));
+      case ExcludeIdsQueryParameter(ids: final ids):
+        addRule(RuleTypeEnum.doesNotHaveOwnerIn, ids.join(','));
+      case NotAssignedIdQueryParameter():
+        addRule(RuleTypeEnum.doesNotHaveOwner, true);
+      case AnyAssignedIdQueryParameter():
+        addRule(RuleTypeEnum.doesNotHaveOwner, false);
+      case UnsetIdQueryParameter():
+        break;
+    }
     final corrRule = switch (correspondent) {
       NotAssignedIdQueryParameter() => SavedViewFilterRule(
         ruleType: RuleTypeEnum.correspondentIs,
@@ -350,7 +543,7 @@ extension ToFilterRuleExtension on DocumentFilter {
       ),
       IncludeIdsQueryParameter(ids: var ids) => SavedViewFilterRule(
         ruleType: RuleTypeEnum.hasCorrespondentIn,
-        value: ids.toString(),
+        value: ids.join(','),
       ),
       AnyAssignedIdQueryParameter() => SavedViewFilterRule(
         ruleType: RuleTypeEnum.correspondentIs,
@@ -417,6 +610,13 @@ extension ToFilterRuleExtension on DocumentFilter {
       NotAssignedTagsQuery() => [
         SavedViewFilterRule(ruleType: RuleTypeEnum.hasAnyTag, value: 'false'),
       ],
+      AnyAssignedTagsQuery(tagIds: var tagIds) when tagIds.isNotEmpty => [
+        for (final id in tagIds)
+          SavedViewFilterRule(
+            ruleType: RuleTypeEnum.hasTagsIn,
+            value: id.toString(),
+          ),
+      ],
       AnyAssignedTagsQuery() => [
         SavedViewFilterRule(ruleType: RuleTypeEnum.hasAnyTag, value: 'true'),
       ],
@@ -441,17 +641,23 @@ extension ToFilterRuleExtension on DocumentFilter {
     if (query.queryText != null) {
       switch (query.queryType) {
         case QueryType.title:
+        case QueryType.titleSearch:
           filterRules.add(
             SavedViewFilterRule(
-              ruleType: RuleTypeEnum.titleContains,
+              ruleType: query.queryType == QueryType.titleSearch
+                  ? RuleTypeEnum.simpleTitleSearch
+                  : RuleTypeEnum.titleContains,
               value: query.queryText!,
             ),
           );
           break;
         case QueryType.titleAndContent:
+        case QueryType.simpleText:
           filterRules.add(
             SavedViewFilterRule(
-              ruleType: RuleTypeEnum.titleOrContentContains,
+              ruleType: query.queryType == QueryType.simpleText
+                  ? RuleTypeEnum.simpleTextSearch
+                  : RuleTypeEnum.titleOrContentContains,
               value: query.queryText!,
             ),
           );
@@ -473,50 +679,49 @@ extension ToFilterRuleExtension on DocumentFilter {
           );
           break;
       }
-
-      if (archiveSerialNumber != null) {
-        switch (archiveSerialNumber!) {
-          case EqualsAsnQueryParameter(value: var value):
-            filterRules.add(
-              SavedViewFilterRule(
-                ruleType: RuleTypeEnum.asnIs,
-                value: value.toString(),
-              ),
-            );
-            break;
-          case EmptyAsnQueryParameter():
-            filterRules.add(
-              SavedViewFilterRule(
-                ruleType: RuleTypeEnum.doesNotHaveAsn,
-                value: 'true',
-              ),
-            );
-            break;
-          case NotEmptyAsnQueryParameter():
-            filterRules.add(
-              SavedViewFilterRule(
-                ruleType: RuleTypeEnum.doesNotHaveAsn,
-                value: 'false',
-              ),
-            );
-            break;
-          case GreaterThanAsnQueryParameter(value: var value):
-            filterRules.add(
-              SavedViewFilterRule(
-                ruleType: RuleTypeEnum.asnGreaterThan,
-                value: value.toString(),
-              ),
-            );
-            break;
-          case LessThanAsnQueryParameter(value: var value):
-            filterRules.add(
-              SavedViewFilterRule(
-                ruleType: RuleTypeEnum.asnLessThan,
-                value: value.toString(),
-              ),
-            );
-            break;
-        }
+    }
+    if (archiveSerialNumber != null) {
+      switch (archiveSerialNumber!) {
+        case EqualsAsnQueryParameter(value: var value):
+          filterRules.add(
+            SavedViewFilterRule(
+              ruleType: RuleTypeEnum.asnIs,
+              value: value.toString(),
+            ),
+          );
+          break;
+        case EmptyAsnQueryParameter():
+          filterRules.add(
+            SavedViewFilterRule(
+              ruleType: RuleTypeEnum.doesNotHaveAsn,
+              value: 'true',
+            ),
+          );
+          break;
+        case NotEmptyAsnQueryParameter():
+          filterRules.add(
+            SavedViewFilterRule(
+              ruleType: RuleTypeEnum.doesNotHaveAsn,
+              value: 'false',
+            ),
+          );
+          break;
+        case GreaterThanAsnQueryParameter(value: var value):
+          filterRules.add(
+            SavedViewFilterRule(
+              ruleType: RuleTypeEnum.asnGreaterThan,
+              value: value.toString(),
+            ),
+          );
+          break;
+        case LessThanAsnQueryParameter(value: var value):
+          filterRules.add(
+            SavedViewFilterRule(
+              ruleType: RuleTypeEnum.asnLessThan,
+              value: value.toString(),
+            ),
+          );
+          break;
       }
     }
 
@@ -526,7 +731,7 @@ extension ToFilterRuleExtension on DocumentFilter {
         if (after != null) {
           filterRules.add(
             SavedViewFilterRule(
-              ruleType: RuleTypeEnum.createdAfter,
+              ruleType: RuleTypeEnum.createdFrom,
               value: apiDateFormat.format(after),
             ),
           );
@@ -534,7 +739,7 @@ extension ToFilterRuleExtension on DocumentFilter {
         if (before != null) {
           filterRules.add(
             SavedViewFilterRule(
-              ruleType: RuleTypeEnum.createdBefore,
+              ruleType: RuleTypeEnum.createdTo,
               value: apiDateFormat.format(before),
             ),
           );
@@ -561,7 +766,7 @@ extension ToFilterRuleExtension on DocumentFilter {
         if (after != null) {
           filterRules.add(
             SavedViewFilterRule(
-              ruleType: RuleTypeEnum.addedAfter,
+              ruleType: RuleTypeEnum.addedFrom,
               value: apiDateFormat.format(after),
             ),
           );
@@ -569,7 +774,7 @@ extension ToFilterRuleExtension on DocumentFilter {
         if (before != null) {
           filterRules.add(
             SavedViewFilterRule(
-              ruleType: RuleTypeEnum.addedBefore,
+              ruleType: RuleTypeEnum.addedTo,
               value: apiDateFormat.format(before),
             ),
           );
@@ -597,7 +802,7 @@ extension ToFilterRuleExtension on DocumentFilter {
           filterRules.add(
             SavedViewFilterRule(
               ruleType: RuleTypeEnum.modifiedAfter,
-              value: apiDateFormat.format(after),
+              value: apiDateFormat.format(offsetCalendarDate(after, -1)),
             ),
           );
         }
@@ -605,7 +810,7 @@ extension ToFilterRuleExtension on DocumentFilter {
           filterRules.add(
             SavedViewFilterRule(
               ruleType: RuleTypeEnum.modifiedBefore,
-              value: apiDateFormat.format(before),
+              value: apiDateFormat.format(offsetCalendarDate(before, 1)),
             ),
           );
         }

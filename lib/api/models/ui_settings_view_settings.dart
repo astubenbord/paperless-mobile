@@ -103,6 +103,9 @@ abstract class UiSettingsViewSettingsSavedViews
     with _$UiSettingsViewSettingsSavedViews {
   factory UiSettingsViewSettingsSavedViews({
     List<int>? dashboardViewsSortOrder,
+    List<int>? dashboardViewsVisibleIds,
+    List<int>? sidebarViewsSortOrder,
+    List<int>? sidebarViewsVisibleIds,
   }) = _UiSettingsViewSettingsSavedViews;
 
   factory UiSettingsViewSettingsSavedViews.fromJson(

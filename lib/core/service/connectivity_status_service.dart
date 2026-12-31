@@ -108,7 +108,7 @@ class ConnectivityStatusServiceImpl implements ConnectivityStatusService {
         options: Options(
           receiveTimeout: 5.seconds,
           sendTimeout: 5.seconds,
-          followRedirects: false, 
+          followRedirects: false,
           validateStatus: (status) => status == HttpStatus.found,
         ),
       );

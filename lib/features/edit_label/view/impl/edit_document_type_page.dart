@@ -1,3 +1,4 @@
+import 'package:paperless_mobile/core/widgets/form_builder_fields/set_permissions_form_field.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:paperless_mobile/api/paperless_api.dart';
@@ -19,6 +20,7 @@ class EditDocumentTypePage extends StatelessWidget {
         matchingAlgorithm: documentType.matchingAlgorithm,
         isInsensitive: documentType.isInsensitive,
         owner: documentType.owner,
+        setPermissions: SetPermissionsFormField.defaultValue(context),
       ),
       buildRequest: _buildRequest,
       editMutation: context.documentTypeRepository.putMutation(documentType.id),
@@ -39,6 +41,7 @@ class EditDocumentTypePage extends StatelessWidget {
       matchingAlgorithm: values.matchingAlgorithm,
       isInsensitive: values.isInsensitive,
       owner: values.owner,
+      setPermissions: values.setPermissions,
     );
   }
 }

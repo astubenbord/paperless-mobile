@@ -6,6 +6,7 @@ import 'package:paperless_mobile/core/extensions/document_extensions.dart';
 import 'package:paperless_mobile/core/extensions/flutter_extensions.dart';
 import 'package:paperless_mobile/features/documents/view/widgets/items/document_list_item.dart';
 import 'package:paperless_mobile/features/landing/view/widgets/expansion_card.dart';
+import 'package:paperless_mobile/features/saved_view/view/saved_view_icon_mapper.dart';
 import 'package:paperless_mobile/generated/l10n/app_localizations.dart';
 import 'package:paperless_mobile/routing/routes/documents_route.dart';
 
@@ -37,7 +38,13 @@ class SavedViewPreview extends StatelessWidget {
         final savedViews = state.data?.pages.flattened;
         return ExpansionCard(
           initiallyExpanded: expanded,
-          title: Text(savedView.name),
+          title: Row(
+            spacing: 8,
+            children: [
+              Icon(savedViewMaterialIcon(savedView.icon)),
+              Flexible(child: Text(savedView.name)),
+            ],
+          ),
           content: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [

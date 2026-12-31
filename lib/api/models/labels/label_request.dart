@@ -11,7 +11,7 @@ sealed class LabelRequest {
     this.matchingAlgorithm,
     this.isInsensitive,
     this.owner,
-    this.setPermissions,
+    required this.setPermissions,
   });
 
   @JsonKey(name: r'name', includeIfNull: false)
@@ -31,7 +31,7 @@ sealed class LabelRequest {
   @JsonKey(name: r'owner', includeIfNull: false)
   final int? owner;
   @JsonKey(name: r'set_permissions', includeIfNull: false)
-  final CorrespondentRequestSetPermissions? setPermissions;
+  final SetPermissions setPermissions;
 
   Map<String, dynamic> toJson();
 }
@@ -45,7 +45,7 @@ class CorrespondentRequest extends LabelRequest {
     super.matchingAlgorithm,
     super.isInsensitive,
     super.owner,
-    super.setPermissions,
+    required super.setPermissions,
   });
 
   @override
@@ -63,9 +63,10 @@ class TagRequest extends LabelRequest {
     super.matchingAlgorithm,
     super.isInsensitive,
     super.owner,
-    super.setPermissions,
+    required super.setPermissions,
     this.isInboxTag,
     this.color,
+    this.parent,
   });
 
   @JsonKey(name: r'color', includeIfNull: false)
@@ -74,6 +75,9 @@ class TagRequest extends LabelRequest {
   /// Marks this tag as an inbox tag: All newly consumed documents will be tagged with inbox tags.
   @JsonKey(name: r'is_inbox_tag', includeIfNull: false)
   final bool? isInboxTag;
+
+  @JsonKey(name: r'parent', includeIfNull: false)
+  final int? parent;
 
   @override
   Map<String, dynamic> toJson() => _$TagRequestToJson(this);
@@ -90,7 +94,7 @@ class DocumentTypeRequest extends LabelRequest {
     super.matchingAlgorithm,
     super.isInsensitive,
     super.owner,
-    super.setPermissions,
+    required super.setPermissions,
   });
 
   @override
@@ -109,7 +113,7 @@ class StoragePathRequest extends LabelRequest {
     super.matchingAlgorithm,
     super.isInsensitive,
     super.owner,
-    super.setPermissions,
+    required super.setPermissions,
   });
 
   @JsonKey(name: r'path', includeIfNull: false)

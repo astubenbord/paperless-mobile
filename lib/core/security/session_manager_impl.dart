@@ -5,7 +5,6 @@ import 'package:dio/io.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:paperless_mobile/api/paperless_api.dart';
-import 'package:paperless_mobile/constants.dart';
 import 'package:paperless_mobile/core/interceptor/api_version_header.interceptor.dart';
 import 'package:paperless_mobile/core/interceptor/dio_offline_interceptor.dart';
 import 'package:paperless_mobile/core/interceptor/dio_unauthorized_interceptor.dart';
@@ -20,14 +19,25 @@ import 'package:paperless_mobile/features/login/server_connection/model/header_e
 /// an underlying [Dio] client which is injected into all services
 /// requiring authenticated access to the Paperless REST API.
 class SessionManagerImpl extends ValueNotifier<Dio> implements SessionManager {
-  static int? _apiVersion;
+  int? _apiVersion;
+  int _sessionRevision = 0;
   @override
   Dio get client => value;
 
   SessionManagerImpl([List<Interceptor> interceptors = const []])
-    : super(_initDio(interceptors));
+    : super(_initDio()) {
+    client.interceptors.addAll([
+      ...interceptors,
+      ApiVersionHeaderInterceptor(() => _apiVersion),
+      DioUnauthorizedInterceptor(),
+      DioHttpErrorInterceptor(),
+      DioOfflineInterceptor(),
+      RetryOnConnectionChangeInterceptor(dio: client),
+      PersistentLoggingInterceptor(),
+    ]);
+  }
 
-  static Dio _initDio(List<Interceptor> interceptors) {
+  static Dio _initDio() {
     //en- and decoded by utf8 by default
     final Dio dio = Dio(
       BaseOptions(
@@ -46,15 +56,6 @@ class SessionManagerImpl extends ValueNotifier<Dio> implements SessionManager {
           ..idleTimeout = 15.seconds
           ..badCertificateCallback = (cert, host, port) => true;
 
-    dio.interceptors.addAll([
-      ...interceptors,
-      ApiVersionHeaderInterceptor(() => _apiVersion),
-      DioUnauthorizedInterceptor(),
-      DioHttpErrorInterceptor(),
-      DioOfflineInterceptor(),
-      RetryOnConnectionChangeInterceptor(dio: dio),
-      PersistentLoggingInterceptor(),
-    ]);
     return dio;
   }
 
@@ -62,7 +63,6 @@ class SessionManagerImpl extends ValueNotifier<Dio> implements SessionManager {
   void updateSettings({
     String? baseUrl,
     String? authToken,
-    int? apiVersion,
     ClientCertificate? clientCertificate,
     List<HeaderEntry>? additionalHeaders,
     bool broadcast = true,
@@ -107,7 +107,8 @@ class SessionManagerImpl extends ValueNotifier<Dio> implements SessionManager {
       ]);
     }
 
-    SessionManagerImpl._apiVersion = apiVersion;
+    _sessionRevision++;
+    _apiVersion = null;
 
     if (broadcast) {
       notifyListeners();
@@ -116,34 +117,34 @@ class SessionManagerImpl extends ValueNotifier<Dio> implements SessionManager {
 
   @override
   Future<int> getApiVersion() async {
-    if (SessionManagerImpl._apiVersion != null) {
-      return SessionManagerImpl._apiVersion!;
+    if (_apiVersion != null) {
+      return _apiVersion!;
     }
+    final sessionRevision = _sessionRevision;
     try {
       final response = await client.head(
         "/api/profile/",
         options: Options(receiveTimeout: 5.seconds, sendTimeout: 5.seconds),
       );
       final apiVersionHeader = response.headers.value('x-api-version');
-      if (apiVersionHeader != null) {
-        return int.parse(apiVersionHeader);
-      } else {
-        logger.fw(
-          'API version header not found in response. Defaulting to minimum supported version.',
-          className: runtimeType.toString(),
-          methodName: 'getApiVersion',
-        );
-        return minSupportedApiVersion;
+      final apiVersion = int.tryParse(apiVersionHeader ?? '');
+      if (apiVersion == null || apiVersion <= 0) {
+        throw FormatException('Invalid or missing X-Api-Version header');
       }
+      if (sessionRevision != _sessionRevision) {
+        throw StateError('Session changed while retrieving the API version');
+      }
+      _apiVersion = apiVersion;
+      return apiVersion;
     } catch (e, stackTrace) {
       logger.fe(
-        'Failed to retrieve API version from server. Defaulting to minimum supported version.',
+        'Failed to retrieve API version from server.',
         error: e,
         stackTrace: stackTrace,
         className: runtimeType.toString(),
         methodName: 'getApiVersion',
       );
-      return minSupportedApiVersion;
+      rethrow;
     }
   }
 
@@ -152,7 +153,8 @@ class SessionManagerImpl extends ValueNotifier<Dio> implements SessionManager {
     client.httpClientAdapter = IOHttpClientAdapter();
     client.options.baseUrl = '';
     client.options.headers.clear();
-    SessionManagerImpl._apiVersion = null;
+    _sessionRevision++;
+    _apiVersion = null;
     if (broadcast) {
       notifyListeners();
     }

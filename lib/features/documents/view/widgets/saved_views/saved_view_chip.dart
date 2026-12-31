@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:paperless_mobile/api/paperless_api.dart';
 import 'package:paperless_mobile/core/extensions/flutter_extensions.dart';
+import 'package:paperless_mobile/features/saved_view/view/saved_view_icon_mapper.dart';
 import 'package:paperless_mobile/routing/routes/saved_views_route.dart';
 
 class SavedViewChip extends StatefulWidget {
@@ -137,11 +138,22 @@ class _SavedViewChipState extends State<SavedViewChip>
   }
 
   Widget _buildLabel(BuildContext context, Color effectiveForegroundColor) {
-    return Text(
-      widget.view.name,
-      style: Theme.of(
-        context,
-      ).textTheme.labelLarge?.copyWith(color: effectiveForegroundColor),
+    return Row(
+      spacing: 8,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          savedViewMaterialIcon(widget.view.icon),
+          size: 18,
+          color: effectiveForegroundColor,
+        ),
+        Text(
+          widget.view.name,
+          style: Theme.of(
+            context,
+          ).textTheme.labelLarge?.copyWith(color: effectiveForegroundColor),
+        ),
+      ],
     );
   }
 

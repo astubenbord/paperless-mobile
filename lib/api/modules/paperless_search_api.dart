@@ -26,10 +26,7 @@ class PaperlessSearchApiImpl implements PaperlessSearchApi {
     return _client
         .get<Map<String, dynamic>>(
           '/api/search/',
-          queryParameters: {
-            'query': query,
-            'db_only': ?dbOnly,
-          },
+          queryParameters: {'query': query, 'db_only': ?dbOnly},
         )
         .then((response) => SearchResult.fromJson(response.data!));
   }

@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:paperless_mobile/api/models/account_type_enum.dart';
-import 'package:paperless_mobile/api/models/correspondent_request_set_permissions.dart';
 import 'package:paperless_mobile/api/models/imap_security_enum.dart';
+import 'package:paperless_mobile/api/models/request/set_permissions.dart';
 import 'package:paperless_mobile/api/utils/patched_value.dart';
 
 part 'patched_mail_account_request.g.dart';
@@ -15,7 +15,6 @@ class PatchedMailAccountRequest {
   final PatchedValue<String?>? name;
   final PatchedValue<String?>? imapServer;
 
-  /// This is usually 143 for unencrypted and STARTTLS connections, and 993 for SSL connections.
   // minimum: -2147483648
   // maximum: 2147483647
   final PatchedValue<int?>? imapPort;
@@ -30,7 +29,7 @@ class PatchedMailAccountRequest {
   final PatchedValue<String?>? characterSet;
   final PatchedValue<bool?>? isToken;
   final PatchedValue<int?>? owner;
-  final PatchedValue<CorrespondentRequestSetPermissions?>? setPermissions;
+  final PatchedValue<SetPermissions?>? setPermissions;
 
   // minimum: 0.0
   // maximum: 2.147483647E9

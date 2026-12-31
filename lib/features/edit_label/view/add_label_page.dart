@@ -2,6 +2,7 @@ import 'package:cached_query_flutter/cached_query_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:paperless_mobile/api/paperless_api.dart';
+import 'package:paperless_mobile/core/widgets/form_builder_fields/set_permissions_form_field.dart';
 import 'package:paperless_mobile/features/edit_label/view/label_form.dart';
 import 'package:paperless_mobile/features/edit_label/view/label_form_values.dart';
 import 'package:paperless_mobile/generated/l10n/app_localizations.dart';
@@ -21,7 +22,8 @@ class AddLabelPage<T extends Label, TRequest extends LabelRequest>
   /// Optional initial value pre-populated with [initialName].
   /// If not provided but [initialName] is set, a default [TRequest] is
   /// constructed via [buildRequestFromName].
-  final TRequest? Function(String name)? buildRequestFromName;
+  final TRequest? Function(String name, SetPermissions setPermissions)?
+  buildRequestFromName;
 
   const AddLabelPage({
     super.key,
@@ -38,7 +40,10 @@ class AddLabelPage<T extends Label, TRequest extends LabelRequest>
     return AddLabelFormWidget(
       pageTitle: pageTitle,
       initialValue: initialName != null
-          ? buildRequestFromName?.call(initialName!)
+          ? buildRequestFromName?.call(
+              initialName!,
+              SetPermissionsFormField.defaultValue(context),
+            )
           : null,
       additionalFields: additionalFields,
       buildRequest: buildRequest,

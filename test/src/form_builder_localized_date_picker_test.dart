@@ -9,48 +9,47 @@ import 'package:paperless_mobile/generated/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 
 void main() {
-  testWidgets(
-    'advances focus without validating an incomplete date',
-    (tester) async {
-      await tester.pumpWidget(
-        Provider.value(
-          value: LocalUserAccount(
-            appUserId: 'test',
-            serverUrl: 'https://example.com',
-            apiVersion: 9,
-            profile: UserProfile(
-              profile: Profile(),
-              uiSettings: UiSettingsView(
-                user: UiSettingsViewUser(id: 1, username: 'test'),
-              ),
+  testWidgets('advances focus without validating an incomplete date', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      Provider.value(
+        value: LocalUserAccount(
+          appUserId: 'test',
+          serverUrl: 'https://example.com',
+          apiVersion: 9,
+          profile: UserProfile(
+            profile: Profile(),
+            uiSettings: UiSettingsView(
+              user: UiSettingsViewUser(id: 1, username: 'test'),
             ),
           ),
-          child: MaterialApp(
-            localizationsDelegates: S.localizationsDelegates,
-            supportedLocales: S.supportedLocales,
-            home: Scaffold(
-              body: FormBuilder(
-                child: FormBuilderLocalizedDatePicker(
-                  name: 'created',
-                  labelText: 'Created at',
-                  firstDate: DateTime(1000, 1, 1),
-                  lastDate: DateTime(9999, 12, 31),
-                ),
+        ),
+        child: MaterialApp(
+          localizationsDelegates: S.localizationsDelegates,
+          supportedLocales: S.supportedLocales,
+          home: Scaffold(
+            body: FormBuilder(
+              child: FormBuilderLocalizedDatePicker(
+                name: 'created',
+                labelText: 'Created at',
+                firstDate: DateTime(1000, 1, 1),
+                lastDate: DateTime(9999, 12, 31),
               ),
             ),
           ),
         ),
-      );
+      ),
+    );
 
-      await tester.tap(find.byType(TextFormField).at(0));
-      await tester.enterText(find.byType(TextFormField).at(0), '12');
-      await tester.pump();
+    await tester.tap(find.byType(TextFormField).at(0));
+    await tester.enterText(find.byType(TextFormField).at(0), '12');
+    await tester.pump();
 
-      final secondInput = tester.widget<EditableText>(
-        find.byType(EditableText).at(1),
-      );
-      expect(secondInput.focusNode.hasFocus, isTrue);
-      expect(find.text('This field is required.'), findsNothing);
-    },
-  );
+    final secondInput = tester.widget<EditableText>(
+      find.byType(EditableText).at(1),
+    );
+    expect(secondInput.focusNode.hasFocus, isTrue);
+    expect(find.text('This field is required.'), findsNothing);
+  });
 }

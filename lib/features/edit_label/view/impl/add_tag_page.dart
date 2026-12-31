@@ -19,7 +19,8 @@ class AddTagPage extends StatelessWidget {
     return AddLabelPage(
       pageTitle: Text(S.of(context)!.addTag),
       buildRequest: _buildRequest,
-      buildRequestFromName: (name) => TagRequest(name: name),
+      buildRequestFromName: (name, setPermissions) =>
+          TagRequest(name: name, setPermissions: setPermissions),
       initialName: initialName,
       mutation: context.tagRepository.createMutation,
       additionalFields: [
@@ -58,6 +59,7 @@ class AddTagPage extends StatelessWidget {
       matchingAlgorithm: values.matchingAlgorithm,
       isInsensitive: values.isInsensitive,
       owner: values.owner,
+      setPermissions: values.setPermissions,
       color: color?.toHex(),
       isInboxTag: formState.value[Tag.isInboxTagKey] as bool?,
     );

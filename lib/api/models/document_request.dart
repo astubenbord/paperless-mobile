@@ -1,8 +1,8 @@
 // ignore_for_file: invalid_annotation_target
 
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:paperless_mobile/api/models/correspondent_request_set_permissions.dart';
 import 'package:paperless_mobile/api/models/custom_field_instance_request.dart';
+import 'package:paperless_mobile/api/models/request/set_permissions.dart';
 
 part 'document_request.freezed.dart';
 part 'document_request.g.dart';
@@ -27,7 +27,7 @@ abstract class DocumentRequest with _$DocumentRequest {
     // maximum: 4294967295
     int? archiveSerialNumber,
     int? owner,
-    CorrespondentRequestSetPermissions? setPermissions,
+    required SetPermissions setPermissions,
     List<CustomFieldInstanceRequest>? customFields,
     @Default(false) bool? removeInboxTags,
   }) = _DocumentRequest;
