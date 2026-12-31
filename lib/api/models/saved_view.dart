@@ -24,8 +24,10 @@ abstract class SavedView with _$SavedView {
     DisplayModeEnum? displayMode,
     List<String>? displayFields,
     int? owner,
-    required DocumentPermissions permissions,
+    DocumentPermissions? permissions,
     bool? userCanChange,
+    bool? showOnDashboard,
+    bool? showInSidebar,
   }) = _SavedView;
 
   factory SavedView.fromJson(Map<String, dynamic> json) {

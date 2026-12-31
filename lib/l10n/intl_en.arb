@@ -1391,5 +1391,49 @@
   "scannerParameterMinimumAreaFactor": "Minimum Area Factor",
   "@scannerParameterMinimumAreaFactor": {},
   "scannerParameterMinimumAreaFactorDescription": "Specifies the minimum screen surface area percentage required for a document outline to be registered. Higher percentages ignore small rectangular clutter in the background, while lower percentages allow scanning small receipts or documents from further away.",
-  "@scannerParameterMinimumAreaFactorDescription": {}
+  "@scannerParameterMinimumAreaFactorDescription": {},
+  "filterCustomFieldConditions": "Value conditions",
+  "@filterCustomFieldConditions": {
+    "description": "Section header for Paperless v3 custom_field_query value conditions in the custom fields filter form."
+  },
+  "filterAddCustomFieldCondition": "Add condition",
+  "@filterAddCustomFieldCondition": {
+    "description": "Button label to add a new custom_field_query filter condition."
+  },
+  "filterCustomFieldComplexQuery": "Custom field query",
+  "@filterCustomFieldComplexQuery": {
+    "description": "Chip and tile label shown when a complex custom_field_query expression cannot be represented as simple conditions."
+  },
+  "filterConditionExists": "Field exists",
+  "@filterConditionExists": {
+    "description": "Operator label for custom_field_query checking that a custom field is present on a document."
+  },
+  "filterConditionNotExists": "Field does not exist",
+  "@filterConditionNotExists": {
+    "description": "Operator label for custom_field_query checking that a custom field is absent from a document."
+  },
+  "filterConditionIsNull": "Value is empty",
+  "@filterConditionIsNull": {
+    "description": "Operator label for custom_field_query checking that a custom field value is null or empty."
+  },
+  "filterConditionIsNotNull": "Value is not empty",
+  "@filterConditionIsNotNull": {
+    "description": "Operator label for custom_field_query checking that a custom field value is not null."
+  },
+  "filterConditionContains": "Contains",
+  "@filterConditionContains": {
+    "description": "Operator label for custom_field_query checking whether a value contains a substring or item."
+  },
+  "filterConditionGreaterOrEqual": "Greater or equal",
+  "@filterConditionGreaterOrEqual": {
+    "description": "Operator label for custom_field_query >= comparison."
+  },
+  "filterConditionLessOrEqual": "Less or equal",
+  "@filterConditionLessOrEqual": {
+    "description": "Operator label for custom_field_query <= comparison."
+  },
+  "filterValue": "Value",
+  "@filterValue": {
+    "description": "Input field label for the comparison value in a custom_field_query condition."
+  }
 }

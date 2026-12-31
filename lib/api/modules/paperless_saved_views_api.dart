@@ -97,13 +97,19 @@ class PaperlessSavedViewsApiImpl extends PaperlessSavedViewsApi
     final response = await client.get<Map<String, dynamic>>(
       '/api/ui_settings/',
     );
-    if (response.data?.containsKey('user') ?? false) {
+    if (response.data == null) {
       return;
     }
     final currentSettings = _copyMap(response.data?['settings']);
     final savedViews = _copyMap(currentSettings['saved_views']);
     final dashboardIds = _parseIds(savedViews['dashboard_views_visible_ids']);
     final sidebarIds = _parseIds(savedViews['sidebar_views_visible_ids']);
+    final dashboardSortOrder = _parseOrderedIds(
+      savedViews['dashboard_views_sort_order'],
+    );
+    final sidebarSortOrder = _parseOrderedIds(
+      savedViews['sidebar_views_sort_order'],
+    );
     var changed = false;
 
     if (showOnDashboard != null) {
@@ -117,12 +123,21 @@ class PaperlessSavedViewsApiImpl extends PaperlessSavedViewsApi
     if (remove) {
       changed = dashboardIds.remove(id) || changed;
       changed = sidebarIds.remove(id) || changed;
+      final removedDashboardOrder = dashboardSortOrder.remove(id);
+      final removedSidebarOrder = sidebarSortOrder.remove(id);
+      changed = removedDashboardOrder || removedSidebarOrder || changed;
       if (savedViews.containsKey('dashboard_views_visible_ids')) {
         savedViews['dashboard_views_visible_ids'] = dashboardIds.toList()
           ..sort();
       }
       if (savedViews.containsKey('sidebar_views_visible_ids')) {
         savedViews['sidebar_views_visible_ids'] = sidebarIds.toList()..sort();
+      }
+      if (removedDashboardOrder) {
+        savedViews['dashboard_views_sort_order'] = dashboardSortOrder;
+      }
+      if (removedSidebarOrder) {
+        savedViews['sidebar_views_sort_order'] = sidebarSortOrder;
       }
     }
 
@@ -142,6 +157,11 @@ class PaperlessSavedViewsApiImpl extends PaperlessSavedViewsApi
   static Set<int> _parseIds(dynamic value) {
     if (value is! List) return {};
     return value.map((id) => int.tryParse('$id')).whereType<int>().toSet();
+  }
+
+  static List<int> _parseOrderedIds(dynamic value) {
+    if (value is! List) return [];
+    return value.map((id) => int.tryParse('$id')).whereType<int>().toList();
   }
 
   static Map<String, dynamic> _copyMap(dynamic value) {

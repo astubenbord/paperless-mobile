@@ -70,6 +70,9 @@ class DocumentFilterForm extends StatefulWidget {
       hasCustomFields: customFields == null
           ? initialFilter.hasCustomFields
           : customFields.hasAny,
+      customFieldsQuery: customFields == null
+          ? initialFilter.customFieldsQuery
+          : customFields.customFieldsQuery,
       page: 1,
     );
   }
@@ -214,6 +217,7 @@ class _DocumentFilterFormState extends State<DocumentFilterForm> {
         include: widget.initialFilter.customFieldsAll ?? const [],
         exclude: widget.initialFilter.customFieldsNone ?? const [],
         hasAny: widget.initialFilter.hasCustomFields,
+        customFieldsQuery: widget.initialFilter.customFieldsQuery,
       ),
     ).paddedSymmetrically(horizontal: 16, vertical: 4);
   }
