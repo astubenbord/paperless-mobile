@@ -82,6 +82,7 @@ class _DocumentUploadPreparationPageState
 
   @override
   Widget build(BuildContext context) {
+    final showFileName = context.globalSettings$.showFileNameOnUpload;
     return Scaffold(
       extendBodyBehindAppBar: false,
       resizeToAvoidBottomInset: true,
@@ -214,47 +215,29 @@ class _DocumentUploadPreparationPageState
                             }
                           },
                         ),
-                        // Filename
-                        FormBuilderTextField(
-                          autovalidateMode: AutovalidateMode.always,
-                          readOnly: _syncTitleAndFilename,
-                          enabled: !_syncTitleAndFilename,
-                          name: fkFileName,
-                          decoration: InputDecoration(
-                            labelText: S.of(context)!.fileName,
-                            suffixText: widget.fileExtension,
-                            suffixIcon: IconButton(
-                              icon: const Icon(Icons.clear),
-                              onPressed: () => _formKey
-                                  .currentState
-                                  ?.fields[fkFileName]
-                                  ?.didChange(''),
+                        // Filename (#696: can be hidden in the settings)
+                        if (showFileName) _buildFileNameField(),
+                        // Synchronize title and filename
+                        if (showFileName)
+                          SwitchListTile(
+                            value: _syncTitleAndFilename,
+                            onChanged: (value) {
+                              setState(() => _syncTitleAndFilename = value);
+                              if (_syncTitleAndFilename) {
+                                final String transformedValue = _formatFilename(
+                                  _formKey.currentState?.fields['title']?.value
+                                      as String,
+                                );
+                                if (_syncTitleAndFilename) {
+                                  _formKey.currentState?.fields[fkFileName]
+                                      ?.didChange(transformedValue);
+                                }
+                              }
+                            },
+                            title: Text(
+                              S.of(context)!.synchronizeTitleAndFilename,
                             ),
                           ),
-                          initialValue:
-                              widget.filename ??
-                              "scan_${fileNameDateFormat.format(_now)}",
-                        ),
-                        // Synchronize title and filename
-                        SwitchListTile(
-                          value: _syncTitleAndFilename,
-                          onChanged: (value) {
-                            setState(() => _syncTitleAndFilename = value);
-                            if (_syncTitleAndFilename) {
-                              final String transformedValue = _formatFilename(
-                                _formKey.currentState?.fields['title']?.value
-                                    as String,
-                              );
-                              if (_syncTitleAndFilename) {
-                                _formKey.currentState?.fields[fkFileName]
-                                    ?.didChange(transformedValue);
-                              }
-                            }
-                          },
-                          title: Text(
-                            S.of(context)!.synchronizeTitleAndFilename,
-                          ),
-                        ),
                         // Created at
                         FormBuilderLocalizedDatePicker(
                           name: 'created',
@@ -316,6 +299,12 @@ class _DocumentUploadPreparationPageState
                         const SizedBox(height: 300),
                       ].padded(),
                     ),
+                    if (!showFileName)
+                      SliverOffstage(
+                        sliver: SliverToBoxAdapter(
+                          child: _buildFileNameField(),
+                        ),
+                      ),
                   ],
                 );
               },
@@ -323,6 +312,28 @@ class _DocumentUploadPreparationPageState
           ),
         ),
       ),
+    );
+  }
+
+  /// The file name field. Kept in the form even when it is hidden (#696), so
+  /// the title synchronization and the upload work exactly as before.
+  Widget _buildFileNameField() {
+    return FormBuilderTextField(
+      autovalidateMode: AutovalidateMode.always,
+      readOnly: _syncTitleAndFilename,
+      enabled: !_syncTitleAndFilename,
+      name: fkFileName,
+      decoration: InputDecoration(
+        labelText: S.of(context)!.fileName,
+        suffixText: widget.fileExtension,
+        suffixIcon: IconButton(
+          icon: const Icon(Icons.clear),
+          onPressed: () =>
+              _formKey.currentState?.fields[fkFileName]?.didChange(''),
+        ),
+      ),
+      initialValue:
+          widget.filename ?? "scan_${fileNameDateFormat.format(_now)}",
     );
   }
 
