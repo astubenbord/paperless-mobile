@@ -1,5 +1,4 @@
 import 'package:cached_query_flutter/cached_query_flutter.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:paperless_mobile/core/extensions/context_extensions.dart';
@@ -107,8 +106,8 @@ class SettingsPage extends StatelessWidget {
                             style: Theme.of(context).textTheme.labelSmall!
                                 .copyWith(
                                   decoration: TextDecoration.underline,
-                                  color: CupertinoColors.link,
-                                  decorationColor: CupertinoColors.link,
+                                  color: Colors.blue,
+                                  decorationColor: Colors.blue,
                                 ),
                             recognizer: TapGestureRecognizer()
                               ..onTap = () {

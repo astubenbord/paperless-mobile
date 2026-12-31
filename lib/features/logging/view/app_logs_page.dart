@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -156,10 +155,10 @@ class _AppLogsPageState extends State<AppLogsPage> {
                     }
                     final messages = filteredLogs;
                     final logMessage = messages[index - 1];
-                    final altColor = CupertinoDynamicColor.withBrightness(
-                      color: Colors.grey.shade200,
-                      darkColor: Colors.grey.shade800,
-                    ).resolveFrom(context);
+                    final altColor =
+                        Theme.of(context).brightness == Brightness.light
+                        ? Colors.grey.shade200
+                        : Colors.grey.shade800;
                     return ParsedLogMessageTile(
                       message: logMessage,
                       backgroundColor: (index % 2 == 0)

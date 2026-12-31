@@ -19,7 +19,6 @@ import 'package:intl/intl_standalone.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:logger/logger.dart' as l;
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:paperless_mobile/accessibility/accessible_page.dart';
 import 'package:paperless_mobile/api/paperless_api.dart';
 import 'package:paperless_mobile/constants.dart';
 import 'package:paperless_mobile/core/bloc/connectivity_cubit.dart';
@@ -297,7 +296,7 @@ class _GoRouterShellState extends State<GoRouterShell> {
     routes: [
       ShellRoute(
         pageBuilder: (context, state, child) {
-          return accessiblePlatformPage(
+          return MaterialPage(
             child: BlocListener<AuthenticationCubit, AuthenticationState>(
               listener: (context, state) {
                 switch (state) {
