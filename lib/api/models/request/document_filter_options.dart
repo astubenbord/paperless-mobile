@@ -6,7 +6,7 @@ part 'document_filter_options.g.dart';
 
 @CopyWith()
 @JsonSerializable(includeIfNull: false, createFactory: true, createToJson: true)
-class DocumentFilterOptions with EquatableMixin {
+class DocumentFilterOptions with Equatable {
   @JsonKey(name: 'added_date__gt')
   final DateTime? addedDateGt;
   @JsonKey(name: 'added_date__gte')

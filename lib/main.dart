@@ -6,7 +6,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_displaymode/flutter_displaymode.dart';
@@ -53,6 +53,7 @@ import 'package:paperless_mobile/theme.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:provider/provider.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 Locale get defaultPreferredLocale {
   final deviceLocale = _stringToLocale(Platform.localeName);
@@ -365,14 +366,19 @@ class _GoRouterShellState extends State<GoRouterShell> {
           builder: (lightDynamic, darkDynamic) {
             return MaterialApp.router(
               builder: (context, child) {
-                return AnnotatedRegion<SystemUiOverlayStyle>(
-                  value: buildOverlayStyle(
-                    Theme.of(context),
-                    systemNavigationBarColor: Theme.of(
-                      context,
-                    ).colorScheme.surface,
+                return SkeletonizerConfig(
+                  data: SkeletonizerConfigData(
+                    brightness: Theme.of(context).brightness,
                   ),
-                  child: child!,
+                  child: AnnotatedRegion<SystemUiOverlayStyle>(
+                    value: buildOverlayStyle(
+                      Theme.of(context),
+                      systemNavigationBarColor: Theme.of(context)
+                          .colorScheme
+                          .surface,
+                    ),
+                    child: child!,
+                  ),
                 );
               },
               routerConfig: _router,

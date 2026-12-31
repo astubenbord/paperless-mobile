@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:paperless_mobile/features/scanner/models/transient_scan_result.dart';
 
 /// A horizontal scrollable list of scanned document thumbnails.

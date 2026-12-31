@@ -5,7 +5,7 @@ import 'package:paperless_mobile/api/models/ui_settings_view_settings.dart';
 part 'set_permissions.g.dart';
 
 @JsonSerializable(includeIfNull: false)
-class SetPermissions with EquatableMixin {
+class SetPermissions with Equatable {
   final SetPermissionsScope? view;
   final SetPermissionsScope? change;
 
@@ -34,7 +34,7 @@ class SetPermissions with EquatableMixin {
 }
 
 @JsonSerializable()
-class SetPermissionsScope with EquatableMixin {
+class SetPermissionsScope with Equatable {
   final List<int> users;
   final List<int> groups;
 

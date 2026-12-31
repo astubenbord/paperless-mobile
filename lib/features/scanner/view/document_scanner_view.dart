@@ -1,7 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:camera/camera.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:paperless_mobile/features/scanner/models/auto_capture_config.dart';
 import 'package:paperless_mobile/features/scanner/models/edge_detection_config.dart';

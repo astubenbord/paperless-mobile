@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:paperless_mobile/core/model/github_error_report.model.dart';
@@ -47,7 +47,7 @@ Note: If you have the GitHub Android app installed, the descriptions will not be
             ).padded(),
             FormBuilderTextField(
               name: shortDescriptionKey,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 label: Text('Short Description'),
                 hintText:
                     'Please provide a brief description of what went wrong.',

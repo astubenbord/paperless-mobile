@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ColoredTabBar extends StatelessWidget implements PreferredSizeWidget {
   const ColoredTabBar({super.key, this.color, required this.tabBar});

@@ -1,14 +1,14 @@
-import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:paperless_mobile/core/extensions/flutter_extensions.dart';
 import 'package:paperless_mobile/features/login/model/client_certificate.dart';
 import 'package:paperless_mobile/generated/l10n/app_localizations.dart';
 import 'package:paperless_mobile/helpers/message_helpers.dart';
 import 'package:path/path.dart' as p;
+
 import 'obscured_input_text_form_field.dart';
 
 class ClientCertificateFormField extends StatefulWidget {
@@ -49,9 +49,8 @@ class _ClientCertificateFormFieldState extends State<ClientCertificateFormField>
             )
           : null,
       builder: (field) {
-        final theme = Theme.of(
-          context,
-        ).copyWith(dividerColor: Colors.transparent);
+        final theme = Theme.of(context)
+            .copyWith(dividerColor: Colors.transparent);
         return Theme(
           data: theme,
           child: ExpansionTile(
@@ -126,24 +125,19 @@ class _ClientCertificateFormFieldState extends State<ClientCertificateFormField>
   }
 
   Future<void> _onSelectFile(FormFieldState<ClientCertificate?> field) async {
-    final result = await FilePicker.platform.pickFiles(allowMultiple: false);
-    if (result == null || result.files.single.path == null) {
+    final file = await FilePicker.pickFile();
+    if (file == null) {
       return;
     }
-    final path = result.files.single.path!;
-    if (p.extension(path) != '.pfx') {
-      if (mounted) {
-        showSnackBar(context, S.of(context)!.invalidCertificateFormat);
-      }
+    if (p.extension(file.name) != '.pfx') {
+      if (!mounted) return;
+      showSnackBar(context, S.of(context)!.invalidCertificateFormat);
       return;
     }
-    File file = File(path);
     final bytes = await file.readAsBytes();
+    if (!mounted) return;
 
-    final changedValue = ClientCertificate(
-      bytes: bytes,
-      filename: p.basename(path),
-    );
+    final changedValue = ClientCertificate(bytes: bytes, filename: file.name);
     field.didChange(changedValue);
   }
 
@@ -151,9 +145,8 @@ class _ClientCertificateFormFieldState extends State<ClientCertificateFormField>
     if (field.value == null) {
       return Text(
         S.of(context)!.selectFile,
-        style: Theme.of(
-          context,
-        ).textTheme.labelMedium?.apply(color: Theme.of(context).hintColor),
+        style: Theme.of(context).textTheme.labelMedium
+            ?.apply(color: Theme.of(context).hintColor),
       );
     } else {
       return Text(

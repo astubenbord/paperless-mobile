@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:paperless_mobile/api/models/data_type_enum.dart';
 import 'package:paperless_mobile/helpers/custom_field_icon_mappings.dart';
 

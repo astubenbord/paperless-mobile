@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Groups related filter fields below a common header.
 class FilterSection extends StatelessWidget {

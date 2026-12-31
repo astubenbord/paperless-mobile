@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A form field for editing a boolean custom field value.
 class BooleanFormField extends StatelessWidget {

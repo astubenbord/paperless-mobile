@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:paperless_mobile/api/paperless_api.dart';
 import 'package:paperless_mobile/core/bloc/connectivity_cubit.dart';
@@ -131,9 +131,9 @@ class _LabelsPageState extends State<LabelsPage> with TickerProviderStateMixin {
                                   message: S.of(context)!.correspondents,
                                   child: Icon(
                                     Icons.person_outline,
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onPrimaryContainer,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onPrimaryContainer,
                                   ),
                                 ),
                               ),
@@ -143,9 +143,9 @@ class _LabelsPageState extends State<LabelsPage> with TickerProviderStateMixin {
                                   message: S.of(context)!.documentTypes,
                                   child: Icon(
                                     Icons.description_outlined,
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onPrimaryContainer,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onPrimaryContainer,
                                   ),
                                 ),
                               ),
@@ -155,9 +155,9 @@ class _LabelsPageState extends State<LabelsPage> with TickerProviderStateMixin {
                                   message: S.of(context)!.tags,
                                   child: Icon(
                                     Icons.label_outline,
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onPrimaryContainer,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onPrimaryContainer,
                                   ),
                                 ),
                               ),
@@ -167,9 +167,9 @@ class _LabelsPageState extends State<LabelsPage> with TickerProviderStateMixin {
                                   message: S.of(context)!.storagePaths,
                                   child: Icon(
                                     Icons.folder_open,
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onPrimaryContainer,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onPrimaryContainer,
                                   ),
                                 ),
                               ),
@@ -179,9 +179,9 @@ class _LabelsPageState extends State<LabelsPage> with TickerProviderStateMixin {
                                   message: S.of(context)!.customFields,
                                   child: Icon(
                                     Icons.tune,
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onPrimaryContainer,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onPrimaryContainer,
                                   ),
                                 ),
                               ),
@@ -216,23 +216,24 @@ class _LabelsPageState extends State<LabelsPage> with TickerProviderStateMixin {
                   notificationPredicate: (notification) =>
                       connectedState.isConnected,
                   onRefresh: () async {
+                    final uiSettings = context.uiSettings;
                     try {
                       await [
-                        if (context.uiSettings$.canViewCorrespondents)
+                        if (uiSettings.canViewCorrespondents)
                           context.correspondentRepository.getAllQuery().refetch,
-                        if (context.uiSettings$.canViewDocumentTypes)
+                        if (uiSettings.canViewDocumentTypes)
                           context.documentTypeRepository.getAllQuery().refetch,
-                        if (context.uiSettings$.canViewTags)
+                        if (uiSettings.canViewTags)
                           context.tagRepository.getAllQuery().refetch,
-                        if (context.uiSettings$.canViewStoragePaths)
+                        if (uiSettings.canViewStoragePaths)
                           context.storagePathRepository.getAllQuery().refetch,
-                        if (context.uiSettings$.canViewCustomFields)
+                        if (uiSettings.canViewCustomFields)
                           context.customFieldRepository.getAllQuery().refetch,
                       ][_currentIndex].call();
                     } catch (error, stackTrace) {
                       logger.fe(
                         "An error ocurred while reloading "
-                        "${[if (context.uiSettings$.canViewCorrespondents) "correspondents", if (context.uiSettings$.canViewDocumentTypes) "document types", if (context.uiSettings$.canViewTags) "tags", if (context.uiSettings$.canViewStoragePaths) "storage paths", if (context.uiSettings$.canViewCustomFields) "custom fields"][_currentIndex]}.",
+                        "${[if (uiSettings.canViewCorrespondents) "correspondents", if (uiSettings.canViewDocumentTypes) "document types", if (uiSettings.canViewTags) "tags", if (uiSettings.canViewStoragePaths) "storage paths", if (uiSettings.canViewCustomFields) "custom fields"][_currentIndex]}.",
                         error: error,
                         stackTrace: stackTrace,
                         className: runtimeType.toString(),

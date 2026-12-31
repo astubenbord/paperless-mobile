@@ -161,7 +161,7 @@ extension IdQueryParameterMethods on IdQueryParameter {
 //   Map<String, dynamic> toJson();
 // }
 
-// class UnsetIdQueryParameter extends IdQueryParameter with EquatableMixin {
+// class UnsetIdQueryParameter extends IdQueryParameter with Equatable {
 //   const UnsetIdQueryParameter();
 //   @override
 //   Map<String, String> toQueryParameter(String field) => {};
@@ -176,7 +176,7 @@ extension IdQueryParameterMethods on IdQueryParameter {
 //   List<Object?> get props => [];
 // }
 
-// class NotAssignedIdQueryParameter extends IdQueryParameter with EquatableMixin {
+// class NotAssignedIdQueryParameter extends IdQueryParameter with Equatable {
 //   const NotAssignedIdQueryParameter();
 
 //   @override
@@ -194,7 +194,7 @@ extension IdQueryParameterMethods on IdQueryParameter {
 //   Map<String, dynamic> toJson() => {"__type": 'NotAssignedIdQueryParameter'};
 // }
 
-// class AnyAssignedIdQueryParameter extends IdQueryParameter with EquatableMixin {
+// class AnyAssignedIdQueryParameter extends IdQueryParameter with Equatable {
 //   const AnyAssignedIdQueryParameter();
 //   @override
 //   Map<String, String> toQueryParameter(String field) {
@@ -212,7 +212,7 @@ extension IdQueryParameterMethods on IdQueryParameter {
 // }
 
 // @JsonSerializable(ignoreUnannotated: true)
-// class IncludeIdsQueryParameter extends IdQueryParameter with EquatableMixin {
+// class IncludeIdsQueryParameter extends IdQueryParameter with Equatable {
 //   @JsonKey(includeToJson: true, includeFromJson: false)
 //   final __type = 'IncludeIdsQueryParameter';
 

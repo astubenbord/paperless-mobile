@@ -8,7 +8,7 @@ part 'get_filter_options.g.dart';
 
 @CopyWith()
 @JsonSerializable(includeIfNull: false)
-class GetFilterOptions with EquatableMixin {
+class GetFilterOptions with Equatable {
   final int? id;
   @JsonKey(name: 'ids__in')
   final Iterable<int>? ids;
