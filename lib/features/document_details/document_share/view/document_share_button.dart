@@ -82,7 +82,10 @@ class _DocumentShareButtonState extends State<DocumentShareButton> {
           return;
         }
       }
-      await cubit.shareDocument(shareOriginal: original);
+      await cubit.shareDocument(
+        shareOriginal: original,
+        fileNameOption: globalSettings.fileNameOption,
+      );
     } on PaperlessApiException catch (error, stackTrace) {
       if (mounted) showErrorMessage(context, error, stackTrace);
     } catch (error) {

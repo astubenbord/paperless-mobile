@@ -98,6 +98,7 @@ class _DocumentDownloadButtonState extends State<DocumentDownloadButton> {
         final userId = localStore.state.loggedInAppUserId;
         await context.read<DocumentDownloadCubit>().downloadDocument(
           downloadOriginal: original,
+          fileNameOption: localStore.state.globalSettings.fileNameOption,
           locale: localStore.state.globalSettings.preferredLocaleSubtag,
           userId: userId!,
         );

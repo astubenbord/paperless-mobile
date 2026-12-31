@@ -6,6 +6,7 @@ import 'package:open_file/open_file.dart';
 import 'package:paperless_mobile/api/paperless_api.dart';
 import 'package:paperless_mobile/core/repository/document_repository.dart';
 import 'package:paperless_mobile/core/service/file_service.dart';
+import 'package:paperless_mobile/features/settings/model/file_name_option.dart';
 
 part 'document_open_in_system_state.dart';
 
@@ -19,7 +20,9 @@ class DocumentOpenInSystemCubit extends Cubit<DocumentOpenInSystemState> {
     required this.documentId,
   }) : super(DocumentOpenInSystemInitial());
 
-  void openDocumentInSystemViewer() async {
+  void openDocumentInSystemViewer({
+    FileNameOption fileNameOption = FileNameOption.paperlessDefault,
+  }) async {
     final documentResult = await _repository
         .getDocumentQuery(documentId)
         .fetch();
@@ -29,8 +32,10 @@ class DocumentOpenInSystemCubit extends Cubit<DocumentOpenInSystemState> {
 
     final filePath = await _repository.generateLocalFilePath(
       documentId,
-      original: true,
+      // Matches the download below, which fetches the archived version.
+      original: false,
       type: PaperlessDirectoryType.temporary,
+      fileNameOption: fileNameOption,
     );
     final file = File(filePath);
     try {

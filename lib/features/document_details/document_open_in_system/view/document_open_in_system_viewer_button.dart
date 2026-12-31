@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:open_file/open_file.dart';
 import 'package:paperless_mobile/api/paperless_api.dart';
+import 'package:paperless_mobile/core/extensions/context_extensions.dart';
 import 'package:paperless_mobile/features/document_details/document_open_in_system/cubit/document_open_in_system_cubit.dart';
 import 'package:paperless_mobile/generated/l10n/app_localizations.dart';
 import 'package:paperless_mobile/helpers/message_helpers.dart';
@@ -27,7 +28,13 @@ class DocumentOpenInSystemViewerButton extends StatelessWidget {
               ? null
               : () => context
                     .read<DocumentOpenInSystemCubit>()
-                    .openDocumentInSystemViewer(),
+                    .openDocumentInSystemViewer(
+                      fileNameOption: context
+                          .localStore
+                          .state
+                          .globalSettings
+                          .fileNameOption,
+                    ),
         );
       },
       listener: (context, state) {

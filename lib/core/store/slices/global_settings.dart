@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:paperless_mobile/features/settings/model/color_scheme_option.dart';
 import 'package:paperless_mobile/features/settings/model/file_download_type.dart';
+import 'package:paperless_mobile/features/settings/model/file_name_option.dart';
 import 'package:paperless_mobile/features/scanner/models/scanner_parameters.dart';
 
 part 'global_settings.g.dart';
@@ -19,6 +20,7 @@ class GlobalSettings {
     this.showOnboarding = true,
     this.defaultDownloadType = FileDownloadType.alwaysAsk,
     this.defaultShareType = FileDownloadType.alwaysAsk,
+    this.fileNameOption = FileNameOption.paperlessDefault,
     this.enforceSinglePagePdfUpload = false,
     this.skipDocumentPreprarationOnUpload = false,
     this.disableAnimations = false,
@@ -33,6 +35,7 @@ class GlobalSettings {
   final bool showOnboarding;
   final FileDownloadType defaultDownloadType;
   final FileDownloadType defaultShareType;
+  final FileNameOption fileNameOption;
   final bool enforceSinglePagePdfUpload;
   final bool skipDocumentPreprarationOnUpload;
   final bool disableAnimations;
