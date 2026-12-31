@@ -1,5 +1,6 @@
 import 'package:cached_query_flutter/cached_query_flutter.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:paperless_mobile/api/extensions/cached_query_extensions.dart';
@@ -8,6 +9,7 @@ import 'package:paperless_mobile/core/bloc/connectivity_cubit.dart';
 import 'package:paperless_mobile/core/extensions/context_extensions.dart';
 import 'package:paperless_mobile/core/extensions/flutter_extensions.dart';
 import 'package:paperless_mobile/core/store/slices/local_user_account.dart';
+import 'package:paperless_mobile/core/util/web_ui_url.dart';
 import 'package:paperless_mobile/core/widgets/material/colored_tab_bar.dart';
 import 'package:paperless_mobile/features/document_details/document_download/view/document_download_button.dart';
 import 'package:paperless_mobile/features/document_details/document_open_in_system/view/document_open_in_system_viewer_button.dart';
@@ -26,6 +28,7 @@ import 'package:paperless_mobile/helpers/connectivity_aware_action_wrapper.dart'
 import 'package:paperless_mobile/helpers/message_helpers.dart';
 import 'package:paperless_mobile/routing/routes/documents_route.dart';
 import 'package:paperless_mobile/theme.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class DocumentDetailsPage extends StatefulWidget {
   final int id;
@@ -227,6 +230,13 @@ class _DocumentDetailsPageState extends State<DocumentDetailsPage> {
     return SliverAppBar(
       title: title.isNotEmpty ? Text(title) : null,
       leading: const BackButton(),
+      actions: [
+        IconButton(
+          tooltip: S.of(context)!.openInWebUi,
+          icon: const Icon(Icons.open_in_browser),
+          onPressed: _onOpenInWebUi,
+        ),
+      ],
       pinned: true,
       forceElevated: innerBoxIsScrolled,
       collapsedHeight: kToolbarHeight,
@@ -437,6 +447,19 @@ class _DocumentDetailsPageState extends State<DocumentDetailsPage> {
         },
       ),
     );
+  }
+
+  Future<void> _onOpenInWebUi() async {
+    final uri = documentWebUiUri(context.loggedInUser.serverUrl, widget.id);
+    bool opened;
+    try {
+      opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } on PlatformException {
+      opened = false;
+    }
+    if (!opened && mounted) {
+      showGenericError(context, S.of(context)!.couldNotOpenWebUi);
+    }
   }
 
   void _onDelete(
