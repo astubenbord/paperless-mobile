@@ -25,6 +25,9 @@ import 'package:paperless_mobile/features/document_upload/model/document_upload_
 import 'package:paperless_mobile/features/document_upload/service/document_upload_queue_coordinator.dart';
 import 'package:paperless_mobile/features/document_upload/view/document_upload_preparation_page.dart';
 import 'package:paperless_mobile/features/documents/view/pages/document_view.dart';
+import 'package:paperless_mobile/features/receipt_import/model/receipt_document.dart';
+import 'package:paperless_mobile/features/receipt_import/view/qr_code_scanner_page.dart';
+import 'package:paperless_mobile/features/receipt_import/view/receipt_page.dart';
 import 'package:paperless_mobile/generated/l10n/app_localizations.dart';
 import 'package:paperless_mobile/helpers/connectivity_aware_action_wrapper.dart';
 import 'package:paperless_mobile/helpers/message_helpers.dart';
@@ -146,6 +149,21 @@ class _ScannerPageState extends State<ScannerPage>
                           uploadableDocumentScans,
                         ),
                         avatar: const Icon(Icons.upload_outlined),
+                      ),
+                    ),
+                    SizedBox(width: 8),
+                    ConnectivityAwareActionWrapper(
+                      offlineBuilder: (context, child) {
+                        return ActionChip(
+                          label: Text(S.of(context)!.scanReceiptQrCode),
+                          onPressed: null,
+                          avatar: const Icon(Icons.qr_code_scanner),
+                        );
+                      },
+                      child: ActionChip(
+                        label: Text(S.of(context)!.scanReceiptQrCode),
+                        onPressed: _onScanReceiptQrCode,
+                        avatar: const Icon(Icons.qr_code_scanner),
                       ),
                     ),
                     SizedBox(width: 12),
@@ -425,6 +443,17 @@ class _ScannerPageState extends State<ScannerPage>
                 child: Text(S.of(context)!.uploadADocumentFromThisDevice),
               ),
             ),
+            Text(S.of(context)!.or),
+            ConnectivityAwareActionWrapper(
+              offlineBuilder: (context, child) => TextButton(
+                onPressed: null,
+                child: Text(S.of(context)!.scanReceiptQrCode),
+              ),
+              child: TextButton(
+                onPressed: _onScanReceiptQrCode,
+                child: Text(S.of(context)!.scanReceiptQrCode),
+              ),
+            ),
           ],
         ),
       ),
@@ -493,6 +522,40 @@ class _ScannerPageState extends State<ScannerPage>
       context.read<DocumentScannerCubit>().reset();
     } on PaperlessApiException catch (error, stackTrace) {
       showErrorMessage(context, error, stackTrace);
+    }
+  }
+
+  /// Imports a digital receipt which is provided as a QR code at the checkout.
+  Future<void> _onScanReceiptQrCode() async {
+    final rootNavigator = Navigator.of(context, rootNavigator: true);
+    final url = await rootNavigator.push<Uri>(
+      MaterialPageRoute(builder: (context) => const QrCodeScannerPage()),
+    );
+    if (url == null) return;
+
+    var detectDownload = true;
+    while (mounted) {
+      final receipt = await rootNavigator.push<ReceiptDocument>(
+        MaterialPageRoute(
+          builder: (context) =>
+              ReceiptPage(url: url, detectDownload: detectDownload),
+        ),
+      );
+      if (receipt == null || !mounted) return;
+
+      final date = DateFormat.yMMMd(context.dateLocale).format(DateTime.now());
+      final title = '${S.of(context)!.receipt} ${url.host} $date';
+      final uploadResult = await DocumentUploadRoute(
+        $extra: receipt.bytes,
+        title: title,
+        filename: _formatUploadFileName(title),
+        fileExtension: receipt.extension,
+      ).push<DocumentUploadResult>(context);
+      if (uploadResult?.success ?? false) return;
+
+      // Return to the page, so that the receipt is not lost and another
+      // document can be selected if the wrong one was detected.
+      detectDownload = false;
     }
   }
 

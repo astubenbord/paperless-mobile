@@ -1105,6 +1105,34 @@
   "@scanADocument": {},
   "scanAssist": "Scan Assist",
   "scanAssistDisabled": "Disabled",
+  "qrCodeContainsNoReceiptLink": "This QR code does not contain a link to a receipt.",
+  "@qrCodeContainsNoReceiptLink": {
+    "description": "Shown while scanning if a QR code was recognized but does not contain a web address"
+  },
+  "receipt": "Receipt",
+  "@receipt": {
+    "description": "Prefix of the default title of imported digital receipts"
+  },
+  "receiptCouldNotBeImported": "The receipt could not be imported.",
+  "@receiptCouldNotBeImported": {
+    "description": "Error message shown if the download of a digital receipt failed"
+  },
+  "receiptPageHint": "If the page offers the receipt as a download, tap on it. Otherwise, save the page as a PDF.",
+  "@receiptPageHint": {
+    "description": "Hint shown below the website of a digital receipt"
+  },
+  "saveReceiptPageAsPdf": "Save page as PDF",
+  "@saveReceiptPageAsPdf": {
+    "description": "Button label which converts the displayed website of a digital receipt to a PDF"
+  },
+  "scanReceiptQrCode": "Scan receipt QR code",
+  "@scanReceiptQrCode": {
+    "description": "Button label on the scanner page which imports a digital receipt"
+  },
+  "scanReceiptQrCodeHint": "Point the camera at the QR code shown at the checkout.",
+  "@scanReceiptQrCodeHint": {
+    "description": "Hint shown below the camera preview while scanning for a QR code"
+  },
   "scanner": "Scanner",
   "@scanner": {},
   "scrollToTop": "Scroll to top",

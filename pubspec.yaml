@@ -129,6 +129,20 @@ dev_dependencies:
   mockito: ^5.5.0
   copy_with_extension_gen: ^10.0.0
 
+# Modules of OpenCV which are compiled into the app. This list replaces the
+# defaults of dartcv4. `objdetect` is required to decode QR codes and depends on
+# `calib3d`, `features2d` and `flann`.
+hooks:
+  user_defines:
+    dartcv4:
+      include_modules:
+        - imgcodecs
+        - imgproc
+        - objdetect
+        - calib3d
+        - features2d
+        - flann
+
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 # The following section is specific to Flutter.

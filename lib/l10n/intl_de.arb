@@ -991,6 +991,34 @@
   "@scan": {},
   "scanADocument": "Scanne ein Dokument",
   "@scanADocument": {},
+  "qrCodeContainsNoReceiptLink": "Dieser QR-Code enthält keinen Link zu einem Kassenbon.",
+  "@qrCodeContainsNoReceiptLink": {
+    "description": "Shown while scanning if a QR code was recognized but does not contain a web address"
+  },
+  "receipt": "Kassenbon",
+  "@receipt": {
+    "description": "Prefix of the default title of imported digital receipts"
+  },
+  "receiptCouldNotBeImported": "Der Kassenbon konnte nicht importiert werden.",
+  "@receiptCouldNotBeImported": {
+    "description": "Error message shown if the download of a digital receipt failed"
+  },
+  "receiptPageHint": "Tippe auf den Download, falls die Seite einen anbietet. Speichere andernfalls die Seite als PDF.",
+  "@receiptPageHint": {
+    "description": "Hint shown below the website of a digital receipt"
+  },
+  "saveReceiptPageAsPdf": "Seite als PDF speichern",
+  "@saveReceiptPageAsPdf": {
+    "description": "Button label which converts the displayed website of a digital receipt to a PDF"
+  },
+  "scanReceiptQrCode": "Kassenbon-QR-Code scannen",
+  "@scanReceiptQrCode": {
+    "description": "Button label on the scanner page which imports a digital receipt"
+  },
+  "scanReceiptQrCodeHint": "Richte die Kamera auf den QR-Code an der Kasse.",
+  "@scanReceiptQrCodeHint": {
+    "description": "Hint shown below the camera preview while scanning for a QR code"
+  },
   "scanner": "Scanner",
   "@scanner": {},
   "scrollToTop": "Zum Anfang",
