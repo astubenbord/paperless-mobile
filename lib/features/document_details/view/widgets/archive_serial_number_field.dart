@@ -38,6 +38,20 @@ class _ArchiveSerialNumberFieldState extends State<ArchiveSerialNumberField> {
     _showClearButton = widget.initialValue != null;
   }
 
+  @override
+  void didUpdateWidget(ArchiveSerialNumberField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.initialValue != widget.initialValue) {
+      _asnEditingController.text = widget.initialValue?.toString() ?? '';
+    }
+  }
+
+  @override
+  void dispose() {
+    _asnEditingController.dispose();
+    super.dispose();
+  }
+
   void _onTextChanged() {
     final currentValue = int.tryParse(_asnEditingController.text);
     setState(() {
@@ -124,18 +138,8 @@ class _ArchiveSerialNumberFieldState extends State<ArchiveSerialNumberField> {
     bool auto = false,
   }) async {
     FocusScope.of(context).unfocus();
-    int? asn;
-    if (!auto) {
-      final value = _asnEditingController.text;
-      asn = int.tryParse(value);
-    }
-    await assignAsn(AssignAsnRequest(auto: auto, asn: asn));
-    _onAsnUpdated();
-  }
-
-  void _onAsnUpdated() {
     setState(() => _errors = {});
-    FocusScope.of(context).unfocus();
-    showSnackBar(context, S.of(context)!.archiveSerialNumberUpdated);
+    final asn = auto ? null : int.tryParse(_asnEditingController.text);
+    await assignAsn(AssignAsnRequest(auto: auto, asn: asn));
   }
 }

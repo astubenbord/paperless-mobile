@@ -301,7 +301,7 @@ class _InboxPageState extends State<InboxPage> {
   }
 
   Future<bool> _onItemDismissed(Document doc) async {
-    if (!context.uiSettings$.canEditDocuments) {
+    if (!context.uiSettings.canEditDocuments) {
       showSnackBar(context, S.of(context)!.missingPermissions);
       return false;
     }

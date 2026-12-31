@@ -49,9 +49,7 @@ class DocumentMetaDataWidget extends StatelessWidget {
           children: [
             if (uiSettings.canEditDocuments)
               ArchiveSerialNumberField(
-                key: ValueKey(
-                  'asn_field_${document.id}_${document.archiveSerialNumber}',
-                ),
+                key: ValueKey('asn_field_${document.id}'),
                 documentId: document.id,
                 initialValue: document.archiveSerialNumber,
               ).paddedOnly(bottom: itemSpacing),
