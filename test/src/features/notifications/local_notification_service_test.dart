@@ -11,11 +11,11 @@ class MockFlutterLocalNotificationsPlugin extends Fake
   final List<int> shownIds = [];
 
   @override
-  Future<void> show(
-    int id,
+  Future<void> show({
+    required int id,
     String? title,
     String? body,
-    NotificationDetails? notificationDetails, {
+    NotificationDetails? notificationDetails,
     String? payload,
   }) async {
     shownIds.add(id);

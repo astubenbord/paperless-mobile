@@ -188,8 +188,7 @@ class PaperlessDocumentsApiImpl implements PaperlessDocumentsApi {
   Future<int> delete(int id) async {
     try {
       await client.delete("/api/documents/$id/");
-
-      return Future.value(id);
+      return id;
     } on DioException catch (exception) {
       throw exception.unravel(
         orElse: const PaperlessApiException(ErrorCode.documentDeleteFailed),

@@ -537,7 +537,7 @@ class _ScannerPageState extends State<ScannerPage>
   /// Returns the file bytes of either a single file or multiple images concatenated into a single pdf.
   ///
   Future<AssembledFile> _assembleFileBytes(
-    final List<File> files, {
+    List<File> files, {
     bool forcePdf = false,
   }) async {
     assert(files.isNotEmpty);

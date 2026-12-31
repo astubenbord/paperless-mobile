@@ -13,14 +13,14 @@ class ScanPreviewList extends StatelessWidget {
   final List<TransientScanResult> scans;
   final ValueChanged<int> onDelete;
   final ValueChanged<int> onTap;
-  final void Function(int oldIndex, int newIndex) onReorder;
+  final void Function(int oldIndex, int newIndex) onReorderItem;
 
   const ScanPreviewList({
     super.key,
     required this.scans,
     required this.onDelete,
     required this.onTap,
-    required this.onReorder,
+    required this.onReorderItem,
     required this.height,
   });
 
@@ -54,7 +54,7 @@ class ScanPreviewList extends StatelessWidget {
             child: child,
           );
         },
-        onReorder: onReorder,
+        onReorderItem: onReorderItem,
         itemBuilder: (context, index) {
           return Padding(
             key: ValueKey(scans[index]),
