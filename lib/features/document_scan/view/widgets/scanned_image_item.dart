@@ -10,7 +10,6 @@ typedef DocumentActionCallback = void Function();
 typedef DocumentPageTapCallback = void Function(int pageIndex);
 
 class ScannedImageItem extends StatelessWidget {
-  static const double _itemHeight = 320;
   static const double _carouselHeight = 176;
 
   final DocumentScan documentScan;
@@ -36,46 +35,46 @@ class ScannedImageItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: _itemHeight,
-      child: Card(
-        clipBehavior: Clip.antiAlias,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      documentScan.name ?? defaultTitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+    // No fixed height: the action buttons may wrap onto a second line
+    // (long labels, e.g. in French, or large font sizes).
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    documentScan.name ?? defaultTitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                Row(
+                  children: [
+                    IconButton(
+                      onPressed: onDelete,
+                      icon: const Icon(Icons.delete),
+                      tooltip: S.of(context)!.delete,
                     ),
-                  ),
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: onDelete,
-                        icon: const Icon(Icons.delete),
-                        tooltip: S.of(context)!.delete,
-                      ),
-                      IconButton(
-                        onPressed: onEdit,
-                        icon: const Icon(Icons.edit),
-                        tooltip: S.of(context)!.edit,
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              SizedBox(height: _carouselHeight, child: _buildCarousel(context)),
-              const SizedBox(height: 12),
-              _buildActions(context),
-            ],
-          ),
+                    IconButton(
+                      onPressed: onEdit,
+                      icon: const Icon(Icons.edit),
+                      tooltip: S.of(context)!.edit,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            SizedBox(height: _carouselHeight, child: _buildCarousel(context)),
+            const SizedBox(height: 12),
+            _buildActions(context),
+          ],
         ),
       ),
     );
@@ -152,21 +151,24 @@ class ScannedImageItem extends StatelessWidget {
   Widget _buildActions(BuildContext context) {
     return GlobalSettingsBuilder(
       builder: (context, settings) {
-        return Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        // Wrap instead of Row: with long labels the buttons don't fit on one
+        // line and a Row would push the last one off screen.
+        return Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
+          runSpacing: 4,
           children: [
             TextButton.icon(
               label: Text(S.of(context)!.previewScan),
               icon: Icon(Icons.visibility_outlined),
               onPressed: onPreview,
             ),
-            const SizedBox(width: 8),
             TextButton.icon(
               label: Text(S.of(context)!.export),
               icon: const Icon(Icons.save_alt_outlined),
               onPressed: onExport,
             ),
-            const SizedBox(width: 8),
             ConnectivityAwareActionWrapper(
               offlineBuilder: (context, child) {
                 return FilledButton.tonalIcon(
