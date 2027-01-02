@@ -24,6 +24,8 @@ void main() {
                 key: 'multi_label_form_test/$allowExclude',
                 queryFn: () async => correspondents,
               ),
+              idOf: (correspondent) => correspondent.id,
+              nameOf: (correspondent) => correspondent.name,
               onSubmit: ({IdQueryParameter? returnValue}) {},
               leadingIcon: const Icon(Icons.person_outline),
               autofocus: false,
