@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:paperless_mobile/api/constants/api_date_format.dart';
 import 'package:paperless_mobile/api/extensions/extensions.dart';
 import 'package:paperless_mobile/api/models/models.dart';
@@ -62,6 +61,15 @@ abstract class PaperlessDocumentsApi {
 }
 
 class PaperlessDocumentsApiImpl implements PaperlessDocumentsApi {
+  /// Timeout for sending a document and for waiting for the server's answer.
+  ///
+  /// The client's default receive timeout starts counting once the body has
+  /// been handed to the socket, so on a slow connection it also covers the
+  /// time it takes for the rest of the file to reach the server. Uploads
+  /// therefore need a timeout that is not tied to the size of a normal
+  /// request.
+  static const uploadTimeout = Duration(minutes: 5);
+
   final Dio client;
 
   PaperlessDocumentsApiImpl(this.client);
@@ -113,7 +121,10 @@ class PaperlessDocumentsApiImpl implements PaperlessDocumentsApi {
       final response = await client.post<String>(
         '/api/documents/post_document/',
         data: formData,
-        options: Options(sendTimeout: 60.seconds),
+        options: Options(
+          sendTimeout: uploadTimeout,
+          receiveTimeout: uploadTimeout,
+        ),
         onSendProgress: (count, total) {
           onProgressChanged?.call(count.toDouble() / total.toDouble());
         },
